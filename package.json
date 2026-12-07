@@ -7,7 +7,7 @@
   },
   "description": "MVDS — Minimum Viable Design System. An agent-first design system for early startup prototyping with solid foundational design strategy.",
   "license": "MIT",
-  "homepage": "https://github.com/beckharrisdesign/mvds#readme",
+  "homepage": "https://mvds.beckharrisdesign.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/beckharrisdesign/mvds.git"
