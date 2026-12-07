@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mvds-roan.vercel.app/sitemap.xml
+Sitemap: https://mvds.beckharrisdesign.com/sitemap.xml
