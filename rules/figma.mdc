@@ -66,7 +66,7 @@ When iterating UI in a Figma design file (not MVDS Core library sync), use **one
 | Page name | Role |
 |---|---|
 | `0.0 As is` | **First page.** Map the current product/surface faithfully (what ships today). No proposed IA. |
-| `01.0 Propose: <openspec-change>` | First proposal for OpenSpec change `<openspec-change>` (kebab-case slug). |
+| `01.0 Propose: <openspec-change>` | First proposal for OpenSpec change `<openspec-change>` (kebab-case slug). Under `mvds-default` this is the **rough round made with proposal.md**, before the eval. |
 | `02.0 Propose: <openspec-change> update` | Next iteration (then `03.0` …). Append ` update` (and bump the numeric prefix). |
 
 Rules:
@@ -74,6 +74,15 @@ Rules:
 - Always create `0.0 As is` before any `Propose:` page.
 - Page names carry the **OpenSpec change slug** after `Propose:` so design.md and Figma stay aligned.
 - Leave prior pages untouched when direction changes — new page, new number.
+
+### File title
+
+Title a change's Figma file (design file or FigJam board) with the **change
+slug, no prefix** — `retire-ghost-variant`, not `OpenSpec — …`. The title is
+only settable at `create_new_file` time; an agent can't rename it afterwards.
+Pick the board for flow / structure questions and the design file for surface
+questions (`mvds-default` proposal instruction). Boards have real pages, so the
+page convention above applies in both.
 
 ## OpenSpec `design.md`
 
@@ -110,9 +119,10 @@ doesn't review like one):
 
 | Page | Stage | Content |
 |---|---|---|
-| `0.0 As is` | discovery | the current surface, faithfully |
+| `0.0 As is` | proposal (completed at discovery) | the current surface, faithfully |
+| `01.0 Propose: <change>` | proposal | rough first round — shape and scope, **not** eval-conditioned, never shown to the eval, gets no delta |
 | `0.5 Eval` | discovery | duplicates of the as-is frames pinned with numbered findings (F1…), plus per-rubric summary and 0.6 Eval Summary boards |
-| `0N.0 Propose: <change>` | design | proposed surface, conditioned on the approved 0.6 |
+| `0N.0 Propose: <change>` (N ≥ 02) | design | proposed surface, conditioned on the approved 0.6 |
 | `0N.5 Eval Delta` | design | duplicates of that iteration's propose frames pinned with the disposition of every baseline finding (addressed / preserved / regressed / new) |
 
 Pins and boards are an **annotation layer** — hand-styled chrome is fine

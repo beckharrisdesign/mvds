@@ -8,11 +8,16 @@ version: 1
 # The mirrored `experiment-hub-lite` schema stays byte-identical and
 # drift-watched (`.upstream/`, `npm run check:upstream-drift`) as the safe
 # archived version; select it per-change via `.openspec.yaml` if needed.
+# 2026-12-15 (trial): adopted the hub's proposal-time Figma round
+# (experiment-hub@357c6e3, hub rule of 2026-09-17), so a rough `01.0 Propose:`
+# round exists before the eval runs. The eval stays blind to it; the conditioned
+# rounds start at `02.0` in design.
 x-source: fork of experiment-hub-lite (experiment-hub@022d6ba), not hub-tracked
 description: >
   MVDS's default OpenSpec loop: intent-first lite flow plus a discovery eval
-  stage — the founder reviews the current surface's evaluation before any
-  proposal exists, and reviews every proposal comparatively via an eval delta.
+  stage — a rough Figma round sits with the proposal, the current surface is
+  evaluated blind to it, the founder reviews that eval before any conditioned
+  design round, and every conditioned round is reviewed via an eval delta.
 
 artifacts:
   - id: proposal
@@ -28,7 +33,22 @@ artifacts:
 
       **Lite constraints:** Max 2 new capabilities (kebab-case). Omit Evidence, Proceed attestation, and Visual board (those belong in design.md when needed).
 
-      **Stop rule:** After writing proposal.md, stop and wait for explicit user approval before creating specs, discovery, design, or tasks.
+      **Figma round (UI changes — required here, not deferred to design.md):** Any change that alters UI gets a **first round alongside the proposal**, before discovery's eval runs. Rough is the point: shape and composition, enough to argue with. It is NOT conditioned on the eval (there isn't one yet) and it is NOT the eval target. The breakpoints, the Visual design table and the eval-conditioned rounds still belong to `design.md`; this round makes the proposal's scope real.
+
+      **Pick the editor by the question the proposal is asking, not by fidelity:**
+
+      - **FigJam board** (`figma.com/board/...`) when the change is about a **flow, sequence, structure or set of relationships**: what happens in what order, what is in and out of scope. A board can't be mistaken for an approval-ready design, and it subscribes no libraries, so no MVDS import step stands between you and thinking.
+      - **Design file** (`figma.com/design/...`) when the change is about a **surface**: a component, variant set, page or layout. A removal ("this button row without the `ghost` variant") is a surface question too. Build it on MVDS Core variables imported by key (`rules/figma.mdc`), never hand-mirrored hex.
+
+      **Pages, in this repo's convention (`rules/figma.mdc`):** `0.0 As is` first (the current surface, faithfully; discovery reuses this page rather than re-drawing it), then **`01.0 Propose: <change-slug>`** for this rough round, each on its own page. Title the file the change slug with no prefix (`rules/figma.mdc` → File title). Link both pages from the proposal's Optional links by **file URL + page name + node ID** (a board page has no frames, so give the anchor section's node ID). If a change ends up with both a board and a design file, the numbering runs continuously across them and design.md's Visual design table gets a row per file.
+
+      **Why it sits here:** design is in dialogue with the proposal. Writing scope blind and drawing it afterwards means every design round sends you back to re-author a document written without seeing the thing. The eval's independence is kept a different way: the 0.5 subagent only ever sees the as-is surface and the rubric (discovery), and design's first conditioned round has to say what it kept or dropped from `01.0` in light of the 0.6 summary.
+
+      **N/A path:** Genuinely no-UI changes (same bar as discovery's N/A) skip the round and say so in one line.
+
+      **Applies to changes created after 2026-12-15 (trial).** A change already in flight keeps the sequence it was built on: its first `Propose:` page belongs to design.md as before. Do not retro-fit existing Figma histories.
+
+      **Stop rule:** After writing proposal.md and its Figma round, stop and wait for explicit user approval before creating specs, discovery, design, or tasks.
 
   - id: specs
     generates: specs/**/*.md
@@ -60,9 +80,9 @@ artifacts:
     instruction: |
       Before writing, read `skills/design-advisor/SKILL.md` (heuristic-evaluation reference) and `rules/figma.mdc`.
 
-      **0.0 As-is (required):** Capture the current surface before any proposal exists: the `0.0 As is` Figma page per `rules/figma.mdc` (HF file — MVDS Core variables imported by key, never hand-mirrored hex), and — where one exists — the running Storybook story for the surface. **The story is the eval target** (richer signal, cheaper than walking Figma); **the Figma page is the visual record.**
+      **0.0 As-is (required):** Capture the current surface: the `0.0 As is` Figma page (already drawn with the proposal's Figma round; complete it here if the eval needs more of the surface, never by copying anything from `01.0`) per `rules/figma.mdc` (HF file — MVDS Core variables imported by key, never hand-mirrored hex), and — where one exists — the running Storybook story for the surface. **The story is the eval target** (richer signal, cheaper than walking Figma); **the Figma page is the visual record.**
 
-      **0.5 Eval (required):** Run the eval in a SEPARATE subagent context containing ONLY the surface under evaluation and the rubric — never proposal rationale, design intent, or prior eval conclusions. The rubric resolves entirely from `principles.config.mjs`: every record carrying an `evalLens` field, applied in its surface-evaluation sense — never a heuristics list embedded here or in a skill. Record each finding as violation / rubric item (record id) / predicted consequence / severity. Per-rubric scores are summary color ONLY — the findings ledger is the artifact; gate nothing on scores. **Cache this baseline:** proposal iterations re-run only the Eval Delta (design 1.5), never this pass.
+      **0.5 Eval (required):** Run the eval in a SEPARATE subagent context containing ONLY the surface under evaluation and the rubric — never proposal rationale, design intent, the proposal-time `01.0` round, or prior eval conclusions. The rubric resolves entirely from `principles.config.mjs`: every record carrying an `evalLens` field, applied in its surface-evaluation sense — never a heuristics list embedded here or in a skill. Record each finding as violation / rubric item (record id) / predicted consequence / severity. Per-rubric scores are summary color ONLY — the findings ledger is the artifact; gate nothing on scores. **Cache this baseline:** proposal iterations re-run only the Eval Delta (design 1.5), never this pass.
 
       **0.5 Eval page (required with the eval):** Mirror the ledger into the HF file as a `0.5 Eval` page — duplicates of the as-is frames pinned with the numbered findings, plus per-rubric summary and Eval Summary boards (`rules/figma.mdc` stage model). Annotation layer only: the underlying frames keep their variable bindings, and the markdown here stays canonical. Record the page URL + frame names in discovery.md.
 
@@ -70,7 +90,7 @@ artifacts:
 
       **N/A path:** Genuinely no-UI changes (same bar as the design gate's N/A — if it renders anything a user sees, it is not API-only) record one "N/A — no surface" row with rationale and leave 0.5/0.6 empty.
 
-      **Stop rule:** After writing discovery.md, stop and wait for explicit user approval before design. The approved Eval Summary is generation INPUT for the proposal — do not draft `Propose:` frames before this approval.
+      **Stop rule:** After writing discovery.md, stop and wait for explicit user approval before design. The approved Eval Summary is generation INPUT for the conditioned design rounds — the rough `01.0` from proposal time is the only `Propose:` page allowed before this approval.
 
   - id: design
     generates: design.md
@@ -82,18 +102,18 @@ artifacts:
     instruction: |
       Before writing, read `skills/design-advisor/SKILL.md` and `rules/figma.mdc`; apply checklist thinking to this artifact only (full design report only if user asks).
 
-      **1.0 is conditioned on 0.6 (required):** Generate the proposed surface with the APPROVED Eval Summary from discovery.md in context. The proposal doesn't merely satisfy the change — it explicitly answers the prioritized findings. Fill the "Eval Summary → Proposal" table (one row per top issue) and call out any don't-break item the proposal touches.
+      **1.0 is conditioned on 0.6 (required):** Generate the proposed surface with the APPROVED Eval Summary from discovery.md in context. The proposal doesn't merely satisfy the change — it explicitly answers the prioritized findings. Fill the "Eval Summary → Proposal" table (one row per top issue) and call out any don't-break item the proposal touches. Builds on the rough `01.0` round made at proposal time: continue the numbering (first conditioned round is `02.0 Propose: <change-slug> update`), never restart it, and fill the "Rough round → conditioned round" line with what was kept or dropped from `01.0` and which 0.6 item drove it.
 
       **Figma gate (UI changes — REQUIRED, not skippable):** Any change that adds or alters UI MUST have a Figma **as-is + proposed** pair before design.md is approved, in this repo's page convention (`rules/figma.mdc`):
-        1. **`0.0 As is`** — already produced at discovery; reference it.
-        2. **`0N.0 Propose: <change-slug>`** — the changed surface, built on MVDS tokens and layout primitives (AGENTS.md, `src/index.css`), not bespoke chrome. New numbered page per iteration; never overwrite a prior one.
+        1. **`0.0 As is`** — already produced with the proposal and completed at discovery; reference it.
+        2. **`0N.0 Propose: <change-slug>`** (N ≥ 02 for changes under the proposal-time round) — the changed surface, built on MVDS tokens and layout primitives (AGENTS.md, `src/index.css`), not bespoke chrome. New numbered page per iteration; never overwrite a prior one.
       Then fill the Visual design / Figma table with the real **file URL**, **as-is + proposed page/frame names**, **library + version**, breakpoints (BHD Content Types S=480px / L=1024px unless the change is Storybook-only chrome), and status. "Reuses existing components" is NOT grounds to skip — reused components still get placed in a proposed frame.
 
       **Removals count as UI changes.** Deleting a variant, prop, export, story, or visible component still gets an as-is + proposed pair — the proposed frame shows the surface with the element absent. MVDS is pre-1.0 and removes outright rather than deprecating (AGENTS.md), so this is the common case here, not the rare one.
 
       **N/A is allowed ONLY for genuinely API-only / no-UI changes** — one row "N/A — no UI" with a brief rationale, consistent with discovery's N/A.
 
-      **1.5 Eval Delta (required when discovery ran an eval):** Re-run the same rubric against the proposal — same isolation rules as 0.5 (separate subagent, surface + rubric only). Disposition EVERY 0.5 baseline finding: addressed / deliberately preserved / regressed / new. **Informational, never blocking:** a regression is highlighted for the founder at this checkpoint, not auto-rejected. Iterations re-run only this delta against the newest `0N.0` page, reusing the cached 0.5 baseline. Mirror each delta into the HF file as a `0N.5 Eval Delta` page after the `0N.0` page it judges — pinned duplicates of the propose frames, dispositions marked (`rules/figma.mdc` stage model; design.md stays canonical).
+      **1.5 Eval Delta (required when discovery ran an eval):** Re-run the same rubric against the proposal — same isolation rules as 0.5 (separate subagent, surface + rubric only). Disposition EVERY 0.5 baseline finding: addressed / deliberately preserved / regressed / new. **Informational, never blocking:** a regression is highlighted for the founder at this checkpoint, not auto-rejected. Iterations re-run only this delta against the newest `0N.0` page, reusing the cached 0.5 baseline. The rough `01.0` gets no delta — it was never conditioned on the eval, so judging it against the eval measures nothing. Mirror each delta into the HF file as a `0N.5 Eval Delta` page after the `0N.0` page it judges — pinned duplicates of the propose frames, dispositions marked (`rules/figma.mdc` stage model; design.md stays canonical).
 
       **Libraries:** MVDS Core (`C20nU0mROzk3Zr0I9BELJF`) and/or a scratch file for iteration.
       Do not schedule code→Figma library sync unless the founder asks (docs/SYNC.md).
