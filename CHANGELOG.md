@@ -71,7 +71,7 @@ it and `Unreleased` still said "Nothing yet."
   its tag, and when `examples/starter`'s pin no longer resolves to the current
   version. On a PR it claims that PR's own commits, so
   a feature names itself in `Unreleased` as it lands instead of being
-  reconstructed later. ([#145](https://github.com/beckharrisdesign/mvds/pull/145))
+  reconstructed later. ([#146](https://github.com/beckharrisdesign/mvds/pull/146))
 
 ### Changed
 
@@ -92,6 +92,13 @@ it and `Unreleased` still said "Nothing yet."
 
 ### Fixed
 
+- **The OpenSpec layer is current with experiment-hub again, and its drift
+  check can fail.** The hub moved its skills to `skills/<name>/SKILL.md` in
+  September. The weekly check read the resulting 404 as "hub unreachable" and
+  passed for twelve weeks while the copy fell behind. Skills now use the hub's
+  layout, `experiment-hub-lite` carries the hub's proposal-time Figma round,
+  and a missing file counts as drift. A hub the scheduled run can't read turns
+  the run red. ([#145](https://github.com/beckharrisdesign/mvds/pull/145))
 - **`text-muted-foreground` on `bg-muted` clears AA in light mode**, and
   `check:contrast` now measures that pair, so it can't regress. Found by a
   consuming experiment's axe run. See Migration.
