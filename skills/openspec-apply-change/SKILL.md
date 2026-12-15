@@ -11,7 +11,7 @@ metadata:
 
 Implement tasks from an OpenSpec change.
 
-**MVDS:** Two schemas exist: **`mvds-default`** (the default — lite plus the discovery eval stage) and **`experiment-hub-lite`** (the archived hub mirror, selectable per-change). Preview = Storybook + `src/` (AGENTS.md), which is what `skills/prototype-builder.md` now describes directly. If `schemaName` is anything other than these two, stop and tell the user that schema is not in this repo yet. Under `mvds-default`, re-read the discovery Eval Summary before coding — the don't-breaks bind the implementation too.
+**MVDS:** Two schemas exist: **`mvds-default`** (the default — lite plus the discovery eval stage) and **`experiment-hub-lite`** (the archived hub mirror, selectable per-change). Preview = Storybook + `src/` (AGENTS.md), which is what `skills/prototype-builder/SKILL.md` now describes directly. If `schemaName` is anything other than these two, stop and tell the user that schema is not in this repo yet. Under `mvds-default`, re-read the discovery Eval Summary before coding — the don't-breaks bind the implementation too.
 
 **Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
 
@@ -124,7 +124,7 @@ Implement tasks from an OpenSpec change.
 
    **Never:** `gh pr merge`, approve/review the PR, or mark ready for review unless Katy explicitly asks.
 
-**Artifacts output (required):** Follow [`skills/openspec-artifacts-output.md`](openspec-artifacts-output.md). After reading `contextFiles`, include `## Artifacts` with repo-relative links to every context path (and any `tasks.md` or change file edited this session). On session end or when all tasks are `[x]`, list all artifact files for the change via status JSON.
+**Artifacts output (required):** Follow [`skills/openspec-artifacts-output/SKILL.md`](openspec-artifacts-output.md). After reading `contextFiles`, include `## Artifacts` with repo-relative links to every context path (and any `tasks.md` or change file edited this session). On session end or when all tasks are `[x]`, list all artifact files for the change via status JSON.
 
 **Output During Implementation**
 

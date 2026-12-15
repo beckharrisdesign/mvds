@@ -8,7 +8,7 @@ model: sonnet
 
 Apply phase for an OpenSpec change. **Input:** optional change name — `$ARGUMENTS`.
 
-**Single source of truth:** [`skills/openspec-apply-change.md`](../../../skills/openspec-apply-change.md).
+**Single source of truth:** [`skills/openspec-apply-change/SKILL.md`](../../../skills/openspec-apply-change/SKILL.md).
 
 1. Read that file and follow it completely, including **step 8** (commit, push,
    open or update the **draft** PR).
@@ -18,7 +18,7 @@ Apply phase for an OpenSpec change. **Input:** optional change name — `$ARGUME
    when the change's `.openspec.yaml` selects the archived mirror.
 3. Do not improvise steps from this stub.
 
-Shared output rules: [`skills/openspec-artifacts-output.md`](../../../skills/openspec-artifacts-output.md).
+Shared output rules: [`skills/openspec-artifacts-output/SKILL.md`](../../../skills/openspec-artifacts-output/SKILL.md).
 
 ## Why this file exists
 

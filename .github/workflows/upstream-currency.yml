@@ -50,7 +50,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          node scripts/check-upstream-drift.mjs --json > summary.json
+          # --fail-unreachable: a week this job cannot see the hub is a red run,
+          # not a green one with a warning nobody reads (12 weeks of that, from
+          # 2026-09-21, while the hub moved its skills and the copy fell behind).
+          node scripts/check-upstream-drift.mjs --json --fail-unreachable > summary.json || { cat summary.json; exit 1; }
           node scripts/check-upstream-drift.mjs --report-md report.md > /dev/null
           node -e '
             const s = require("./summary.json");

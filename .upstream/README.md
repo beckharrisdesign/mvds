@@ -3,8 +3,8 @@
 Verbatim copies of files MVDS mirrors from
 [`beckharrisdesign/experiment-hub`](https://github.com/beckharrisdesign/experiment-hub),
 at the commit named in [`manifest.json`](manifest.json). Paths mirror the hub's,
-which are the same as ours: `.upstream/skills/prd-writer.md` is the hub's
-`skills/prd-writer.md`, ours is `skills/prd-writer.md`.
+which are the same as ours: `.upstream/skills/prd-writer/SKILL.md` is the hub's
+`skills/prd-writer/SKILL.md`, ours is `skills/prd-writer/SKILL.md`.
 
 These files exist for one job: they are the fixed point that separates the two
 kinds of difference between our copies and the hub's originals.

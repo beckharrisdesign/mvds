@@ -9,7 +9,7 @@ disable-model-invocation: true
 Archive phase for an OpenSpec change. **Input:** optional change name —
 `$ARGUMENTS`.
 
-**Single source of truth:** [`skills/openspec-archive-change.md`](../../../skills/openspec-archive-change.md).
+**Single source of truth:** [`skills/openspec-archive-change/SKILL.md`](../../../skills/openspec-archive-change/SKILL.md).
 
 1. Read that file and follow it completely, including its confirmation gates:
    never auto-select a change, warn on incomplete artifacts/tasks, and prompt
@@ -21,7 +21,7 @@ Archive phase for an OpenSpec change. **Input:** optional change name —
    `openspec archive` aborts.
 3. Do not improvise steps from this stub.
 
-Shared output rules: [`skills/openspec-artifacts-output.md`](../../../skills/openspec-artifacts-output.md).
+Shared output rules: [`skills/openspec-artifacts-output/SKILL.md`](../../../skills/openspec-artifacts-output/SKILL.md).
 
 ## Why this file exists
 
@@ -29,7 +29,7 @@ Shared output rules: [`skills/openspec-artifacts-output.md`](../../../skills/ope
 `.claude/skills/<name>/SKILL.md` directories and `.claude/commands/<name>.md` flat
 files — not the flat `skills/*.md` symlinks under `.claude/skills/`. Without this
 directory the phase is reachable only by reading
-`skills/openspec-archive-change.md` by path. Full explanation of the discovery gap,
+`skills/openspec-archive-change/SKILL.md` by path. Full explanation of the discovery gap,
 and of Cursor's `/opsx:archive` vs this `/opsx-archive`:
 [`openspec/README.md`](../../../openspec/README.md).
 

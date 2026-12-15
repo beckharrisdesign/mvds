@@ -105,7 +105,7 @@ After completing all artifacts, summarize:
 - What's ready: "All artifacts created! Ready for implementation."
 - Prompt: "Run `/opsx:apply` to implement tasks" after all applyRequires artifacts are done and approved.
 
-**Artifacts output (required):** Follow [`skills/openspec-artifacts-output.md`](openspec-artifacts-output.md). After **each** artifact write (lite: every approval turn), end the message with `## Artifacts` linking files touched that turn. When all `applyRequires` artifacts are `done`, list every artifact file for the change (from `openspec status --change "<name>" --json`).
+**Artifacts output (required):** Follow [`skills/openspec-artifacts-output/SKILL.md`](openspec-artifacts-output.md). After **each** artifact write (lite: every approval turn), end the message with `## Artifacts` linking files touched that turn. When all `applyRequires` artifacts are `done`, list every artifact file for the change (from `openspec status --change "<name>" --json`).
 
 **Artifact Creation Guidelines**
 

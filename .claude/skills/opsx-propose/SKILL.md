@@ -8,7 +8,7 @@ description: Create a new OpenSpec change and generate its artifacts one approva
 Propose phase for an OpenSpec change. **Input:** kebab-case change name and/or what
 to build — `$ARGUMENTS`.
 
-**Single source of truth:** [`skills/openspec-propose.md`](../../../skills/openspec-propose.md).
+**Single source of truth:** [`skills/openspec-propose/SKILL.md`](../../../skills/openspec-propose/SKILL.md).
 
 1. Read that file and follow it completely, including the **lite schema gate**
    (it fires for `mvds-default` *and* `experiment-hub-lite`): a verbatim Human
@@ -27,14 +27,14 @@ to build — `$ARGUMENTS`.
    via `.openspec.yaml`.
 3. Do not improvise steps from this stub.
 
-Shared output rules: [`skills/openspec-artifacts-output.md`](../../../skills/openspec-artifacts-output.md).
+Shared output rules: [`skills/openspec-artifacts-output/SKILL.md`](../../../skills/openspec-artifacts-output/SKILL.md).
 
 ## Why this file exists
 
 **It makes `/opsx-propose` a real command in Claude Code.** Claude Code discovers
 `.claude/skills/<name>/SKILL.md` directories and `.claude/commands/<name>.md` flat
 files — not the flat `skills/*.md` symlinks under `.claude/skills/`. Without this
-directory the phase is reachable only by reading `skills/openspec-propose.md` by
+directory the phase is reachable only by reading `skills/openspec-propose/SKILL.md` by
 path. Full explanation of the discovery gap, and of Cursor's `/opsx:propose` vs
 this `/opsx-propose`: [`openspec/README.md`](../../../openspec/README.md).
 

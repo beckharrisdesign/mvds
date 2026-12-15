@@ -8,7 +8,7 @@ description: Enter explore mode — a thinking partner for ideas, problems, and 
 Explore phase for an OpenSpec change. **Input:** a topic or change name —
 `$ARGUMENTS`.
 
-**Single source of truth:** [`skills/openspec-explore.md`](../../../skills/openspec-explore.md).
+**Single source of truth:** [`skills/openspec-explore/SKILL.md`](../../../skills/openspec-explore/SKILL.md).
 
 1. Read that file and follow it completely, including the hard line it draws:
    explore mode **reads, searches, and investigates — it never implements.** If
@@ -21,14 +21,14 @@ Explore phase for an OpenSpec change. **Input:** a topic or change name —
    rubric, not freeform thinking.
 3. Do not improvise steps from this stub.
 
-Shared output rules: [`skills/openspec-artifacts-output.md`](../../../skills/openspec-artifacts-output.md).
+Shared output rules: [`skills/openspec-artifacts-output/SKILL.md`](../../../skills/openspec-artifacts-output/SKILL.md).
 
 ## Why this file exists
 
 **It makes `/opsx-explore` a real command in Claude Code.** Claude Code discovers
 `.claude/skills/<name>/SKILL.md` directories and `.claude/commands/<name>.md` flat
 files — not the flat `skills/*.md` symlinks under `.claude/skills/`. Without this
-directory the phase is reachable only by reading `skills/openspec-explore.md` by
+directory the phase is reachable only by reading `skills/openspec-explore/SKILL.md` by
 path. Full explanation of the discovery gap, and of Cursor's `/opsx:explore` vs
 this `/opsx-explore`: [`openspec/README.md`](../../../openspec/README.md).
 
