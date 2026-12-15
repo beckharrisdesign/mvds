@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T20:02:15+00:00",
-  "commit": "fe403c4",
+  "generatedAt": "2026-12-15T20:12:41+00:00",
+  "commit": "522599d",
   "dirty": true,
   "lock": {
     "fileKey": "C20nU0mROzk3Zr0I9BELJF",
@@ -38,10 +38,10 @@
       "detail": "Declared component axes checked against their real code sources.",
       "command": "npm run check:figma",
       "verifiedAt": "build",
-      "result": "failed",
+      "result": "20 mirrored · 6 excluded · 26 classified match their code sources (axes + bindings).",
       "status": {
-        "level": "destructive",
-        "label": "failing"
+        "level": "success",
+        "label": "passing"
       }
     },
     {
@@ -75,7 +75,7 @@
       "title": "Don’t drift from the color tokens",
       "description": "No hardcoded color — use the token utilities.",
       "rationale": "Color must flow through the token layer so it themes per context. AGENTS.md: never a generic Tailwind palette (text-slate-*), hex, or bg-white. The gray/primary/secondary ramps ARE tokens (src/index.css scales), so gray-* passes.",
-      "fix": "Use bg-background / text-foreground / text-muted-foreground, the semantic triad (success / neutral / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
+      "fix": "Use bg-background / text-foreground / text-muted-foreground, the semantic status set (success / neutral / warning / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
       "severity": "error",
       "enforcement": "automated",
       "checkKind": "forbid-source",
@@ -735,7 +735,7 @@
         },
         {
           "label": "declared variants",
-          "value": 151
+          "value": 152
         },
         {
           "label": "text styles",
