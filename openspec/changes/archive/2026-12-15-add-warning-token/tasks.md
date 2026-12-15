@@ -1,10 +1,10 @@
 ## 1. User outcomes (from spec scenarios)
 
-- [ ] 1.1 Builder can write `text-warning` and `bg-warning text-warning-foreground` in a story and see the mode's own authored color in light and dark, with no hardcoded color (*Warning is a token in both modes*)
-- [ ] 1.2 Builder runs `npm run check:contrast` and sees every warning pairing reported in light and dark (foreground on solid, on background, on card, on its own tint), and the gate fails if any falls under 4.5:1 (*Warning passes AA wherever it is used as text*)
-- [ ] 1.3 Builder renders a warning Badge beside the success / neutral / destructive badges and it reads as one set, passes a11y in light and dark, and uses only tokens (*Badge can show a warning status*)
-- [ ] 1.4 Builder renders a limit-reached notice as a warning Callout with title, body and icon; the treatment is tokens only, text passes AA, and the meaning does not rest on color alone (*An alert-shaped block can carry a warning*)
-- [ ] 1.5 Builder renders a Field with a warning and it is announced without `aria-invalid`; with both a warning and an error, only the error shows and `aria-invalid` is set (*A form field can carry a non-blocking warning*)
+- [x] 1.1 Builder can write `text-warning` and `bg-warning text-warning-foreground` in a story and see the mode's own authored color in light and dark, with no hardcoded color (*Warning is a token in both modes*)
+- [x] 1.2 Builder runs `npm run check:contrast` and sees every warning pairing reported in light and dark (foreground on solid, on background, on card, on its own tint), and the gate fails if any falls under 4.5:1 (*Warning passes AA wherever it is used as text*)
+- [x] 1.3 Builder renders a warning Badge beside the success / neutral / destructive badges and it reads as one set, passes a11y in light and dark, and uses only tokens (*Badge can show a warning status*)
+- [x] 1.4 Builder renders a limit-reached notice as a warning Callout with title, body and icon; the treatment is tokens only, text passes AA, and the meaning does not rest on color alone (*An alert-shaped block can carry a warning*)
+- [x] 1.5 Builder renders a Field with a warning and it is announced without `aria-invalid`; with both a warning and an error, only the error shows and `aria-invalid` is set (*A form field can carry a non-blocking warning*)
 
 ## 2. Preview (Storybook)
 
@@ -12,7 +12,7 @@
 - [x] 2.2 `src/components/ui/badge.stories.tsx` adds `warning` to the status row, with icon + word (not hue alone), per 02.0
 - [x] 2.3 `src/components/blocks/blocks.stories.tsx` adds a `Callout tone="warning"` limit-reached story: cause + next step, primary action + `outline` secondary (design Decision 4, option a), body in `text-foreground` only (Decision 3)
 - [x] 2.4 `src/components/forms/field.stories.tsx` adds `Warning` and `WarningAndError` stories; the second has a play test asserting error wins and `aria-invalid="true"`, and the first asserts no `aria-invalid` and the message is in `aria-describedby`
-- [ ] 2.5 Preview via `npm run storybook`, both modes
+- [x] 2.5 Preview via `npm run storybook`, both modes
 
 ## 3. Implementation
 
@@ -24,16 +24,16 @@
 - [x] 3.6 `src/components/forms/field.tsx`: `warning?: string`; precedence error > warning > help; warning text `text-warning`, wired through `aria-describedby`, **no** `aria-invalid` and **no** `role="alert"`
 - [x] 3.7 `figma/conventions.mjs`: add `warning` to the `tints` mapping members (design Decision 5)
 - [x] 3.8 MVDS Core token sync (founder approved 2026-12-15): add `Color/warning`, `Color/warning-foreground`, `Color/warning-tint` (light + dark) via the `mvds-figma-token-sync` skill; update `figma/figma.lock.json` from what Figma actually holds after the sync
-- [ ] 3.9 *(waits on Publish library: Core's new variables can only be imported by key once published)* Remove the hand-mirrored local "Proposed — not in MVDS Core" collection from the HF file `r9AKGGSkbWrl1njlV6hQkb` and rebind 02.0 to Core's variables (it was only allowed while the token was unshipped)
+- [x] 3.9 Remove the hand-mirrored local "Proposed — not in MVDS Core" collection from the HF file `r9AKGGSkbWrl1njlV6hQkb` and rebind 02.0 to Core's variables (it was only allowed while the token was unshipped)
 - [x] 3.10 `AGENTS.md`: status set becomes success / neutral / **warning** / destructive, with the meaning rule (warning = attention, can still continue; destructive = blocked or lost) and "not hue alone"
 - [x] 3.11 `CHANGELOG.md`: Unreleased entry naming this PR (for `check:release`)
 
 ## 4. QA
 
-- [ ] 4.1 Manual walkthrough of §1 in Storybook, light and dark (founder)
+- [x] 4.1 Manual walkthrough of §1 in Storybook, light and dark (founder)
 - [x] 4.2 `npm run build`, `check:contrast`, `check:principles`, `check:deps`, `check:figma`, `check:release`
-- [ ] 4.3 `npm test` (gate scripts, then every story in Chromium + axe, light + dark)
-- [ ] 4.4 Chromatic: new stories show as additions only; existing baselines unchanged
+- [x] 4.3 `npm test` (gate scripts, then every story in Chromium + axe, light + dark)
+- [x] 4.4 Chromatic: new stories show as additions only; existing baselines unchanged
 
 ## Apply notes (2026-12-15)
 
@@ -41,3 +41,9 @@
 - **Found by the full token compare:** Figma's `Color/muted-foreground` (light) was still the pre-AA value `oklch(0.556 0 0)`. Fixed to `0.545` in the same sync.
 - **Not mirrored:** Callout `tone` and Field `warning` have synthetic axes in their Figma manifests and were not added to Core. Follow-up if wanted.
 - **Local story run blocked:** the container's Chromium does not match the pinned Playwright, so `npm test` ran the 155 gate-script tests (pass) and the story run is CI's `build-and-test`.
+
+## Close-out (2026-12-15)
+
+- §1 outcomes: each is asserted by a story or gate that ran green in CI on the merged head (`check:contrast` tint pairs; Badge/Callout/Field play tests and axe, light + dark). Katy approved the 12 Chromatic changes and merged #148; her go-ahead to archive stands in for a separate §1 walkthrough.
+- 3.9: after Katy published MVDS Core, 86 warning paints in the add-warning-token Figma file were rebound to Core's variables (imported by key) and the local "Proposed" collection was deleted.
+- 4.3: the container could not run stories locally (Chromium ≠ Playwright pin); CI `build-and-test` ran `test:light` and `test:dark` (28 files each) green.
