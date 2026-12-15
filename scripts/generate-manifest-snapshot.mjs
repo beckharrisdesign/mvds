@@ -315,9 +315,12 @@ const claudeSkillDirs = readdirSync(join(ROOT, ".claude", "skills"), {
   .map((d) => d.name)
 const entrySkills = claudeSkillDirs.filter((n) => n.startsWith("opsx-")).sort()
 const mvdsSkills = claudeSkillDirs.filter((n) => n.startsWith("mvds-")).sort()
-const voiceSkills = readdirSync(join(ROOT, "skills"))
-  .filter((f) => f.endsWith(".md") && !f.startsWith("openspec"))
-  .map((f) => f.replace(/\.md$/, ""))
+// Hub layout since 2026-09: one directory per skill, `skills/<name>/SKILL.md`.
+// A directory without a SKILL.md is not a skill, and the tally must not count it.
+const voiceSkills = readdirSync(join(ROOT, "skills"), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith("openspec"))
+  .filter((d) => existsSync(join(ROOT, "skills", d.name, "SKILL.md")))
+  .map((d) => d.name)
   .sort()
 const ruleFiles = readdirSync(join(ROOT, "rules"))
   .filter((f) => f.endsWith(".mdc"))

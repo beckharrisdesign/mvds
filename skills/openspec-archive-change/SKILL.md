@@ -92,7 +92,7 @@ Archive a completed change in the experimental workflow.
    - Whether specs were synced (if applicable)
    - Note about any warnings (incomplete artifacts/tasks)
 
-**Artifacts output (required):** Follow [`skills/openspec-artifacts-output.md`](openspec-artifacts-output.md). End the success message with `## Artifacts` linking `openspec/changes/archive/YYYY-MM-DD-<name>/` (and any spec files updated during sync).
+**Artifacts output (required):** Follow [`skills/openspec-artifacts-output/SKILL.md`](../openspec-artifacts-output/SKILL.md). End the success message with `## Artifacts` linking `openspec/changes/archive/YYYY-MM-DD-<name>/` (and any spec files updated during sync).
 
 **Output On Success**
 

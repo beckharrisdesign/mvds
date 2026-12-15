@@ -124,7 +124,7 @@ approval before specs, design, or tasks. **DO NOT** continue into `/opsx:apply`.
 
 ## Integration Points
 
-- **`/opsx:propose`** — [`openspec-propose.md`](openspec-propose.md) owns the
+- **`/opsx:propose`** — [`openspec-propose.md`](../openspec-propose/SKILL.md) owns the
   mechanics; this skill owns voice and scoping.
 - **`@prd-writer`** — optional, only when commercial narrative is worth keeping.
 - **`@design-advisor`** — reads `design.md`, the artifact after this one.

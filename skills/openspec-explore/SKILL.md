@@ -291,7 +291,7 @@ But this summary is optional. Sometimes the thinking IS the value.
 
 ## Artifacts output
 
-When explore **creates or updates** files under `openspec/changes/`, end that response with `## Artifacts` per [`skills/openspec-artifacts-output.md`](openspec-artifacts-output.md). Skip the block on read-only thinking turns.
+When explore **creates or updates** files under `openspec/changes/`, end that response with `## Artifacts` per [`skills/openspec-artifacts-output/SKILL.md`](../openspec-artifacts-output/SKILL.md). Skip the block on read-only thinking turns.
 
 ## Guardrails
 
