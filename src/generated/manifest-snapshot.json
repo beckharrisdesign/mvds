@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-10T12:18:05-06:00",
-  "commit": "dae12d7",
+  "generatedAt": "2026-12-15T20:12:41+00:00",
+  "commit": "522599d",
   "dirty": true,
   "lock": {
     "fileKey": "C20nU0mROzk3Zr0I9BELJF",
@@ -14,7 +14,7 @@
       "detail": "Every foreground/background pairing at WCAG AA 4.5:1, light + dark.",
       "command": "npm run check:contrast",
       "verifiedAt": "build",
-      "result": "112 token pairings meet WCAG AA 4.5:1 in light + dark across 2 brands.",
+      "result": "152 token pairings (incl. 6 status-on-tint per mode) meet WCAG AA 4.5:1 in light + dark across 2 brands.",
       "status": {
         "level": "success",
         "label": "passing"
@@ -75,7 +75,7 @@
       "title": "Don’t drift from the color tokens",
       "description": "No hardcoded color — use the token utilities.",
       "rationale": "Color must flow through the token layer so it themes per context. AGENTS.md: never a generic Tailwind palette (text-slate-*), hex, or bg-white. The gray/primary/secondary ramps ARE tokens (src/index.css scales), so gray-* passes.",
-      "fix": "Use bg-background / text-foreground / text-muted-foreground, the semantic triad (success / neutral / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
+      "fix": "Use bg-background / text-foreground / text-muted-foreground, the semantic status set (success / neutral / warning / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
       "severity": "error",
       "enforcement": "automated",
       "checkKind": "forbid-source",
@@ -556,15 +556,15 @@
       "tally": [
         {
           "label": "color utilities",
-          "value": 45
+          "value": 47
         },
         {
           "label": "light tokens",
-          "value": 64
+          "value": 66
         },
         {
           "label": "dark overrides",
-          "value": 37
+          "value": 39
         },
         {
           "label": "spacing steps",
@@ -735,7 +735,7 @@
         },
         {
           "label": "declared variants",
-          "value": 151
+          "value": 152
         },
         {
           "label": "text styles",

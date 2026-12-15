@@ -5,7 +5,7 @@ import { Stack } from "@/components/layout"
 
 /**
  * Field — the shared anatomy every form control plugs into: label, a single
- * control slot, and one line of support text below (error wins over help).
+ * control slot, and one line of support text below (error > warning > help).
  * MVDS-authored (not vendored shadcn); the Phase-2 controls (Checkbox, Radio,
  * Switch, Textarea, Select) compose into this scaffold rather than each
  * re-implementing label/help/error wiring.
@@ -14,13 +14,17 @@ import { Stack } from "@/components/layout"
  * non-Fragment element: Field assigns it an id (generated unless the child
  * brings its own), points the label's `htmlFor` at it, links help/error via
  * `aria-describedby` (merged with any existing value), and sets
- * `aria-invalid` / `aria-required` while an error / `required` apply. Any
+ * `aria-invalid` / `aria-required` while an error / `required` apply. A
+ * `warning` is non-blocking ("unusual, but you can continue"): it is linked
+ * through `aria-describedby` like help, and never sets `aria-invalid` or
+ * `role="alert"` — those belong to an error, which replaces it. Any
  * other children shape renders unwired — bring your own attributes.
  */
 function Field({
   label,
   help,
   error,
+  warning,
   required,
   children,
   className,
@@ -29,8 +33,10 @@ function Field({
   label: string
   /** One line of guidance under the control. Suppressed while `error` is set. */
   help?: string
-  /** Validation message — replaces `help` and marks the control invalid. */
+  /** Validation message — replaces `warning` and `help` and marks the control invalid. */
   error?: string
+  /** Non-blocking heads-up — replaces `help`; the control stays valid. Suppressed while `error` is set. */
+  warning?: string
   required?: boolean
   children: React.ReactNode
 }) {
@@ -45,7 +51,8 @@ function Field({
     | { id?: string; "aria-describedby"?: string }
     | undefined
   const controlId = childProps?.id ?? generatedId
-  const description = error ?? help
+  const status = error ? "error" : warning ? "warning" : "help"
+  const description = error ?? warning ?? help
   const descriptionId = `${controlId}-description`
 
   let control = children
@@ -78,10 +85,15 @@ function Field({
         <p
           id={descriptionId}
           data-slot="field-description"
-          role={error ? "alert" : undefined}
+          data-status={status}
+          role={status === "error" ? "alert" : undefined}
           className={cn(
             "text-caption",
-            error ? "text-destructive" : "text-muted-foreground"
+            status === "error"
+              ? "text-destructive"
+              : status === "warning"
+                ? "text-warning"
+                : "text-muted-foreground"
           )}
         >
           {description}

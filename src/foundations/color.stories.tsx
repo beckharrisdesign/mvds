@@ -57,10 +57,11 @@ const SECTIONS: { title: string; swatches: Swatch[] }[] = [
     ],
   },
   {
-    title: "Status — semantic triad (good · neutral · bad)",
+    title: "Status — semantic set (good · neutral · attention · bad)",
     swatches: [
       { name: "success", bg: "bg-success", fg: "text-success-foreground" },
       { name: "neutral", bg: "bg-neutral", fg: "text-neutral-foreground" },
+      { name: "warning", bg: "bg-warning", fg: "text-warning-foreground" },
       { name: "destructive", bg: "bg-destructive", fg: "text-destructive-foreground" },
     ],
   },
@@ -222,12 +223,12 @@ export const Palette: Story = {
       </Stack>
     </Stack>
   ),
-  // Guard: tokens that no other story renders (the triad's success/neutral,
+  // Guard: status tokens (success/neutral/warning),
   // a gray rung, and one authored gradation step per family) must resolve to a
   // real, non-transparent fill — i.e. the tokens are wired, not just named.
   // Catches a deleted/renamed token that would otherwise be invisible.
   play: async ({ canvasElement }) => {
-    for (const token of ["success", "neutral", "gray-500", "primary-3", "secondary-3"]) {
+    for (const token of ["success", "neutral", "warning", "gray-500", "primary-3", "secondary-3"]) {
       const el = canvasElement.querySelector(`[data-token="${token}"]`)!
       await expect(getComputedStyle(el).backgroundColor).not.toBe(
         "rgba(0, 0, 0, 0)" // mvds-allow no-hardcoded-color — transparent sentinel read back from the browser, not an authored color

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
+import { AlertTriangle, CheckCircle2, CircleDashed, XCircle } from "lucide-react"
 import { Badge } from "./badge"
 import { Inline } from "@/components/layout"
 
@@ -8,7 +9,8 @@ import { Inline } from "@/components/layout"
  * Button — whose variants are an *action-emphasis* ladder — a Badge takes no
  * action, so its variants encode *meaning*: a **tone** for neutral labels
  * (`default`, `muted`, `outline`) and the **semantic status triad** as tints
- * (`success` / `neutral` / `destructive` — good / in-progress / bad). The
+ * (`success` / `neutral` / `warning` / `destructive` — good / in-progress /
+ * needs attention / bad). The
  * `variant` prop (a CVA variant) is what the Figma generate-library flow turns
  * into a component property.
  */
@@ -25,6 +27,7 @@ const meta = {
         "outline",
         "success",
         "neutral",
+        "warning",
         "destructive",
       ],
     },
@@ -53,18 +56,32 @@ export const Tone: Story = {
 }
 
 /**
- * Status — the semantic triad as tints: `success` (good), `neutral`
- * (in-progress / informational), `destructive` (bad). This is where a Badge
- * earns its keep — communicating state, not emphasis.
+ * Status — the semantic set as tints: `success` (good), `neutral`
+ * (in-progress / informational), `warning` (needs attention, you can still
+ * continue), `destructive` (bad — blocked or lost). This is where a Badge
+ * earns its keep — communicating state, not emphasis. Warning and destructive
+ * sit close in lightness, so a status badge carries an icon and a word, never
+ * hue alone.
  */
 export const Status: Story = {
   render: () => (
     <Inline gap={8}>
-      <Badge variant="success">Active</Badge>
-      <Badge variant="neutral">Pending</Badge>
-      <Badge variant="destructive">Failed</Badge>
+      <Badge variant="success"><CheckCircle2 aria-hidden="true" />Active</Badge>
+      <Badge variant="neutral"><CircleDashed aria-hidden="true" />Pending</Badge>
+      <Badge variant="warning"><AlertTriangle aria-hidden="true" />Expiring soon</Badge>
+      <Badge variant="destructive"><XCircle aria-hidden="true" />Failed</Badge>
     </Inline>
   ),
+  // Warning is wired to its token (a real tint fill and text color), not just named.
+  play: async ({ canvas }) => {
+    const warning = canvas.getByText("Expiring soon")
+    await expect(getComputedStyle(warning).backgroundColor).not.toBe(
+      "rgba(0, 0, 0, 0)" // mvds-allow no-hardcoded-color — transparent sentinel read back from the browser, not an authored color
+    )
+    await expect(getComputedStyle(warning).color).not.toBe(
+      getComputedStyle(canvas.getByText("Failed")).color
+    )
+  },
 }
 
 /**

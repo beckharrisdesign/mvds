@@ -23,8 +23,8 @@ founder's deliberate call; primitives are composed by consumers in *their own* r
   ❌ Don't suggest reverting to shadcn's off-grid defaults (`px-2.5`=10, `h-7`=28,
   `gap-1.5`=6). Icon glyph sizes and border-radius are dimensions, not spacing — leave
   them.
-- ✅ **Color via tokens; status via the semantic triad** (`success`/`neutral`/
-  `destructive`). ❌ Never suggest `text-gray-*`, hex, `bg-white`, or `text-green-500`.
+- ✅ **Color via tokens; status via the semantic set** (`success`/`neutral`/
+  `warning`/`destructive`). ❌ Never suggest `text-gray-*`, hex, `bg-white`, or `text-green-500`.
 - ✅ **Spacing is the parent's `gap` only** (Stack/Inline/Grid). ❌ Don't suggest
   margins to separate siblings, or raw `flex`/`grid` utilities for layout.
 - ✅ **A component's interactive affordances must fit everything `asChild` can

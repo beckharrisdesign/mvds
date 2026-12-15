@@ -66,13 +66,17 @@ generate must follow the system, not generic shadcn/Tailwind habits.
   `step-on-color-gradations`). A brand authors its own five per family.
   ❌ Never a generic Tailwind palette (`text-slate-500`) / hardcoded hex /
   `bg-white` / ad-hoc brand alpha (`bg-primary/10`).
-- ✅ **Status / intent via the semantic triad** — `success` (good), `neutral`,
-  `destructive` (bad). Use as text (`text-success`), a tint (`bg-success/10`), or
-  solid with its foreground (`bg-success text-success-foreground`). ❌ Never
-  `text-green-500` / `text-red-500`.
+- ✅ **Status / intent via the semantic set** — `success` (good), `neutral`,
+  `warning` (needs attention, you can still continue), `destructive` (bad:
+  blocked or lost). Use as text (`text-success`), a tint (`bg-success/10`), or
+  solid with its foreground (`bg-success text-success-foreground`). Warning and
+  destructive sit close in lightness, so status never rides on hue alone: pair
+  it with an icon and a word. ❌ Never `text-green-500` / `text-red-500` /
+  `bg-amber-50`.
 - ♿ **Contrast (WCAG AA):** every token foreground/background pairing must clear
   **4.5:1 in both modes** — including each status color solid with its
-  `-foreground`, and `text-success`/`text-destructive` etc. as text on
+  `-foreground`, each status color as text on its own tint, and
+  `text-success`/`text-destructive` etc. as text on
   `background`, and `muted-foreground` on `background`, `card` **and** `bg-muted`
   (no exceptions). Enforced by `npm run check:contrast`
   (token-level) **and** the a11y gate on stories.
