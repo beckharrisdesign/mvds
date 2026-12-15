@@ -173,6 +173,7 @@ npm run check:contrast     # token-level WCAG AA on every pairing, light + dark 
 npm run check:principles   # machine-enforced golden rules (color/margin/flex-grid/story coverage) — must pass
 npm run check:deps         # published dependency budget (tree size + no tooling-only deps) — must pass
 npm run check:figma        # Figma mapping + manifest drift (code ↔ conventions ↔ figma.lock.json) — must pass
+npm run check:release      # release drift: every feat/fix PR named in CHANGELOG, release not overdue, tag pushed, starter pin current — must pass
 npm test                   # the gate scripts, then every story in headless Chromium + axe a11y, LIGHT + DARK
 ```
 

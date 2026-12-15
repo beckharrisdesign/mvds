@@ -77,9 +77,14 @@ deliberately rejected as surface area MVDS doesn't need.
 
 ## In practice
 
-- **Cutting a release:** the `mvds-release-notes` skill drafts per-PR entries into
-  **Unreleased**; closing a release rolls them into a dated SemVer section (see
-  [CHANGELOG.md](../CHANGELOG.md)) and tags `vX.Y.Z` on the merge commit.
+- **Landing a change:** a `feat`/`fix` PR adds its own entry under **Unreleased**
+  in the same PR (the `mvds-release-notes` skill drafts it), or names itself in an
+  `<!-- internal: #N — reason -->` comment when nothing a consumer sees changed.
+  `npm run check:release` fails the PR otherwise.
+- **Cutting a release:** roll **Unreleased** into a dated SemVer section (see
+  [CHANGELOG.md](../CHANGELOG.md)), bump `package.json` and the starter pin, and
+  tag `vX.Y.Z` on the merge commit. `check:release` turns red when recorded work
+  has waited 30 days for this, or when a merged bump goes a week without its tag.
 - **Changing a principle:** edit `principles.config.mjs`, classify the change with
   the table above, and let it ride the next package version. Leave
   `manifest.version` alone unless you changed the manifest's *shape*.
