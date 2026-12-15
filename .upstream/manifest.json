@@ -1,7 +1,7 @@
 {
   "source": "beckharrisdesign/experiment-hub",
   "ref": "main",
-  "commit": "022d6ba",
+  "commit": "357c6e3",
   "_comment": "Files mirrored from the hub. Paths are identical on both sides; the baseline copy lives at .upstream/<path>. Adding a watched file is one line here plus its baseline copy (node scripts/check-upstream-drift.mjs --update fetches it).",
   "paths": [
     "openspec/schemas/experiment-hub-lite/schema.yaml",
@@ -9,15 +9,15 @@
     "openspec/schemas/experiment-hub-lite/templates/spec.md",
     "openspec/schemas/experiment-hub-lite/templates/design.md",
     "openspec/schemas/experiment-hub-lite/templates/tasks.md",
-    "skills/design-advisor.md",
-    "skills/prototype-builder.md",
-    "skills/prd-writer.md",
-    "skills/experiment-creator.md",
-    "skills/openspec-artifacts-output.md",
-    "skills/openspec-explore.md",
-    "skills/openspec-propose.md",
-    "skills/openspec-archive-change.md",
-    "skills/openspec-apply-change.md"
+    "skills/design-advisor/SKILL.md",
+    "skills/prototype-builder/SKILL.md",
+    "skills/prd-writer/SKILL.md",
+    "skills/experiment-creator/SKILL.md",
+    "skills/openspec-artifacts-output/SKILL.md",
+    "skills/openspec-explore/SKILL.md",
+    "skills/openspec-propose/SKILL.md",
+    "skills/openspec-archive-change/SKILL.md",
+    "skills/openspec-apply-change/SKILL.md"
   ],
   "_notWatched": "rules/*.mdc is deliberately excluded. MVDS's rules are effectively rewritten against AGENTS.md (figma.mdc ~117 changed lines, openspec-workflow.mdc ~80, github-workflow.mdc ~61) — watching them would report divergence we chose on purpose, every run, forever."
 }

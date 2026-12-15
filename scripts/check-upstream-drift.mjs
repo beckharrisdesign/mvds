@@ -9,6 +9,7 @@
 //   npm run check:upstream-drift                    warn-level (CI default today)
 //   node scripts/check-upstream-drift.mjs --diff    print what changed upstream
 //   node scripts/check-upstream-drift.mjs --strict  exit 1 on upstream drift
+//   node scripts/check-upstream-drift.mjs --fail-unreachable  exit 1 if the hub can't be read
 //   node scripts/check-upstream-drift.mjs --json    machine-readable summary
 //   node scripts/check-upstream-drift.mjs --report-md <path>   issue-ready markdown
 //   node scripts/check-upstream-drift.mjs --update  re-stamp after reconciling
@@ -35,6 +36,13 @@
 // Reconciling (when this reports): read the diff, port what is missed hardening,
 // consciously skip what is MVDS divergence, then re-stamp with --update.
 //
+// A watched file that 404s while the hub's HEAD answers is DRIFT (moved or
+// deleted upstream), never "unreachable". Scoring it as unreachable is how the
+// weekly job went green for twelve straight weeks from 2026-09-21 while the hub
+// moved every skill to skills/<name>/SKILL.md (scripts/lib/upstream-drift.mjs).
+// A hub that genuinely cannot be reached fails the scheduled run
+// (--fail-unreachable) and only warns at PR time.
+//
 // Warn-level on purpose: this reports on someone else's repo over the network,
 // so it must never be the reason an MVDS PR cannot merge. The scheduled
 // upstream-currency workflow is what makes sure a report is actually seen —
@@ -42,6 +50,7 @@
 // exactly how the last drift went unnoticed for a month.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { classifyUpstreamFetch, exitCodeFor } from "./lib/upstream-drift.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 
@@ -58,6 +67,9 @@ const valueOf = (flag) => {
 };
 
 const STRICT = has("--strict");
+// The scheduled workflow passes this: an unreachable hub fails the run instead of
+// exiting 0, so a blind week shows up red. PR-time leaves it off (warn-only).
+const FAIL_UNREACHABLE = has("--fail-unreachable");
 const UPDATE = has("--update");
 const AS_JSON = has("--json");
 const SHOW_DIFF = has("--diff") || UPDATE;
@@ -82,11 +94,16 @@ const { source: HUB, ref: REF = "main", paths: WATCHED } = manifest;
 /** Group a watched path for reporting: the schema layer vs the skills layer. */
 const groupOf = (path) => (path.startsWith("skills/") ? "skills" : "schema");
 
+/** Never throws: a failure is a result, so a 404 can be told apart from an outage. */
 async function fetchHubFile(path, ref) {
   const url = `https://raw.githubusercontent.com/${HUB}/${ref}/${path}`;
-  const res = await fetch(url, { headers: { "User-Agent": "mvds-upstream-drift" } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${path}`);
-  return res.text();
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": "mvds-upstream-drift" } });
+    if (!res.ok) return { path, ok: false, status: res.status, error: `${res.status} ${res.statusText}` };
+    return { path, ok: true, text: await res.text() };
+  } catch (error) {
+    return { path, ok: false, error: error.message };
+  }
 }
 
 async function fetchHubHeadSha() {
@@ -102,6 +119,14 @@ async function fetchHubHeadSha() {
   });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} — ${REF}`);
   return (await res.json()).sha.slice(0, 7);
+}
+
+async function fetchHead() {
+  try {
+    return { ok: true, sha: await fetchHubHeadSha() };
+  } catch (error) {
+    return { ok: false, error: error.message };
+  }
 }
 
 /** Line-level LCS. Files here are ~100-500 lines, so the O(n·m) table is fine. */
@@ -197,7 +222,9 @@ function buildReport({ stamp, head, drifted }) {
   ];
   for (const entry of drifted) {
     lines.push(
-      `### \`${entry.path}\` — ${entry.lines} line(s)`,
+      entry.gone
+        ? `### \`${entry.path}\` — gone from the hub (moved or deleted)`
+        : `### \`${entry.path}\` — ${entry.lines} line(s)`,
       "",
       "```diff",
       ...renderDiff(entry.diff, { color: false }),
@@ -246,31 +273,41 @@ async function main() {
   say(bold("Upstream currency (vs experiment-hub)"));
   say(`  copy stamped at ${bold(`experiment-hub@${manifest.commit}`)}`);
 
-  let head;
-  let fetched;
-  try {
-    head = await fetchHubHeadSha();
-    fetched = await Promise.all(
-      WATCHED.map(async (path) => [path, await fetchHubFile(path, REF)]),
-    );
-  } catch (error) {
-    // Someone else's repo, over the network. Never the reason a PR fails.
-    const message = `upstream currency check skipped — could not reach ${HUB} (${error.message})`;
+  const headResult = await fetchHead();
+  const files = headResult.ok
+    ? await Promise.all(WATCHED.map((path) => fetchHubFile(path, REF)))
+    : [];
+  const result = classifyUpstreamFetch({ head: headResult, files });
+
+  if (result.state === "unreachable") {
+    // Someone else's repo, over the network: never the reason a PR fails. On the
+    // schedule (--fail-unreachable) it is the reason the run goes red.
+    const message = `upstream currency check could not reach ${HUB} (${result.reason})`;
     if (AS_JSON) {
-      console.log(JSON.stringify({ ok: true, skipped: true, reason: message }, null, 2));
+      console.log(JSON.stringify({ ok: false, skipped: true, reason: message }, null, 2));
     } else {
       say(yellow(`  ⚠ ${message}`));
-      if (IN_ACTIONS) say(`::warning::${message}`);
+      if (IN_ACTIONS) say(`::${FAIL_UNREACHABLE ? "error" : "warning"}::${message}`);
     }
-    process.exit(0);
+    process.exit(exitCodeFor(result, { failUnreachable: FAIL_UNREACHABLE }));
   }
 
+  const { head, fetched, gone } = result;
   say(`  hub ${REF} at ${bold(`experiment-hub@${head}`)}`);
   say("");
 
   const drifted = [];
   const adapted = [];
+  for (const path of gone) {
+    // Watched here, absent at the hub's HEAD: moved or deleted upstream.
+    const baselinePath = join(BASELINE_DIR, path);
+    const baseline = existsSync(baselinePath) ? readFileSync(baselinePath, "utf8") : "";
+    const diff = diffLines(baseline, "");
+    drifted.push({ path, lines: changedCount(diff), diff, upstream: null, gone: true });
+    say(`  ${red("✗")} ${bold(path)} — gone from the hub at ${head} (moved or deleted). Update .upstream/manifest.json.`);
+  }
   const byGroup = { schema: { current: 0, drifted: 0 }, skills: { current: 0, drifted: 0 } };
+  for (const path of gone) byGroup[groupOf(path)].drifted++;
 
   for (const [path, upstream] of fetched) {
     const baselinePath = join(BASELINE_DIR, path);
@@ -321,6 +358,12 @@ async function main() {
     );
   }
 
+  if (UPDATE && gone.length) {
+    console.error(red(`✗ --update refused: ${gone.length} watched file(s) no longer exist at the hub.`));
+    console.error("  Point .upstream/manifest.json at their new paths first; re-stamping would bless a hole.");
+    process.exit(1);
+  }
+
   if (UPDATE) {
     for (const [path, upstream] of fetched) {
       const target = join(BASELINE_DIR, path);
@@ -360,7 +403,7 @@ async function main() {
           stamp: manifest.commit,
           head,
           watched: WATCHED.length,
-          drifted: drifted.map((entry) => ({ path: entry.path, lines: entry.lines })),
+          drifted: drifted.map((entry) => ({ path: entry.path, lines: entry.lines, gone: Boolean(entry.gone) })),
         },
         null,
         2,
