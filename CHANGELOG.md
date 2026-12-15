@@ -6,13 +6,118 @@ All notable changes to MVDS are recorded here. The format follows
 (`0.x`): per the house rules, breaking changes may land in any release until
 `1.0.0`.
 
-> The `mvds-release-notes` skill drafts a per-PR entry and posts it as a PR
-> comment; that draft is then landed here under **Unreleased**, and rolls into the
-> next tagged version when a release is cut.
+> Every `feat`/`fix` PR lands its own entry under **Unreleased** in the same PR
+> (the `mvds-release-notes` skill drafts one). A PR that changes nothing a
+> consumer installs or reads is named in an `<!-- internal: #N — reason -->`
+> comment instead. `npm run check:release` enforces both, and fails when recorded
+> work has waited 30 days for a release. Entries roll into the next tagged version
+> when a release is cut.
 
 ## [Unreleased]
 
 Nothing yet.
+
+## [0.6.0] - 2026-12-15
+
+The Table release. MVDS ships its first data-shaped component, built against
+two new principles that came from a hardcoded column width breaking a parallel
+build: let content size itself, and design for n, not for the mock. Behind that,
+the gates learned to prove they can fail. A declaration has to resolve to
+something, an emitted field has to have a reader, and every new check ships with
+the case it was written to catch. This release also adds a gate on the release
+itself, because 0.5.0 sat on npm for two months while eighteen PRs merged past
+it and `Unreleased` still said "Nothing yet."
+
+### Migration from 0.5.0
+
+1. **Light `--muted-foreground` is slightly darker** — `#737373` → `#707070`
+   (oklch 0.556 → 0.545). `text-muted-foreground` on `bg-muted` measured
+   **4.34:1**, under WCAG AA, and now measures 4.54:1. If you snapshot pixels,
+   expect muted text to move by that much in light mode. Dark mode and the
+   terracotta preset are unchanged.
+   ([#142](https://github.com/beckharrisdesign/mvds/pull/142))
+2. **`Card` now sets `--table-surface` to `--card`.** That's how a `Table`'s
+   sticky header inside a Card paints the card's surface and not the page's.
+   It's a no-op unless you render a `Table`.
+   ([#131](https://github.com/beckharrisdesign/mvds/pull/131))
+
+### Added
+
+- **`Table`** — `Table`, `TableCaption`, `TableHeader`, `TableBody`,
+  `TableRow`, `TableHead`, `TableCell`, `TableEmpty` and `TableScrollRegion`.
+  Every column is sized by what it means, never by pixels: a `60ch` measure for
+  long text, `32ch` for ids that wrap at their hyphens. It has a sticky header
+  on a new `--table-surface` token, `rules` (horizontal / vertical / both /
+  none) and `striped` on the gradation scale. `TableEmpty` keeps the headers and
+  takes your copy, because MVDS ships none. `TableScrollRegion` scrolls inside
+  itself, so the page never scrolls sideways, and it won't compile without an
+  accessible name. Stories cover empty, one, many, long, wide and 480px, in
+  light and dark. Mirrored into MVDS Core.
+  ([#131](https://github.com/beckharrisdesign/mvds/pull/131),
+  [#138](https://github.com/beckharrisdesign/mvds/pull/138),
+  [#141](https://github.com/beckharrisdesign/mvds/pull/141))
+- **Four principles** — 20 → 24 in the manifest.
+  `no-fixed-content-dimensions` (*let content size itself*, enforced). No
+  absolute px dimension on an axis content flows along: say a max, a ratio, a
+  token or an intrinsic instead. `scale-to-the-data` (*design for n, not for the
+  mock*, guiding). Every collection holds up at 0, at 1, at many, long and wide.
+  `declarations-must-resolve` and `outputs-need-readers` turn the gate lessons
+  below into manifest records.
+  ([#129](https://github.com/beckharrisdesign/mvds/pull/129))
+- **`check:release`** — the gate this release is the first to pass. It checks
+  that every feat/fix PR since the last tag is named here, and that package.json's
+  version has a section. It also fails when recorded work has waited more than
+  30 days without a release, when a merged version bump goes a week without
+  its tag, and when `examples/starter`'s pin no longer resolves to the current
+  version. On a PR it claims that PR's own commits, so
+  a feature names itself in `Unreleased` as it lands instead of being
+  reconstructed later. ([#146](https://github.com/beckharrisdesign/mvds/pull/146))
+
+### Changed
+
+- **The gates prove they can fail.** A finite mapping in `figma/conventions.mjs`
+  is now a `{ source, target, members }` record that `check:figma` expands, and
+  M0 fails on a record it doesn't recognise instead of skipping it. Every key
+  the snapshot generator writes must have a reader under `src/` or a stated
+  reason. Every new check in `scripts/lib/` is a pure function with a test that
+  feeds it the bug it exists for.
+  ([#128](https://github.com/beckharrisdesign/mvds/pull/128))
+- **The Figma sync stamps are gated.** `tokenSync` and `componentSync` in
+  `figma.lock.json` used to be checked by nothing. They now hold a fixed result
+  vocabulary, zero recorded mismatches, a real past date and a real commit
+  (S1–S6). The dead `commitsBehind` field is gone.
+  ([#127](https://github.com/beckharrisdesign/mvds/pull/127))
+- **The package's homepage is mvds.beckharrisdesign.com.**
+  ([#144](https://github.com/beckharrisdesign/mvds/pull/144))
+
+### Fixed
+
+- **The OpenSpec layer is current with experiment-hub again, and its drift
+  check can fail.** The hub moved its skills to `skills/<name>/SKILL.md` in
+  September. The weekly check read the resulting 404 as "hub unreachable" and
+  passed for twelve weeks while the copy fell behind. Skills now use the hub's
+  layout, `experiment-hub-lite` carries the hub's proposal-time Figma round,
+  and a missing file counts as drift. A hub the scheduled run can't read turns
+  the run red. ([#145](https://github.com/beckharrisdesign/mvds/pull/145))
+- **`text-muted-foreground` on `bg-muted` clears AA in light mode**, and
+  `check:contrast` now measures that pair, so it can't regress. Found by a
+  consuming experiment's axe run. See Migration.
+  ([#142](https://github.com/beckharrisdesign/mvds/pull/142))
+- **The Figma z-layer mapping points at the tokens that exist.** It still named
+  `--z-*` after the rename to `--z-index-*`, and nothing executed it.
+  ([#124](https://github.com/beckharrisdesign/mvds/pull/124))
+- **The base `--radius` is tracked in the Figma lock** (`Sizing/radius`,
+  `VariableID:2:21`), and a binding is checked by what it resolves to, not only
+  by its name. ([#130](https://github.com/beckharrisdesign/mvds/pull/130))
+- **`check:principles` reports the files it checked, not the files it walked.**
+  It had claimed 87 against 75 actually examined.
+  ([#121](https://github.com/beckharrisdesign/mvds/pull/121))
+- **`repository.url` is in npm's canonical form**, so publish stops
+  auto-correcting it. ([#123](https://github.com/beckharrisdesign/mvds/pull/123))
+
+<!-- internal: #134 #136 — CI runner pin and Playwright install; #135 — post-merge
+     hook; #137 — landing-page Figma card count; #140 — 1Password secret sync.
+     Repo tooling only: nothing a consumer installs or reads changed. -->
 
 ## [0.5.0] - 2026-10-13
 
@@ -521,7 +626,8 @@ verification gates.
   `background`.
   ([#9](https://github.com/beckharrisdesign/mvds/pull/9))
 
-[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.5.0...main
+[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.6.0...main
+[0.6.0]: https://github.com/beckharrisdesign/mvds/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/beckharrisdesign/mvds/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/beckharrisdesign/mvds/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/beckharrisdesign/mvds/compare/v0.2.0...v0.3.0

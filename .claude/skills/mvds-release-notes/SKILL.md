@@ -5,6 +5,12 @@ description: Draft a release-notes entry for the most recently merged PR in beck
 
 # MVDS release-notes drafter
 
+> **Where the entry lands.** Since 0.6.0 a `feat`/`fix` PR carries its own entry
+> under `Unreleased` in `CHANGELOG.md` — `npm run check:release` fails a PR that
+> doesn't. Run this on the open PR to draft that entry, and commit it there. The
+> post-merge PR comment below is still useful for the prose, but it is no longer
+> where the record lives.
+
 ## Steps
 
 1. **Find and read the PR.** Use `mcp__github__list_pull_requests` (state: closed,

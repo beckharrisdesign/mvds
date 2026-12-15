@@ -70,6 +70,30 @@ jobs:
       - name: Test (Storybook stories, light + dark, a11y)
         run: npm test
 
+  # Release drift: is what merged reaching consumers? 0.5.0 sat on npm for two
+  # months while eighteen PRs merged past it and `Unreleased` said "Nothing yet",
+  # with every other gate green. Its own job because it needs full history and
+  # tags (fetch-depth: 0) and no dependencies — node builtins only.
+  # MVDS_PR_NUMBER lets a PR's unnumbered branch commits claim the PR, so a
+  # feat/fix PR has to name itself in Unreleased before it can merge.
+  release-drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Release drift (changelog, tag, starter pin)
+        run: npm run check:release
+        env:
+          MVDS_PR_NUMBER: ${{ github.event.pull_request.number }}
+
   # The consumer path a newcomer actually walks. Deliberately independent of the
   # job above: it installs the PUBLISHED package into examples/starter with no
   # auth and no .npmrc, builds it, and asserts the emitted CSS proves both the

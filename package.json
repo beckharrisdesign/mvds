@@ -1,6 +1,6 @@
 {
   "name": "@beckharrisdesign/mvds",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
     "access": "public"
@@ -57,7 +57,8 @@
     "test": "npm run test:scripts && npm run test:light && npm run test:dark",
     "test:scripts": "vitest --project scripts run",
     "test:light": "vitest --project storybook run",
-    "test:dark": "VITE_SB_THEME=dark vitest --project storybook run"
+    "test:dark": "VITE_SB_THEME=dark vitest --project storybook run",
+    "check:release": "node scripts/check-release.mjs"
   },
   "peerDependencies": {
     "react": "^19",
