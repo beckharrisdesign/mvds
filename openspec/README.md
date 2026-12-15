@@ -44,7 +44,7 @@ deliberate MVDS divergence), then `node scripts/check-upstream-drift.mjs --updat
 `rules/*.mdc` is deliberately **not** watched: MVDS's rules are rewritten against `AGENTS.md`, so tracking them would
 report chosen divergence forever.
 
-**Workflow (mvds-default):** Human anchor → `/opsx:propose` (one artifact per approval) → specs → **discovery** (`0.0 As-is` → `0.5 Eval` → `0.6 Eval Summary` — founder stop before any proposal exists) → design (`1.0` conditioned on the approved summary; iterate Figma per `rules/figma.mdc`; `1.5 Eval Delta` findings ledger, informational) → tasks → `/opsx:apply` → draft PR per AGENTS.md → `/opsx:archive` after merge.
+**Workflow (mvds-default):** Human anchor → `/opsx:propose` (one artifact per approval) with a rough Figma round (`0.0 As is` + `01.0 Propose:`, hub order since 2026-12-15, trial) → specs → **discovery** (`0.5 Eval` of the as-is, blind to `01.0` → `0.6 Eval Summary` — founder stop before any conditioned round) → design (`1.0` conditioned on the approved summary, pages from `02.0`; iterate Figma per `rules/figma.mdc`; `1.5 Eval Delta` findings ledger, informational) → tasks → `/opsx:apply` → draft PR per AGENTS.md → `/opsx:archive` after merge.
 
 **The eval:** rubric = `principles.config.mjs` records carrying an `evalLens`
 (all ten Nielsen heuristics ship with one); runs in an isolated subagent

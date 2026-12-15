@@ -15,9 +15,11 @@ to build — `$ARGUMENTS`.
    anchor before `proposal.md`, and **one artifact per turn** — write it, show it,
    stop for approval before the next.
 2. The default schema is **`mvds-default`**
-   ([`openspec/config.yaml`](../../../openspec/config.yaml)), which adds the
-   **discovery** stage — `0.0 As-is` → `0.5 Eval` → `0.6 Eval Summary` (founder
-   stop) before design `1.0`, then the informational `1.5 Eval Delta`. Its
+   ([`openspec/config.yaml`](../../../openspec/config.yaml)). The proposal
+   carries a rough Figma round (`0.0 As is` + `01.0 Propose:`); then the
+   **discovery** stage — `0.5 Eval` of the as-is, blind to `01.0` → `0.6 Eval
+   Summary` (founder stop) before design `1.0` (pages from `02.0`), then the
+   informational `1.5 Eval Delta`. Its
    per-artifact `instruction` fields carry the MVDS constraints;
    `openspec instructions <artifact-id> --change "<name>" --json` surfaces them, and
    [`openspec/schemas/mvds-default/schema.yaml`](../../../openspec/schemas/mvds-default/schema.yaml)

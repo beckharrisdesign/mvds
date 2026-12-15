@@ -2,7 +2,8 @@
 
 ## As-is (0.0)
 
-> The current surface, captured before any proposal exists.
+> The current surface. The `0.0 As is` page is drawn with the proposal's Figma
+> round; complete it here if the eval needs more. The eval never sees `01.0`.
 
 | Item | Value |
 | --- | --- |
