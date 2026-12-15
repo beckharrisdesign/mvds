@@ -107,14 +107,23 @@ the gate decides.
 ## Figma round
 
 > Rough first round, made with this proposal and before the eval
-> (`rules/figma.mdc`). A surface question (token + three components), so a
+> (`rules/figma.mdc`).
+>
+> **Library check, open question:** the plugin-API listing
+> `figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()` returned `[]`
+> in this file even though MVDS Core is added (Figma's Manage libraries dialog
+> says "Added via draft defaults", and the MCP `get_libraries` agrees). So the
+> `rules/figma.mdc` gate check gives a false negative for draft-default
+> libraries. Reported to Figma. Whether the rule should switch to
+> `get_libraries` is the founder's call. A surface question (token + three components), so a
 > design file, not a board.
 
 | Item | Value |
 | --- | --- |
 | File | [add-warning-token](https://www.figma.com/design/r9AKGGSkbWrl1njlV6hQkb) (`r9AKGGSkbWrl1njlV6hQkb`), Beck Harris Design team |
 | `0.0 As is` | page `0:1`, frame `1:2`: SSO's amber surfaces as they ship today: limit banner, required-field line, queued-item note, admin pills, usage meter |
-| `01.0 Propose: add-warning-token` | rough, not eval-conditioned: token swatches + Badge / Callout / Field with warning, light + dark |
+| `01.0 Propose: add-warning-token` | page `5:29`, frames `5:30` (Light) / `5:76` (Dark): rough, not eval-conditioned. Status swatches, Badge `warning`, Callout `tone="warning"`, Field warning message |
+| Library | MVDS Core added to the file (team draft default; `get_libraries` lists it under `libraries_added_to_file`). Core Tokens/Scales bound by key. `warning`, `warning-foreground`, `warning-tint` live in a local **Proposed — not in MVDS Core** collection, flagged as reference per `rules/figma.mdc`. |
 
 ## Optional links
 
