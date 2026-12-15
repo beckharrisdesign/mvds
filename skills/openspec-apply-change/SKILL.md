@@ -124,7 +124,7 @@ Implement tasks from an OpenSpec change.
 
    **Never:** `gh pr merge`, approve/review the PR, or mark ready for review unless Katy explicitly asks.
 
-**Artifacts output (required):** Follow [`skills/openspec-artifacts-output/SKILL.md`](openspec-artifacts-output.md). After reading `contextFiles`, include `## Artifacts` with repo-relative links to every context path (and any `tasks.md` or change file edited this session). On session end or when all tasks are `[x]`, list all artifact files for the change via status JSON.
+**Artifacts output (required):** Follow [`skills/openspec-artifacts-output/SKILL.md`](../openspec-artifacts-output/SKILL.md). After reading `contextFiles`, include `## Artifacts` with repo-relative links to every context path (and any `tasks.md` or change file edited this session). On session end or when all tasks are `[x]`, list all artifact files for the change via status JSON.
 
 **Output During Implementation**
 
