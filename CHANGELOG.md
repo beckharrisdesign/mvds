@@ -15,7 +15,9 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **OpenSpec `mvds-default`: a rough Figma round now comes with the proposal, before the eval (trial).** Under the hub's order, the proposal carries `0.0 As is` + a rough `01.0 Propose:`. The discovery eval stays blind to it, and design's eval-conditioned rounds start at `02.0`. This only applies to changes created from now on. (#147)
 
 ## [0.6.0] - 2026-12-15
 
