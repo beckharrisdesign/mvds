@@ -51,8 +51,8 @@ export const conventions = {
   //
   // Opacity-modified utilities (`bg-destructive/10`) bind a DERIVED tint
   // variable named `Color/{token}-tint` whose rgba VALUE carries the alpha per mode
-  // (e.g. Color/destructive-tint = destructive @ a0.10 light / a0.20 dark, mirroring
-  // `bg-destructive/10 dark:bg-destructive/20`). Alpha lives in the variable —
+  // (e.g. Color/destructive-tint = destructive @ a0.10 light / a0.15 dark, mirroring
+  // `bg-destructive/10 dark:bg-destructive/15`). Alpha lives in the variable —
   // NOT as paint opacity, which Figma drops when instances re-resolve modes
   // (verified 2026-06-09 sync). Derived tints are Figma-only variables in the
   // Tokens collection; their IDs are recorded in figma.lock.json.
@@ -74,7 +74,7 @@ export const conventions = {
         pattern: "Color/{name}-tint",
         collection: "Tokens",
       },
-      members: ["destructive", "success", "neutral", "muted", "foreground"],
+      members: ["destructive", "success", "neutral", "warning", "muted", "foreground"],
 
       // Tokens used with an alpha in code that deliberately have NO tint
       // variable. A reason is required — this is the three-state census

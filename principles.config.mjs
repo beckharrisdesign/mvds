@@ -84,7 +84,7 @@ export const baseManifest = {
         pattern:
           /#[0-9a-fA-F]{3,8}\b|\b(?:text|bg|border|ring|fill|stroke)-(?:slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b|\bbg-(?:white|black)\b|\b(?:rgb|hsl)a?\(/,
       },
-      fix: "Use bg-background / text-foreground / text-muted-foreground, the semantic triad (success / neutral / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
+      fix: "Use bg-background / text-foreground / text-muted-foreground, the semantic status set (success / neutral / warning / destructive), gray-*, or a gradation step (primary-1…5 / secondary-1…5).",
       docs: "AGENTS.md (Golden rules — Color via tokens)",
       source: FOUNDER,
     },

@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect } from "storybook/test"
 import { Info, AlertTriangle, CheckCircle2 } from "lucide-react"
 import { MediaFrame } from "./media-frame"
 import { Blockquote } from "./blockquote"
 import { Callout } from "./callout"
 import { Hero } from "./hero"
-import { Stack, Grid } from "@/components/layout"
+import { Stack, Grid, Inline } from "@/components/layout"
+import { Button } from "@/components/ui/button"
 
 /**
  * Content block primitives — the four layout atoms that headless-CMS consumers
@@ -94,7 +96,7 @@ export const CalloutStory: Story = {
       <Callout icon={<Info className="size-4" />}>
         Informational note. Use for context or additional details that support the main content.
       </Callout>
-      <Callout icon={<AlertTriangle className="size-4" />}>
+      <Callout tone="warning" icon={<AlertTriangle className="size-4" />}>
         Warning. Something the reader should check before proceeding.
       </Callout>
       <Callout icon={<CheckCircle2 className="size-4" />}>
@@ -102,6 +104,37 @@ export const CalloutStory: Story = {
       </Callout>
     </Stack>
   ),
+}
+
+/**
+ * Callout `tone="warning"` — a limit-reached notice. Says what happened, why,
+ * and what to do next, with the next step as actions. Meaning rides on the
+ * icon, the title word and a screen-reader "Warning:" prefix, not on color.
+ * Keep all text `text-foreground` here: `muted-foreground` fails AA (4.32:1)
+ * on the warning tint.
+ */
+export const CalloutWarning: Story = {
+  name: "Callout — warning (limit reached)",
+  render: () => (
+    <Callout tone="warning" icon={<AlertTriangle className="size-4" />}>
+      <Stack gap={8}>
+        <p className="text-body font-medium">Photo scan limit reached</p>
+        <p>
+          You've used all 20 photo scans this month. Scans reset on Jan 1. You
+          can still add seeds by hand.
+        </p>
+        <Inline gap={8}>
+          <Button size="sm">Upgrade for unlimited scans</Button>
+          <Button size="sm" variant="outline">Enter by hand</Button>
+        </Inline>
+      </Stack>
+    </Callout>
+  ),
+  play: async ({ canvasElement }) => {
+    const callout = canvasElement.querySelector('[data-slot="callout"]')!
+    await expect(callout).toHaveAttribute("data-tone", "warning")
+    await expect(callout.textContent).toMatch(/^Warning: /)
+  },
 }
 
 /**

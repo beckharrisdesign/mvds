@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url"
 import { dirname, join } from "node:path"
 import { oklchStrToRgb, contrastRatio } from "./color.mjs"
 import { resolveTokenAliases } from "./lib/token-aliases.mjs"
+import { evaluateTintPairs } from "./lib/tint-contrast.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const css = readFileSync(join(ROOT, "src/index.css"), "utf8")
@@ -82,6 +83,7 @@ const AA_PAIRS = [
   ["accent-foreground", "accent"],
   ["destructive-foreground", "destructive"],
   ["success-foreground", "success"],
+  ["warning-foreground", "warning"],
   ["neutral-foreground", "neutral"],
   ["muted-foreground", "background"],
   ["muted-foreground", "card"],
@@ -93,6 +95,8 @@ const AA_PAIRS = [
   ["muted-foreground", "table-surface"],
   // status colors used AS text on the page background
   ["success", "background"],
+  ["warning", "background"],
+  ["warning", "card"],
   ["destructive", "background"],
   ["neutral", "background"],
   // Gradation-scale role contracts (openspec: stepped-scales). Steps 1–2 are
@@ -111,6 +115,22 @@ const AA_PAIRS = [
   ["secondary-5", "background"],
   ["secondary-5", "card"],
 ]
+
+// Status text on its OWN tint (status Badge `bg-x/10 dark:bg-x/15`, warning
+// Callout), over each page surface. The pairs above compare opaque tokens only,
+// so a color could pass on the page and fail on its tint unmeasured — success
+// sat at 4.50:1 there, ungated, and destructive at dark /20 measured 4.13:1 on
+// the terracotta card. Alphas mirror badge.tsx / callout.tsx: change one,
+// change both. (Button's destructive variant tints at /20–/30 and is NOT
+// covered here — an open finding, see add-warning-token's PR.)
+const TINT_PAIRS = ["success", "warning", "destructive"].flatMap((s) =>
+  ["background", "card"].map((over) => ({
+    fg: s,
+    tint: s,
+    over,
+    alpha: { light: 0.1, dark: 0.15 },
+  }))
+)
 
 const AA = 4.5
 const failures = []
@@ -136,6 +156,11 @@ for (const [brand, modes] of Object.entries(BRANDS)) {
       checked++
       if (ratio < AA) failures.push(`${label}: ${fg} on ${bg} — ${ratio.toFixed(2)}:1 (needs ${AA}:1)`)
     }
+    const tint = evaluateTintPairs({
+      tokens, pairs: TINT_PAIRS, mode, label, toRgb: oklchStrToRgb, contrast: contrastRatio, min: AA,
+    })
+    checked += tint.checked
+    failures.push(...tint.failures)
   }
 }
 
@@ -146,5 +171,5 @@ if (failures.length) {
 }
 const brandCount = Object.keys(BRANDS).length
 console.log(
-  `✓ ${checked} token pairings meet WCAG AA ${AA}:1 in light + dark across ${brandCount} brand${brandCount === 1 ? "" : "s"}.`
+  `✓ ${checked} token pairings (incl. ${TINT_PAIRS.length} status-on-tint per mode) meet WCAG AA ${AA}:1 in light + dark across ${brandCount} brand${brandCount === 1 ? "" : "s"}.`
 )

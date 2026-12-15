@@ -3,7 +3,7 @@
 // the cva() in src/components/ui/badge.tsx by `npm run check:figma`.
 //
 // One `variant` axis, deliberately NOT Button's emphasis ladder: tone options
-// are neutral labels/tags, status options are the AGENTS.md semantic triad as
+// are neutral labels/tags, status options are the AGENTS.md semantic set as
 // tints. No `state` axis — Badge has no disabled affordance in code.
 
 export default {
@@ -15,7 +15,7 @@ export default {
     {
       name: "variant",
       source: { kind: "cva", export: "badgeVariants", axis: "variant" },
-      options: ["default", "muted", "outline", "success", "neutral", "destructive"],
+      options: ["default", "muted", "outline", "success", "neutral", "warning", "destructive"],
     },
   ],
   defaults: { variant: "default" },
@@ -46,10 +46,11 @@ export default {
       default: { fill: { var: "primary" }, textFill: { var: "primary-foreground" } },
       muted: { fill: { var: "muted" }, textFill: { var: "foreground" } },
       outline: { fill: null, stroke: { var: "border" }, textFill: { var: "foreground" } },
-      // Status — the semantic triad as /10 tints (dark-mode /15–/20 shifts ride
+      // Status — the semantic set as /10 tints (dark-mode /15 shifts ride
       // the bound variable; Figma shows the light-mode tint per mode switch).
       success: { fill: { var: "success", opacity: 0.1 }, textFill: { var: "success" } },
       neutral: { fill: { var: "neutral", opacity: 0.1 }, textFill: { var: "foreground" } },
+      warning: { fill: { var: "warning", opacity: 0.1 }, textFill: { var: "warning" } },
       destructive: { fill: { var: "destructive", opacity: 0.1 }, textFill: { var: "destructive" } },
     },
   },

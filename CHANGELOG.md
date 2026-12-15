@@ -15,6 +15,15 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`warning` status token**: needs attention, you can still continue. `--warning` / `--warning-foreground` in light and dark, plus `Badge variant="warning"`, `Callout tone="warning"` (tint, 4px inline-start edge, screen-reader "Warning:"), and `Field warning` (non-blocking: no `aria-invalid`, error > warning > help). Mirrored into MVDS Core. (#148)
+- **`check:contrast` measures status text on its own tint.** Success, warning and destructive are each checked on their `/10` (light) and `/15` (dark) tint over `background` and `card`. Before this, success sat at 4.50:1 on its tint with nothing measuring it. (#148)
+
+### Changed
+
+- **Destructive Badge dark tint is `/15`, down from `/20`.** At `/20`, destructive text measured 4.13:1 on the terracotta dark card, which fails AA. (#148)
+
 ### Changed
 
 - **OpenSpec `mvds-default`: a rough Figma round now comes with the proposal, before the eval (trial).** Under the hub's order, the proposal carries `0.0 As is` + a rough `01.0 Propose:`. The discovery eval stays blind to it, and design's eval-conditioned rounds start at `02.0`. This only applies to changes created from now on. (#147)

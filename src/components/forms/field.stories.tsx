@@ -45,6 +45,12 @@ export const States: Story = {
       <Field {...args} label="Required" required help="Needed to sign in." />
       <Field
         {...args}
+        label="With warning"
+        help="We never share your email."
+        warning="This looks like a work address. You can still use it."
+      />
+      <Field
+        {...args}
         label="With error"
         help="We never share your email."
         error="Enter a valid email address."
@@ -75,5 +81,47 @@ export const A11yWiring: Story = {
       "aria-describedby",
       description.getAttribute("id") as string
     )
+  },
+}
+
+/**
+ * Warning — a non-blocking heads-up. It replaces help, is linked through
+ * aria-describedby, and leaves the control valid: no aria-invalid, no
+ * role="alert" (those mean "you can't continue").
+ */
+export const Warning: Story = {
+  args: {
+    label: "Sow-by date",
+    help: "From the seed packet.",
+    warning: "This date is in the past. You can still save it.",
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText(/Sow-by date/)
+    await expect(input).not.toHaveAttribute("aria-invalid")
+    await expect(canvas.queryByRole("alert")).toBeNull()
+    await expect(canvas.queryByText("From the seed packet.")).toBeNull()
+    const description = canvas.getByText(/This date is in the past/)
+    await expect(input).toHaveAttribute(
+      "aria-describedby",
+      description.getAttribute("id") as string
+    )
+  },
+}
+
+/**
+ * WarningAndError — precedence. When both are set the error wins: only the
+ * error shows, it is announced as an alert, and the control is invalid.
+ */
+export const WarningAndError: Story = {
+  args: {
+    label: "Sow-by date",
+    warning: "This date is in the past. You can still save it.",
+    error: "Enter a date as MM/DD/YYYY.",
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText(/Sow-by date/)
+    await expect(input).toHaveAttribute("aria-invalid", "true")
+    await expect(canvas.getByRole("alert")).toHaveTextContent("Enter a date as MM/DD/YYYY.")
+    await expect(canvas.queryByText(/This date is in the past/)).toBeNull()
   },
 }
