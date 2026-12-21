@@ -121,8 +121,8 @@ that doesn't exist fails, following `declarations-must-resolve`.
 ### 3. How the existing gates read them
 
 - **`check:principles`** gets one new check kind that parses the JSX.
-  `principles.types.ts` already reserves a place for an AST check. TypeScript is
-  already a devDependency, so MVDS adds no package.
+  `principles.types.ts` already reserves a place for an AST check. The parser is
+  a new devDependency, bundled into the check (design D6).
 - **The edit hook** needs no new wiring: it already runs `check:principles --file`.
 - **CI** needs no new job: `check:principles` already blocks.
 - **`check:figma`** makes the same checks as today, reading each manifest's `figma`
@@ -222,8 +222,8 @@ The seven consumers, confirmed by Katy:
   `scripts/generate-manifest-snapshot.mjs`, `scripts/lib/figma-*.mjs` and their tests,
   comments in `figma/conventions.mjs`, `docs/SYNC.md`, and the
   `mvds-figma-component-sync` skill.
-- **Dependencies:** no new runtime package. `check:deps` is at 50 of 55. How a consumer
-  gets the parser (most likely its own TypeScript) is a design question.
+- **Dependencies:** no new runtime package. `check:deps` is at 50 of 55. The parser is
+  bundled, so consumers install nothing extra (design D6).
 - **Versioning:** a new `error` principle is a **minor** bump, and a new check kind bumps
   the manifest schema version (`docs/VERSIONING.md`).
 - **Site:** the new principle appears in the existing principles list, because that list
