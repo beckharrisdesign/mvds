@@ -1,4 +1,4 @@
-# Add component contracts: check how a component is used, not only how it is styled
+# Add component manifests: one file per component, covering how it's used and how it's mirrored
 
 ## Human anchor
 
@@ -11,30 +11,38 @@
 > "a gate that can't resolve a component (aliases, barrels, packages) should fail
 > loudly"
 
+> "can we unify the model to just call it another manifest, but for components this
+> time? I'm wary of yet another kind of doc"
+
 ## Outcomes
 
 - **Who:** agents and people building UI from MVDS, in this repo and in the Labs
   experiments that install it.
 - **Job:** find out that a component is being misused while writing the code, with
-  the reason and the fix, instead of in review or never.
+  the reason and the fix, and find everything MVDS knows about a component in one file.
 - **Done when:**
-  1. Every component exported from `src/index.ts` (49 today) has a contract, or a
-     recorded reason it doesn't need one.
-  2. `npm run check:principles` fails on a contract violation and names the file,
-     the line, the component, the reason and the fix. The edit hook says the same
-     at the keystroke.
-  3. An MVDS component the gate can't trace to a contract **fails** the gate. It is
+  1. Every component file in `ui/`, `forms/`, `blocks/` and `layout/` (26 today) has one
+     manifest beside it, and `figma/components/` is gone.
+  2. Every component exported from `src/index.ts` (49 today) has usage rules in a
+     manifest, or a recorded reason it doesn't need any.
+  3. `npm run check:principles` fails on misuse and names the file, the line, the
+     component, the reason and the fix. The edit hook says the same at the keystroke.
+  4. An MVDS component the gate can't trace to a manifest **fails** the gate. It is
      never skipped.
-  4. The contracts ship in the npm package, so a consuming app can read them and
-     run the same check.
+  5. `npm run check:figma` reports the same coverage as before the move: 20 mirrored,
+     6 not mirrored.
+  6. The usage rules ship in the npm package, so a consuming app can read them and run
+     the same check.
 - **Not doing:**
   - Changing any component's API or look. The Button height gap below is its own
     change, and it lands first.
+  - Changing the Figma file, or growing the mirror. The Figma data moves; it doesn't
+    change.
   - Editing experiment-hub. Adoption there is its own change, in that repo.
   - Restating what TypeScript already enforces.
   - systomic's other rules (motion, cursor, date handling and so on).
   - Wiring the company → experiment → product cascade.
-  - A new Storybook page or landing-page section for contracts.
+  - A new Storybook page or landing-page section for component manifests.
 
 ## Why
 
@@ -54,33 +62,48 @@ components spread native props, so `style` and any `className` always type-check
 | `CardDescription` used 8 times with no `Card` anywhere | `svg-to-stitch` | Real misuse: a card part borrowed as small muted text |
 | 47 of 145 `Button`s override their height | 33 in `pdf-metadata-viewer`, 12 of 12 in `exec-function-assessment`, 1 each in `estate-sale-planner` and `svg-to-stitch` | Probably **our** gap: most of them reach for a 44–48px touch target, and Button stops at 40 |
 
-The second row is a warning about this change. A contract that banned height overrides
+The second row is a warning about this change. A usage rule that banned height overrides
 would turn four experiments red for working around something MVDS doesn't offer.
-Contracts should describe misuse, not punish a missing size.
+Usage rules should describe misuse, not punish a missing size.
+
+**A second file per component would be one too many.** 20 of the 26 component files already
+have a manifest, in `figma/components/`. Adding a separate usage file would mean two files
+to keep in step, and two lists of which components are covered.
 
 ## What changes
 
-### 1. Where contracts live: beside the component, assembled into the manifest
+### 1. One manifest per component, beside the component
 
-**Decided:** one data file per component file (`button.contract.mjs` beside
-`button.tsx`), listed in a root `contracts.config.mjs`. One new record in
-`principles.config.mjs`, `component-contracts`, points at that list. The rule's
-severity and scope then work like every other principle's.
+`button.manifest.mjs` sits next to `button.tsx` and has two sections:
+
+| Section | Answers | Comes from |
+| --- | --- | --- |
+| `usage` | How may this be used? | New |
+| `figma` | How is it mirrored, or why isn't it? | Moved from `figma/components/*.figma.mjs`, plus the six `notMirrored` reasons |
+
+That leaves two kinds of manifest to know about:
+
+- **Principles manifest** (`principles.config.mjs`): rules for the whole system. It gains
+  one record, `component-usage`, which turns the usage check on. Severity and scope work
+  like every other principle's.
+- **Component manifests**: everything about one component.
+
+A root `components.config.mjs` lists them, replacing `figma/components.config.mjs`.
+System-wide Figma files stay in `figma/`: `conventions.mjs`, `figma.lock.json` and
+`exports/`.
 
 | Option | For | Against |
 | --- | --- | --- |
-| All inline in `principles.config.mjs` | One file | It holds system-wide rules. 49 components would bury them, and a component edit wouldn't show its contract in the same folder |
-| JSDoc tags in the `.tsx` (systomic's way) | Closest to the code | `npx shadcn add` overwrites `ui/` files, taking the tags with it. The built JS drops comments; only the `.d.ts` keeps them |
-| **Colocated data file + root list** | Survives a shadcn re-add, reviewed next to the component, plain data that can ship | One more file per component |
+| All inline in `principles.config.mjs` | One file | It holds system-wide rules. 49 components would bury them |
+| JSDoc tags in the `.tsx` (systomic's way) | Closest to the code | `npx shadcn add` overwrites `ui/` files, taking the tags with it. The built JS drops comments |
+| A usage file beside each component, Figma manifests left alone | Smaller change | Two files per component with nearly the same job |
+| **One manifest per component, two sections** | One place to look, one coverage list, survives a shadcn re-add | Moves 20 files, and everything that reads them |
 
-The root list follows a pattern already here: `figma/components.config.mjs` assembles
-per-component manifests and fails on anything unclassified.
-
-### 2. Contract fields
+### 2. The `usage` fields
 
 | Field | Means | Example |
 | --- | --- | --- |
-| `component` | The exported name | `RadioGroupItem` |
+| `component` | The exported name. A file can export several | `RadioGroupItem` |
 | `inside` | Needs one of these ancestors | `["RadioGroup"]` |
 | `parts` | Must contain these | `Select` → `SelectTrigger`, `SelectContent` |
 | `props.disallow` | Not allowed, optionally only `when` another prop has a value | settled per component in design, from the read-only run in section 6 |
@@ -88,7 +111,11 @@ per-component manifests and fails on anything unclassified.
 | `reason` | Why, on every rule | shown on failure |
 | `fix` | What to do instead, on every rule | "Use `text-small text-muted-foreground`" |
 
-Contracts are checked against the code too. A contract naming a component, part or prop
+**`usage` never repeats a component's options.** The code defines Button's sizes, and the
+`figma` section already lists them for the mirror. `usage` only says when an option is
+wrong to use.
+
+Usage rules are checked against the code too. A rule naming a component, part or prop
 that doesn't exist fails, following `declarations-must-resolve`.
 
 ### 3. How the existing gates read them
@@ -98,7 +125,9 @@ that doesn't exist fails, following `declarations-must-resolve`.
   already a devDependency, so MVDS adds no package.
 - **The edit hook** needs no new wiring: it already runs `check:principles --file`.
 - **CI** needs no new job: `check:principles` already blocks.
-- **`mvds-allow component-contracts — <reason>`** stays the escape hatch.
+- **`check:figma`** makes the same checks as today, reading each manifest's `figma`
+  section from its new home.
+- **`mvds-allow component-usage — <reason>`** stays the escape hatch.
 - **`test:scripts`** gets a failing case for every rule type and every import shape
   below, as AGENTS.md requires.
 
@@ -108,10 +137,10 @@ Every use of an MVDS component ends in one of four results:
 
 | Result | Meaning | Gate |
 | --- | --- | --- |
-| Pass | Contract found and met | green |
-| Violation | Contract found and broken | **red** |
-| Unresolved | Comes from MVDS, but can't be traced to a contract or a recorded exemption | **red** |
-| Unproven | Contract found, but the answer is outside what the gate can follow | **red**, unless traced through the wrapper or allowed with a reason |
+| Pass | Usage rules found and met | green |
+| Violation | Usage rules found and broken | **red** |
+| Unresolved | Comes from MVDS, but can't be traced to a manifest | **red** |
+| Unproven | Usage rules found, but the answer is outside what the gate can follow | **red**, unless traced through the wrapper or allowed with a reason |
 
 *Unproven* is needed because correct code can look wrong. In our own stories,
 `RadioGroupItem` sits in a local `Option` wrapper and `SelectContent` in a local
@@ -133,15 +162,16 @@ haven't run systomic.
 
 **Build it, don't adopt it.** systomic would bring Oxlint in as a second lint engine
 beside the manifest, read its rules from JSDoc, and still need a loud-failure layer
-around it. We borrow the contract idea.
+around it. We borrow the idea of rules declared per component.
 
 ### 5. How agents get them
 
 1. **At the keystroke:** the hook returns the violation, reason and fix. This matters
    most, because it doesn't rely on the agent having read anything.
-2. **Before writing:** `AGENTS.md` gets one golden rule and a pointer to the contracts.
-3. **In a consuming app:** the package exports the contracts as JSON, and
-   `docs/CONSUMING.md` says where to find them.
+2. **Before writing:** `AGENTS.md` gets one golden rule and a pointer to the component
+   manifests.
+3. **In a consuming app:** the package exports the `usage` sections as JSON, and
+   `docs/CONSUMING.md` says where to find them. The `figma` sections don't ship.
 4. **Maybe later:** Storybook's MCP addon is already installed and could serve them.
    Not verified, so not promised here.
 
@@ -157,37 +187,41 @@ The seven consumers, confirmed by Katy:
 | `svg-to-stitch` | 3 | 41 |
 | `pdf-to-calendar` | 1 | 26 |
 | `generative-sandbox` | 3 | 12 |
-| `image-dithering` | 0 | 0 (uses `tokens.css` only, so contracts don't apply) |
+| `image-dithering` | 0 | 0 (uses `tokens.css` only, so usage rules don't apply) |
 
 - **Today none of them run any MVDS gate.** The package publishes only `dist-lib`, and
   the principles aren't in it.
 - **One bump reaches six at once.** They share the hub's root `^0.5.0` dependency.
   `image-dithering` pins its own `0.5.0`.
-- **So nothing turns red by surprise.** This change ships the contracts and a runnable
+- **So nothing turns red by surprise.** This change ships the usage rules and a runnable
   check. The hub switches it on in its own change, reporting first and blocking later.
-- **They are the test set.** Before a contract ships, it runs against these six
-  read-only. Each hit is sorted into real misuse, wrong contract, or MVDS gap.
+- **They are the test set.** Before a usage rule ships, it runs against these six
+  read-only. Each hit is sorted into real misuse, wrong rule, or MVDS gap.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `component-contracts`: every public component declares how it may be used, and the
-  existing gate fails on a violation, an unresolved component or an unproven one.
-- `contract-distribution`: the contracts and the check ship in the package, so agents
-  and gates in a consuming app read the same rules MVDS does.
+- `component-manifests`: every component has one manifest beside it. The existing gate
+  holds every use to its usage rules, and those rules and the check ship in the package.
 
 ### Modified Capabilities
 
-None.
+- `figma-coverage-gate`: same checks and same coverage, read from each component
+  manifest's `figma` section instead of `figma/components/`.
 
 ## Impact
 
-- **New:** `contracts.config.mjs`, one `*.contract.mjs` per component file, and the
-  check with its tests in `scripts/lib/`.
-- **Changed:** `principles.config.mjs`, `principles.types.ts`,
+- **New:** `components.config.mjs`, one `*.manifest.mjs` per component file (20 moved, 6
+  new), and the usage check with its tests in `scripts/lib/`.
+- **Removed:** `figma/components/` and `figma/components.config.mjs`. No alias stays behind.
+- **Changed for usage:** `principles.config.mjs`, `principles.types.ts`,
   `scripts/check-principles.mjs`, `package.json` exports, `tsup.config.ts`, `AGENTS.md`,
   `docs/CONSUMING.md`, `docs/VERIFICATION.md`, `CHANGELOG.md`.
+- **Changed for the move:** `scripts/check-figma-manifest.mjs`,
+  `scripts/generate-manifest-snapshot.mjs`, `scripts/lib/figma-*.mjs` and their tests,
+  comments in `figma/conventions.mjs`, `docs/SYNC.md`, and the
+  `mvds-figma-component-sync` skill.
 - **Dependencies:** no new runtime package. `check:deps` is at 50 of 55. How a consumer
   gets the parser (most likely its own TypeScript) is a design question.
 - **Versioning:** a new `error` principle is a **minor** bump, and a new check kind bumps
@@ -195,24 +229,26 @@ None.
 - **Site:** the new principle appears in the existing principles list, because that list
   renders from the manifest. No new UI.
 - **Depends on:** the Button size change (decision 4). It has no proposal yet.
-- **Table work:** `add-table-controls` adds Table parts. Whichever change lands second
-  writes their contracts.
+- **Table work:** `add-table-controls` adds Table parts and plans entries in
+  `figma/components/`. Whichever change lands second writes them in the new place.
 
 ## Decisions
 
 Approved by Katy, 2026-12-21:
 
-1. **Location:** colocated contract files plus a root list.
+1. **Location:** a data file beside each component, plus a root list.
 2. **Unproven = red.** Any use the gate can't prove correct fails.
-3. **The check itself ships to the experiments**, not only the contracts.
-4. **A bigger Button size is its own change, and goes first.** Contracts don't ship until
-   it has landed. That change picks the size: 44 is off the current control sizes
+3. **The check itself ships to the experiments**, not only the rules.
+4. **A bigger Button size is its own change, and goes first.** Usage rules don't ship
+   until it has landed. That change picks the size: 44 is off the current control sizes
    (24/32/40) and off the 8-grid; 48 is on it.
 5. **The seven consumers** are the ones listed in section 6.
+6. **One manifest per component**, with `usage` and `figma` sections. It replaces the
+   separate contract files first proposed here.
 
 ## Figma round
 
-N/A, no UI. This change adds data, a check and package exports; no component or page is
+N/A, no UI. This change moves and adds data, a check and package exports; no component or page is
 redesigned. If that changes, each round gets its own new page.
 
 ## Optional links
