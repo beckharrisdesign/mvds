@@ -28,7 +28,8 @@
   4. The contracts ship in the npm package, so a consuming app can read them and
      run the same check.
 - **Not doing:**
-  - Changing any component's API or look, including the Button height gap below.
+  - Changing any component's API or look. The Button height gap below is its own
+    change, and it lands first.
   - Editing experiment-hub. Adoption there is its own change, in that repo.
   - Restating what TypeScript already enforces.
   - systomic's other rules (motion, cursor, date handling and so on).
@@ -61,7 +62,7 @@ Contracts should describe misuse, not punish a missing size.
 
 ### 1. Where contracts live: beside the component, assembled into the manifest
 
-**Recommended:** one data file per component file (`button.contract.mjs` beside
+**Decided:** one data file per component file (`button.contract.mjs` beside
 `button.tsx`), listed in a root `contracts.config.mjs`. One new record in
 `principles.config.mjs`, `component-contracts`, points at that list. The rule's
 severity and scope then work like every other principle's.
@@ -82,8 +83,8 @@ per-component manifests and fails on anything unclassified.
 | `component` | The exported name | `RadioGroupItem` |
 | `inside` | Needs one of these ancestors | `["RadioGroup"]` |
 | `parts` | Must contain these | `Select` → `SelectTrigger`, `SelectContent` |
-| `props.disallow` | Not allowed, optionally only `when` another prop has a value | to be settled per component in specs |
-| `props.allow` | The only values allowed, where the type is looser than the intent | to be settled per component in specs |
+| `props.disallow` | Not allowed, optionally only `when` another prop has a value | settled per component in design, from the read-only run in section 6 |
+| `props.allow` | The only values allowed, where the type is looser than the intent | same |
 | `reason` | Why, on every rule | shown on failure |
 | `fix` | What to do instead, on every rule | "Use `text-small text-muted-foreground`" |
 
@@ -146,7 +147,7 @@ around it. We borrow the contract idea.
 
 ### 6. The 7 Labs experiments
 
-I count seven from the code. **Please confirm this is your seven:**
+The seven consumers, confirmed by Katy:
 
 | Experiment | Files importing MVDS | Component uses |
 | --- | --- | --- |
@@ -193,19 +194,21 @@ None.
   the manifest schema version (`docs/VERSIONING.md`).
 - **Site:** the new principle appears in the existing principles list, because that list
   renders from the manifest. No new UI.
+- **Depends on:** the Button size change (decision 4). It has no proposal yet.
 - **Table work:** `add-table-controls` adds Table parts. Whichever change lands second
   writes their contracts.
 
-## Decisions for Katy
+## Decisions
 
-1. **Location:** colocated files plus a root list, as recommended?
-2. **Unproven = red?** I recommend yes. It is stricter and will need a few
-   `mvds-allow` notes, but a yellow result is the one nobody reads.
-3. **Ship the check to consumers in this change**, or only the contracts first? I
-   recommend both, since the experiments are where the misuse is.
-4. **Button touch size:** open a separate change for a 44 or 48px size? I recommend yes,
-   before any contract mentions height. 44 is off the current 8-grid control sizes
-   (24/32/40); 48 is on the grid.
+Approved by Katy, 2026-12-21:
+
+1. **Location:** colocated contract files plus a root list.
+2. **Unproven = red.** Any use the gate can't prove correct fails.
+3. **The check itself ships to the experiments**, not only the contracts.
+4. **A bigger Button size is its own change, and goes first.** Contracts don't ship until
+   it has landed. That change picks the size: 44 is off the current control sizes
+   (24/32/40) and off the 8-grid; 48 is on it.
+5. **The seven consumers** are the ones listed in section 6.
 
 ## Figma round
 
