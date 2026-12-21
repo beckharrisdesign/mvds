@@ -358,7 +358,11 @@ const elements = [
       },
     ],
     lists: [{ label: null, items: principleRecords.map((p) => p.title) }],
-    action: { label: "All 20 with sources", kind: "anchor", anchor: "principles" },
+    action: {
+      label: `All ${principles.length} with sources`,
+      kind: "anchor",
+      anchor: "principles",
+    },
   },
   {
     id: "tokens",
@@ -503,6 +507,20 @@ const orphans = checkSnapshotReaders(snapshot, { sources: appSources() })
 if (orphans.length) {
   console.error(`\u2717 manifest snapshot: ${orphans.length} field(s) nobody reads:\n`)
   for (const o of orphans) console.error(`  ${o}`)
+  console.error("")
+  process.exit(1)
+}
+
+// --- count-label gate (L1) -------------------------------------------------------
+// A number in a card's action label must match what the card lists. Also runs
+// before the write, so a stale count never reaches the committed artifact.
+const { checkElementLabels } = await import(
+  pathToFileURL(join(ROOT, "scripts", "lib", "element-labels.mjs"))
+)
+const staleLabels = checkElementLabels(elements)
+if (staleLabels.length) {
+  console.error(`\u2717 manifest snapshot: ${staleLabels.length} stale count label(s):\n`)
+  for (const l of staleLabels) console.error(`  ${l}`)
   console.error("")
   process.exit(1)
 }

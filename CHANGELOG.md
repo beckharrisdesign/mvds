@@ -28,6 +28,9 @@ All notable changes to MVDS are recorded here. The format follows
 
 - **OpenSpec `mvds-default`: a rough Figma round now comes with the proposal, before the eval (trial).** Under the hub's order, the proposal carries `0.0 As is` + a rough `01.0 Propose:`. The discovery eval stays blind to it, and design's eval-conditioned rounds start at `02.0`. This only applies to changes created from now on. (#147)
 
+<!-- internal: #152 — landing-page Principles card count, now derived and gated.
+     Repo tooling only: nothing a consumer installs or reads changed. -->
+
 ## [0.6.0] - 2026-12-15
 
 The Table release. MVDS ships its first data-shaped component, built against
