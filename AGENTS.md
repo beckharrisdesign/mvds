@@ -82,7 +82,7 @@ generate must follow the system, not generic shadcn/Tailwind habits.
   (token-level) **and** the a11y gate on stories.
 - ✅ **Add UI components via `npx shadcn@latest add <name>`, then tune their
   internals to the 8-grid.** shadcn ships off-grid metrics (`px-2.5`=10, `h-7`=28,
-  `gap-1.5`=6); replace them with on-grid values (heights 24/32/40; padding/gap
+  `gap-1.5`=6); replace them with on-grid values (heights 24/32/40/48; padding/gap
   from the 8-grid set) — this repo's `ui/` components are MVDS-tuned, not pristine
   shadcn, so **re-apply the tuning after every `add`/update**. (Icon glyph sizes &
   border-radius are dimensions, not spacing — leave them.) Otherwise don't rewrite
