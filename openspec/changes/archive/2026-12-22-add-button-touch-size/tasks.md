@@ -37,15 +37,15 @@ All in `src/components/ui/button.stories.tsx`. Preview with `npm run storybook`.
 - [x] 4.2 `npm test`: gate scripts, then every story in light and in dark
 - [x] 4.3 Prove 1.7: set `xl`, then `icon-xl`, to 40px in a scratch copy, and record the failure message for each
 - [x] 4.4 Prove 1.8: leave each new size out of the manifest in a scratch copy, and record the message
-- [ ] 4.5 Chromatic: Sizes is the only existing component story that changed, and Touch sizes and With icons are new. Katy approves the changes
-- [ ] 4.6 Walk through section 1 in Storybook, light and dark (Katy)
-- [ ] 4.7 Rename the PR to `feat(button): …`, update its description, and mark it ready once checks are green. Katy approves and merges
+- [x] 4.5 Chromatic: Sizes is the only existing component story that changed, and Touch sizes and With icons are new. Katy approves the changes *(she accepted the 8 changes on PR #153)*
+- [ ] 4.6 Walk through section 1 in Storybook, light and dark (Katy) *(not recorded as done; her auto-approval covered the merge)*
+- [x] 4.7 Rename the PR to `feat(button): …`, update its description, and mark it ready once checks are green. Katy approves and merges *(merged 2026-12-22 on her go-ahead)*
 
 ## 5. After merge
 
-- [ ] 5.1 **Release, when Katy says go:** its own PR rolls Unreleased into the next minor version (0.7.0) and moves the starter's version pin. That also ships the `warning` work from #148. Tag it once merged
-- [ ] 5.2 Update `add-component-manifests` (PR #150): this change has landed, and `button.manifest.mjs` has to carry both sizes
-- [ ] 5.3 Archive this change
+- [x] 5.1 **Release, when Katy says go:** its own PR rolls Unreleased into the next minor version (0.7.0) and moves the starter's version pin. That also ships the `warning` work from #148. Tag it once merged
+- [ ] 5.2 Update `add-component-manifests` (PR #150): this change has landed, and `button.manifest.mjs` has to carry both sizes *(belongs to PR #150's branch, so it's carried there)*
+- [x] 5.3 Archive this change
 
 **Not in this list:** the focus and hover contrast change, `Input` and `Select` sizes, the
 experiment-hub swap, and the MVDS Core sync. Each needs its own go-ahead.
@@ -58,3 +58,10 @@ experiment-hub swap, and the MVDS Core sync. Each needs its own go-ahead.
 - **4.4:** with either size left out, `check:figma` says `axis "size" drifted … (missing from manifest: xl)`, or `icon-xl`.
 - **3.6:** the snapshot's count of declared Figma variants goes from 152 to 176. That counts what the manifests declare. MVDS Core itself still holds 72 Button variants until a sync.
 - **4.5:** Chromatic flags 8 stories. Comparing all 95 existing stories against `main` locally found 6 that differ, plus the 2 new ones: Sizes; four `Site/ElementsOfMvds` stories ("152 declared variants" is now 176); and `Site/VerificationPanel` Live (it prints the commit). No other story's picture changed.
+
+## Close-out (2026-12-22)
+
+- **Shipped:** merged in #153, live on the MVDS site, and on npm as 0.7.0 (#156). A fresh install of the published package builds (`npm run verify:consumer`).
+- **4.6 is open:** no separate Storybook walkthrough was recorded. Katy auto-approved the rest of this work and accepted the Chromatic changes on #153.
+- **5.2 is open:** PR #150 still has to add `xl` and `icon-xl` to `button.manifest.mjs`.
+- **Not done here, each needs its own go-ahead:** the focus and hover contrast fixes, `Input` and `Select` sizes, the experiment-hub swap, and the MVDS Core sync.
