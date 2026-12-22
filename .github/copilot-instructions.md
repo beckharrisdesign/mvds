@@ -19,7 +19,7 @@ founder's deliberate call; primitives are composed by consumers in *their own* r
   suggest deprecated aliases or back-compat shims** (e.g. keeping a `secondary` that
   just duplicates `muted`) — that reintroduces the bloat we deliberately prune.
 - ✅ **These `ui/` components are MVDS-tuned, not pristine shadcn.** Internal spacing
-  is on the 8-grid (heights 24/32/40; padding/gap from `4·8·16·24·32·40·48·64·80·96`).
+  is on the 8-grid (heights 24/32/40, plus 48 for Button's `xl` / `icon-xl`; padding/gap from `4·8·16·24·32·40·48·64·80·96`).
   ❌ Don't suggest reverting to shadcn's off-grid defaults (`px-2.5`=10, `h-7`=28,
   `gap-1.5`=6). Icon glyph sizes and border-radius are dimensions, not spacing — leave
   them.

@@ -38,7 +38,7 @@ export default {
     {
       name: "size",
       source: { kind: "cva", export: "buttonVariants", axis: "size" },
-      options: ["sm", "default", "lg", "icon", "icon-sm", "icon-lg"],
+      options: ["sm", "default", "lg", "xl", "icon", "icon-sm", "icon-lg", "icon-xl"],
     },
     {
       // Synthetic Figma-only axis — code styles disabled via `disabled:opacity-50`.
@@ -89,7 +89,15 @@ export default {
         paddingX: { var: "space-24" },
         gap: { var: "space-8" },
       },
-      // Icon sizes: square (size-8/6/10), Label swapped for an icon placeholder.
+      // min-h-12 gap-2 px-8 text-body font-medium. 48 is a minimum in code: a long
+      // label wraps and grows the button. The mirror shows the one-line height.
+      xl: {
+        height: { var: "space-48" },
+        paddingX: { var: "space-32" },
+        gap: { var: "space-8" },
+        textStyle: "Type/Body",
+      },
+      // Icon sizes: square (size-8/6/10/12), Label swapped for an icon placeholder.
       // Icon GLYPH px are dimensions (svg size-4 = 16, sm size-3.5 = 14) — raw.
       icon: {
         width: { var: "space-32" },
@@ -107,6 +115,12 @@ export default {
       "icon-lg": {
         width: { var: "space-40" },
         height: { var: "space-40" },
+        paddingX: { value: 0 },
+        replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
+      },
+      "icon-xl": {
+        width: { var: "space-48" },
+        height: { var: "space-48" },
         paddingX: { value: 0 },
         replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
       },

@@ -7,9 +7,9 @@ import { Inline, Stack } from "@/components/layout"
 
 /**
  * Input — the single-line text control (email capture, search, form fields).
- * shadcn-sourced, MVDS-tuned: the `size` prop mirrors Button's vocabulary
- * (sm/default/lg → 24/32/40) so an input beside a button aligns by
- * construction. Composes with Field for label/help/error wiring.
+ * shadcn-sourced, MVDS-tuned: the `size` prop mirrors Button's compact
+ * sizes (sm/default/lg → 24/32/40) so an input beside one aligns by
+ * construction. Button's 48px xl has no Input match. Composes with Field for label/help/error wiring.
  */
 const meta = {
   title: "UI/Input",

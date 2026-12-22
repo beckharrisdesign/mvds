@@ -17,6 +17,7 @@ All notable changes to MVDS are recorded here. The format follows
 
 ### Added
 
+- **`Button size="xl"` and `size="icon-xl"`**: 48px, for touch-friendly screens. `xl` has 32px side padding and a 16px label, and wraps a long label instead of running off a narrow screen, so 48px is its minimum height. Use them instead of adding `min-h-11` / `min-h-12` to a smaller Button. Existing sizes are unchanged. Not in MVDS Core until the next sync. (#154)
 - **`warning` status token**: needs attention, you can still continue. `--warning` / `--warning-foreground` in light and dark, plus `Badge variant="warning"`, `Callout tone="warning"` (tint, 4px inline-start edge, screen-reader "Warning:"), and `Field warning` (non-blocking: no `aria-invalid`, error > warning > help). Mirrored into MVDS Core. (#148)
 - **`check:contrast` measures status text on its own tint.** Success, warning and destructive are each checked on their `/10` (light) and `/15` (dark) tint over `background` and `card`. Before this, success sat at 4.50:1 on its tint with nothing measuring it. (#148)
 

@@ -26,20 +26,25 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      // MVDS: tuned to the 8-pt grid. Heights 24/32/40 (h-6/h-8/h-10), padding &
-      // gap are multiples/fractions of 8 (px-2=8, px-4=16, px-6=24, gap-1=4,
-      // gap-2=8). shadcn's off-grid defaults (h-7=28, px-2.5=10, gap-1.5=6) were
+      // MVDS: tuned to the 8-pt grid. Heights 24/32/40/48 (h-6/h-8/h-10/
+      // min-h-12), padding & gap are multiples/fractions of 8 (px-2=8, px-4=16,
+      // px-6=24, px-8=32, gap-1=4, gap-2=8). shadcn's off-grid defaults (h-7=28, px-2.5=10, gap-1.5=6) were
       // overridden; re-apply this after `shadcn add`/updating. (Icon GLYPH sizes
       // and border-radius are dimensions, not spacing — left as-is.)
+      // xl is the touch-friendly size and the only one that wraps: 48px is a
+      // MINIMUM, so a long label grows the button instead of running off a phone
+      // screen. The compact sizes stay on one line. Don't "fix" it to h-12.
       size: {
         sm: "h-6 gap-1 rounded-[min(var(--radius-md),12px)] px-2 text-caption in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
         default:
           "h-8 gap-2 px-4 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         lg: "h-10 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+        xl: "h-auto min-h-12 max-w-full shrink gap-2 px-8 py-2 text-center text-body font-medium text-balance wrap-break-word whitespace-normal has-data-[icon]:text-left has-data-[icon=inline-end]:pr-6 has-data-[icon=inline-start]:pl-6",
         icon: "size-8",
         "icon-sm":
           "size-6 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-10",
+        "icon-xl": "size-12",
       },
     },
     defaultVariants: {

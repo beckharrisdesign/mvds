@@ -82,11 +82,14 @@ generate must follow the system, not generic shadcn/Tailwind habits.
   (token-level) **and** the a11y gate on stories.
 - ✅ **Add UI components via `npx shadcn@latest add <name>`, then tune their
   internals to the 8-grid.** shadcn ships off-grid metrics (`px-2.5`=10, `h-7`=28,
-  `gap-1.5`=6); replace them with on-grid values (heights 24/32/40; padding/gap
-  from the 8-grid set) — this repo's `ui/` components are MVDS-tuned, not pristine
+  `gap-1.5`=6); replace them with on-grid values (heights 24/32/40, plus 48
+  for Button's `xl` / `icon-xl`; padding/gap from the 8-grid set) — this repo's `ui/` components are MVDS-tuned, not pristine
   shadcn, so **re-apply the tuning after every `add`/update**. (Icon glyph sizes &
   border-radius are dimensions, not spacing — leave them.) Otherwise don't rewrite
   these files freehand.
+- ✅ **Touch-friendly Buttons use `size="xl"` or `size="icon-xl"`** (48px). `xl`
+  wraps a long label and grows to fit it. ❌ Never add a height class
+  (`min-h-11`, `min-h-12`) to a smaller Button to reach a touch size.
 - ✅ **Every component/primitive is covered by a co-located `*.stories.tsx`** —
   one file per UI component (`button.stories.tsx`), while a cohesive primitive
   family may share one (the layout primitives live in `layout.stories.tsx`). (see
