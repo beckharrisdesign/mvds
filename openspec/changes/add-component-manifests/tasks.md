@@ -46,39 +46,39 @@ Tests come first in every group, and each new check has a case that fails withou
 
 ### 3A. Move the Figma manifests
 
-- [ ] 3.1 Save what today's 20 manifests and 6 exclusions contain, to compare against afterwards
-- [ ] 3.2 Add `components.config.mjs` and 26 `*.manifest.mjs` files beside their components, with today's Figma data copied in unchanged. Leave `usage` out until 3C
-- [ ] 3.3 Point every reader at the new files: `check-figma-manifest.mjs`, `generate-manifest-snapshot.mjs`, and `figma-gates`, `figma-mirror`, `manifest-axis-sources` and `text-decoration` in `scripts/lib/`, with their tests and error messages
-- [ ] 3.4 Fail a manifest that exists on disk but isn't listed, and a listed one that doesn't exist
-- [ ] 3.5 Delete `figma/components/` and `figma/components.config.mjs`. Update `docs/SYNC.md`, the `mvds-figma-component-sync` skill, comments in `figma/conventions.mjs`, and the one line in `openspec/specs/button-sizes/spec.md`
-- [ ] 3.6 Prove the data is deeply equal to 3.1, and that no current file still names the old paths
+- [x] 3.1 Save what today's 20 manifests and 6 exclusions contain, to compare against afterwards
+- [x] 3.2 Add `components.config.mjs` and 26 `*.manifest.mjs` files beside their components, with today's Figma data copied in unchanged. Leave `usage` out until 3C
+- [x] 3.3 Point every reader at the new files: `check-figma-manifest.mjs`, `generate-manifest-snapshot.mjs`, and `figma-gates`, `figma-mirror`, `manifest-axis-sources` and `text-decoration` in `scripts/lib/`, with their tests and error messages
+- [x] 3.4 Fail a manifest that exists on disk but isn't listed, and a listed one that doesn't exist
+- [x] 3.5 Delete `figma/components/` and `figma/components.config.mjs`. Update `docs/SYNC.md`, the `mvds-figma-component-sync` skill, comments in `figma/conventions.mjs`, and the one line in `openspec/specs/button-sizes/spec.md`
+- [x] 3.6 Prove the data is deeply equal to 3.1, and that no current file still names the old paths
 
 ### 3B. The usage check
 
-- [ ] 3.7 Add `@babel/parser` as a devDependency
-- [ ] 3.8 `scripts/lib/component-usage.mjs`, imports: relative, `@/`, another alias, barrel, renamed import, renamed re-export, namespace and npm package. The same planted mistake goes red through each one, and a path that doesn't exist is unresolved
-- [ ] 3.9 Same file, rules: `inside`, `parts`, `props.disallow` and `props.allow`, each with a planted mistake and a correct case
-- [ ] 3.10 Same file, tracing: local wrappers, parts rendered alone, JSX kept in a variable, passed-on props, story `args`, and values with two possible answers. Anything else is unproven
-- [ ] 3.11 Fail when files import MVDS but the check finds no components in them. An app that imports none passes and says "0 uses"
+- [x] 3.7 Add `@babel/parser` as a devDependency
+- [x] 3.8 `scripts/lib/component-usage.mjs`, imports: relative, `@/`, another alias, barrel, renamed import, renamed re-export, namespace and npm package. The same planted mistake goes red through each one, and a path that doesn't exist is unresolved
+- [x] 3.9 Same file, rules: `inside`, `parts`, `props.disallow` and `props.allow`, each with a planted mistake and a correct case
+- [x] 3.10 Same file, tracing: local wrappers, parts rendered alone, JSX kept in a variable, passed-on props, story `args`, and values with two possible answers. Anything else is unproven
+- [x] 3.11 Fail when files import MVDS but the check finds no components in them. An app that imports none passes and says "0 uses"
 
 ### 3C. The rules
 
-- [ ] 3.12 Write the rules for 31 components and the reasons for the other 18, as listed in design D2, each rule with a reason and a fix
-- [ ] 3.13 Fail an exported component with neither, and a rule that names a component, part or prop that doesn't exist
-- [ ] 3.14 Test the `Grid` limits against the class list in `src/index.css`, so the two can't drift
+- [x] 3.12 Write the rules for 31 components and the reasons for the other 18, as listed in design D2, each rule with a reason and a fix
+- [x] 3.13 Fail an exported component with neither, and a rule that names a component, part or prop that doesn't exist
+- [x] 3.14 Test the `Grid` limits against the class list in `src/index.css`, so the two can't drift
 
 ### 3D. Turn it on in MVDS
 
-- [ ] 3.15 Add the `component-usage` principle and its check kind to `principles.config.mjs` and `principles.types.ts`. The manifest schema version goes from 1 to 2
-- [ ] 3.16 Run it from `check:principles`, for the whole repo and for one file, and print how many uses it checked. The edit hook picks it up from there
-- [ ] 3.17 Accept `mvds-allow component-usage — <reason>` only when it has a reason
+- [x] 3.15 Add the `component-usage` principle and its check kind to `principles.config.mjs` and `principles.types.ts`. The manifest schema version goes from 1 to 2
+- [x] 3.16 Run it from `check:principles`, for the whole repo and for one file, and print how many uses it checked. The edit hook picks it up from there
+- [x] 3.17 Accept `mvds-allow component-usage — <reason>` only when it has a reason
 
 ### 3E. Ship it
 
-- [ ] 3.18 Build `component-usage.json` (usage rules and MVDS version, no Figma data) and the bundled `mvds-check` command into the package, with their entries in `package.json`
-- [ ] 3.19 `mvds-check`: findings fail by default and don't with `--report`. Crashes, unreadable rules and bad arguments fail in both
-- [ ] 3.20 Extend `verify:consumer`: a clean app reads the rules, finds no Figma data, catches a planted mistake, and passes the starter app as shipped
-- [ ] 3.21 Docs: one golden rule in `AGENTS.md`, how to use the check in `docs/CONSUMING.md`, and `docs/VERIFICATION.md`, `docs/VERSIONING.md` and `CHANGELOG.md`
+- [x] 3.18 Build `component-usage.json` (usage rules and MVDS version, no Figma data) and the bundled `mvds-check` command into the package, with their entries in `package.json`
+- [x] 3.19 `mvds-check`: findings fail by default and don't with `--report`. Crashes, unreadable rules and bad arguments fail in both
+- [x] 3.20 Extend `verify:consumer`: a clean app reads the rules, finds no Figma data, catches a planted mistake, and passes the starter app as shipped
+- [x] 3.21 Docs: one golden rule in `AGENTS.md`, how to use the check in `docs/CONSUMING.md`, and `docs/VERIFICATION.md`, `docs/VERSIONING.md` and `CHANGELOG.md`
 
 ## 4. QA
 

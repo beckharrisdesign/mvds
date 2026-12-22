@@ -150,8 +150,12 @@ The check reads every file in the project, then follows each use:
 **It reports *violation*** when it reaches the top of the tree without finding the parent.
 
 **It reports *unproven*** when a rule depends on something it can't see: a component passed
-as a value, a spread from outside the project, a value known only at runtime, or a wrapper
-from another package.
+as a value, a spread from outside the project, or a value known only at runtime.
+
+**A component from another package counts as a plain element.** It can't supply or hide an
+MVDS parent, because it can't contain MVDS. One whose package depends on MVDS is unresolved
+(D5). The first draft called these unproven, which would have flagged every animated or
+linked wrapper.
 
 - `asChild` doesn't need special handling. No rule asks for an attribute that could sit on
   the child.
@@ -187,6 +191,9 @@ upgrades.
 | TypeScript as a dependency | Known version | A large runtime dependency for every consumer |
 | **Bundled `@babel/parser`** | Same parser everywhere, no new package for consumers | About 300 KB more in the package (80 KB compressed), against 120 KB today |
 
+**Version 7, not 8.** Babel 8 needs Node 22.18 or later. Version 7 runs on the older Node an
+app may still be on.
+
 It parsed all 511 files across both repos without an error. The bundle is only read by the
 check, so it never reaches an app's browser code.
 
@@ -203,6 +210,12 @@ check, so it never reaches an app's browser code.
 - Crashes, unreadable rules and bad arguments fail in both modes.
 - The file is `.mjs`, because apps point Tailwind at our `.js` files and shouldn't scan a
   parser.
+
+**As built:** the package goes from 117 KB to 498 KB unpacked (130 KB to download). The
+command is 366 KB of that, against the 300 KB guessed in D6, and the rules are 14 KB.
+Checking MVDS takes about 0.3 seconds. The experiments' 436 files take about 1.4,
+which misses the "under a second" goal. The full `check:principles` run
+takes under two seconds, because it also asks TypeScript whether every prop a rule names exists.
 
 ### D8 — One engine, two front doors
 
@@ -231,7 +244,13 @@ The move is its own commit, before any usage rule, so it can be reviewed alone.
 ## Risks / Trade-offs
 
 - **The check is new code that can be wrong quietly.** Tests plant every rule through every
-  import shape and assert on the message. D5's cross-check covers the resolver.
+  import shape and assert on the message. D5's cross-check covers the resolver. During the
+  build a second reviewer spent a session trying to get past the first version and found
+  about forty silent passes, as many false alarms and a crash. All are fixed but one, and
+  176 snippets from that and a second round are now tests (`component-usage.cases.test.mjs`).
+- **Known limits.** It doesn't notice an object changed by a function from another package,
+  an `import()` whose path is built at runtime, or a `RadioGroup` whose only item sits in a
+  second `RadioGroup` nested inside it.
 - **"All callers must be correct" can point at a wrapper when one caller is wrong.** The
   message names the caller.
 - **New patterns will be unproven at first.** The prototype found none in the experiments,

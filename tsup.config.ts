@@ -1,4 +1,4 @@
-import { defineConfig } from "tsup";
+import { build, defineConfig } from "tsup";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -115,5 +115,41 @@ export default defineConfig({
       copyFileSync(path.join(themesSrc, f), path.join(themesOut, f));
     }
     console.log("[tsup] copied src/themes/*.css -> dist-lib/themes/");
+
+    // The component usage rules, and the check that reads them
+    // (openspec: add-component-manifests). Usage only: the Figma half of each
+    // manifest is about our own mirror. Built here rather than as a second
+    // config because tsup runs those in parallel, and `clean` would race it.
+    const { components } = await import("./components.config.mjs");
+    const { usageFile } = await import("./scripts/lib/usage-manifests.mjs");
+    const { version } = JSON.parse(
+      readFileSync(path.resolve(dirname, "package.json"), "utf8")
+    );
+    writeFileSync(
+      path.resolve(dirname, "dist-lib/component-usage.json"),
+      `${JSON.stringify(usageFile(components, version), null, 2)}\n`
+    );
+    await build({
+      config: false,
+      entry: { "mvds-check": "scripts/mvds-check.mjs" },
+      outDir: "dist-lib",
+      format: ["esm"],
+      // .mjs, because consumers point Tailwind at our .js files and it has no
+      // business reading a parser.
+      outExtension: () => ({ js: ".mjs" }),
+      platform: "node",
+      target: "node20",
+      // Bundled, so an app needs no parser of its own and gets no new package.
+      noExternal: ["@babel/parser"],
+      minify: true,
+      clean: false,
+      dts: false,
+      silent: true,
+    });
+    copyFileSync(
+      path.resolve(dirname, "node_modules/@babel/parser/LICENSE"),
+      path.resolve(dirname, "dist-lib/mvds-check.babel-parser-LICENSE.txt")
+    );
+    console.log("[tsup] emitted component-usage.json and mvds-check.mjs");
   },
 });

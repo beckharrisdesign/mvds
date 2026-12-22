@@ -17,6 +17,7 @@ import { resolveManifest, selectContextLayers } from "../principles.resolve.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 
+const lib = (name) => import(pathToFileURL(join(ROOT, "scripts/lib", name)))
 const { scanText } = await import(pathToFileURL(join(ROOT, "scripts/lib/principle-scan.mjs")))
 
 // --- args --------------------------------------------------------------------
@@ -123,6 +124,34 @@ function runRequireSibling(file, p) {
   return [{ file, line: 0, snippet: `(missing ${companion})` }]
 }
 
+// Judged once for the whole project, because a part's parent can be in another
+// file. In --file mode that means a caller's edit reports the wrapper it broke.
+let usageSummary = null
+async function runComponentUsage(p) {
+  const { components } = await import(pathToFileURL(join(ROOT, "components.config.mjs")))
+  const { checkUsage, formatFinding } = await lib("component-usage.mjs")
+  const { checkUsageManifests, gatherUsage } = await lib("usage-manifests.mjs")
+  const { codeFiles, diskHost } = await lib("usage-host.mjs")
+  const files = ROOTS.filter((r) => existsSync(join(ROOT, r))).flatMap((r) => codeFiles(ROOT, r))
+  const { uses, findings: found } = checkUsage({
+    host: diskHost(ROOT),
+    files: files.filter((f) => matchesAny(f, p.scope.include) && !matchesAny(f, p.scope.exclude)),
+    usage: gatherUsage(components),
+    library: components,
+  })
+  const hits = found
+    .filter((f) => !singleFile || [f.file, f.related?.file].includes(ALL_FILES[0]))
+    .map((f) => ({ file: f.file, line: f.line, block: formatFinding(f) }))
+  if (singleFile) return hits
+
+  // The manifests against the code needs the type checker, so only the full run
+  // pays for it. CI does the full run on every PR.
+  const { componentApi } = await lib("component-api.mjs")
+  const { errors, classified, withRules } = checkUsageManifests(components, componentApi(ROOT))
+  usageSummary = `${uses} component uses checked · ${classified} components classified (${withRules} with rules, ${classified - withRules} with a reason for none)`
+  return [...errors.map((e) => ({ file: e.file, line: 0, block: `${e.file}  manifest\n  ${e.message}` })), ...hits]
+}
+
 const DISPATCH = {
   "forbid-source": runForbidSource,
   "forbid-classname": runForbidClassName,
@@ -143,6 +172,11 @@ const active = enabled.filter((p) => p.check.kind !== "guiding")
 const findings = [] // { principle, severity, file, line, snippet }
 
 for (const p of active) {
+  if (p.check.kind === "component-usage") {
+    if (singleFile && !filesFor(p).length) continue
+    for (const hit of await runComponentUsage(p)) findings.push({ principle: p, severity: p.severity, ...hit })
+    continue
+  }
   const run = DISPATCH[p.check.kind]
   if (!run) throw new Error(`Unknown check kind "${p.check.kind}" for principle ${p.id}`)
   for (const file of filesFor(p)) {
@@ -174,6 +208,8 @@ const guidingNote = guiding.length
   ? ` (+${guiding.length} guiding, by judgment)`
   : ""
 
+if (usageSummary) console.log(`  component-usage: ${usageSummary}`)
+
 if (!findings.length) {
   console.log(
     `✓ ${scope} clear ${active.length} enforced MVDS principles (light + dark)${guidingNote}.`
@@ -193,6 +229,10 @@ for (const [id, list] of byPrinciple) {
   const p = list[0].principle
   console.error(`  [${id}] ${p.severity} — ${p.description}`)
   for (const f of list) {
+    if (f.block) {
+      console.error(f.block.replace(/^/gm, "    ") + "\n")
+      continue
+    }
     const loc = f.line ? `${f.file}:${f.line}` : f.file
     console.error(`    ${loc}   ${f.snippet}`)
   }

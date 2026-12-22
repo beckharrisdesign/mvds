@@ -26,12 +26,12 @@ conflating them is the trap this doc exists to prevent:
 | Number | Lives in | Versions | Audience |
 |---|---|---|---|
 | **Package version** | `package.json` (`0.1.0`) | the **content** — every component, token, and principle | consumers |
-| **Manifest schema version** | `principles.config.mjs` (`version: 1`) | the **shape** of the manifest — its check kinds and fields | the runner & `resolveManifest` |
+| **Manifest schema version** | `principles.config.mjs` (`version: 2`) | the **shape** of the manifest — its check kinds and fields | the runner & `resolveManifest` |
 
 - The **package version** is *the* version of MVDS. When a principle's content
   changes — a rule gets stricter, a new rule is added, a regex is corrected — the
   **package version** moves. Principle content does **not** get its own version.
-- The **manifest schema version** (`manifest.version: 1`) is an internal contract
+- The **manifest schema version** (`manifest.version: 2`) is an internal contract
   between the manifest *data* and the code that reads it
   ([`principles.resolve.mjs`](../principles.resolve.mjs), the check runner). It
   bumps **only** when the manifest's *structure* changes — a new `check.kind`, a
@@ -44,6 +44,10 @@ Think of it like a file format: the package version is the document, the manifes
 schema version is the format the document is written in. You revise the document
 constantly; you change the format almost never.
 
+Component manifests follow the first row. Their `usage` rules are content, ship in
+the package as `component-usage.json`, and carry its version. The schema went from
+1 to 2 when `component-usage` became a new `check.kind`.
+
 ## What bumps the package version
 
 MVDS is **pre-1.0** (`0.x`). Until `1.0.0`, breaking changes are allowed in any release —
@@ -55,6 +59,7 @@ is deliberately loose:
 | A principle gets **stricter** (flags code that previously passed) | **minor** | **major** — it's breaking for consumers' code |
 | A **new `error` principle** is added | **minor** | **major** |
 | A **new `warn` principle**, or one scoped narrowly | **minor** | **minor** |
+| A component gets a **new or stricter usage rule** | **minor** | **major** |
 | A principle is **relaxed / removed**, or a regex **false-positive** is fixed | **patch** | **minor** (relax) / **patch** (false-positive fix) |
 | A component's API changes in a breaking way | **minor** | **major** |
 | A new component, primitive, or token | **minor** | **minor** |

@@ -62,7 +62,7 @@ const NO_FILES = { include: [], exclude: [] }
 export const baseManifest = {
   // Schema version (the manifest's SHAPE) — not the version of these rules'
   // content, which rides the package SemVer. See docs/VERSIONING.md.
-  version: 1,
+  version: 2,
   principles: [
     {
       id: "no-hardcoded-color",
@@ -225,6 +225,21 @@ export const baseManifest = {
       },
       fix: "Say what you mean instead of a pixel: a max (max-w-[60ch] for a measure), a ratio (<Grid cols>/<GridItem span>), a token (w-[var(--chrome-left-width)]), an intrinsic keyword (w-full / w-fit / min-w-0 + truncate), or an on-grid control metric (h-8). For a table, let the columns size to content and cap the long one.",
       docs: "AGENTS.md (Golden rules — Let content size itself)",
+      source: FOUNDER,
+    },
+    {
+      id: "component-usage",
+      title: "Use each component the way its manifest says",
+      description:
+        "Every MVDS component follows the usage rules in its manifest: what it sits inside, what it needs inside it, and which props and values it takes.",
+      rationale:
+        "Types can say a CardTitle is a component; they can't say it belongs in a Card, or that a clickable Badge can't be reached by keyboard. Those rules used to live in people's heads and in review comments, so they were learned by getting them wrong. Each manifest writes them down beside the component with the reason and the fix, and every exported component has rules or says why it needs none. A use the check can't follow fails too, as unproven or unresolved, because passing it would make a green result mean less than it says.",
+      severity: "error",
+      enabled: true,
+      scope: { include: [SRC, EXAMPLES], exclude: [] },
+      check: { kind: "component-usage" },
+      fix: "Follow the fix printed with each use. The rules are in the *.manifest.mjs beside the component. A real exception goes on the line where the tag opens: mvds-allow component-usage — <reason>.",
+      docs: "AGENTS.md (Golden rules — Use each component the way its manifest says)",
       source: FOUNDER,
     },
     {

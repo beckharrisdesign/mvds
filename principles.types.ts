@@ -28,6 +28,16 @@ export interface RequireSiblingFileCheck {
 }
 
 /**
+ * Every use of an MVDS component follows the `usage` rules in its manifest
+ * (components.config.mjs), and every exported component has some or says why not.
+ * Unlike the other kinds, this one reads the whole project to judge one file:
+ * whether a part sits inside its parent can depend on who renders it.
+ */
+export interface ComponentUsageCheck {
+  kind: "component-usage"
+}
+
+/**
  * No automated check exists — the principle is upheld by human and agent
  * judgment at design/review time.
  *
@@ -46,9 +56,8 @@ export type CheckSpec =
   | ForbidClassNameCheck
   | ForbidSourceCheck
   | RequireSiblingFileCheck
+  | ComponentUsageCheck
   | GuidingCheck
-// Seam for a future `kind: "ast"` strategy — add it here without touching the
-// manifest schema or the runner's dispatch shape.
 
 /**
  * Where a principle comes from, so the system can show its work.
@@ -110,7 +119,7 @@ export interface PrincipleManifest {
    * to the manifest format; principle content rides the package SemVer instead.
    * See docs/VERSIONING.md (the coupling contract).
    */
-  version: 1
+  version: 2
   principles: Principle[]
 }
 

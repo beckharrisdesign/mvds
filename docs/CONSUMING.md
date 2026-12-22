@@ -108,6 +108,39 @@ The full public surface is [`src/index.ts`](../src/index.ts); props and golden
 rules are in [`AGENTS.md`](../AGENTS.md) (8-grid spacing, semantic type ramp,
 no hardcoded colors).
 
+### Check how components are used
+
+The package ships each component's usage rules and a command that checks your
+code against them. The rules always match the version you have installed.
+
+```bash
+npx mvds-check app components            # fails if any use breaks a rule
+npx mvds-check app components --report   # lists the same things, but passes
+```
+
+Name every folder that renders MVDS components, wrappers included. Start with
+`--report`, fix what it lists, then drop the flag and add it to CI:
+
+```json
+"scripts": { "check:mvds": "mvds-check app components" }
+```
+
+Each finding gives the file and line, the reason, and a fix:
+
+```
+app/page.tsx:12  CardDescription  violation
+  Needs a Card around it. It's the supporting line of a card, not a text style.
+  → Use <p className="text-small text-muted-foreground"> for small muted text.
+```
+
+`unproven` and `unresolved` mean the check couldn't follow the code, so it won't
+call it right. Usually the fix is to write the component where it's used. If the
+use is fine as it is, say why on the line where the tag opens:
+`{/* mvds-allow component-usage — printed on its own */}`.
+
+The rules are also plain data, for agents and scripts:
+`@beckharrisdesign/mvds/component-usage.json`.
+
 ## The three-layer model
 
 Never hand-merge a base component. Customization has exactly three layers:
@@ -132,4 +165,5 @@ Never hand-merge a base component. Customization has exactly three layers:
 | Wrong font / want a brand font | Inter ships via `styles.css`. Swap recipe: [THEMING.md](./THEMING.md#swap-the-typeface). |
 | Build errors on Node 25 | Use Node 22 (see prerequisites). |
 | Turbopack: `Module not found` for the package or `@fontsource…/*.woff2` | Symlinked `file:` install + Turbopack don't mix — reinstall with `npm install --install-links` (see §1). |
+| `mvds-check` exits 2 | It couldn't run: a folder name is wrong, or the rules are missing from the install. `--report` doesn't hide this. |
 | `Can't resolve '<some runtime lib>'` from `dist-lib/index.js` | A component dependency missing from MVDS's `dependencies` (they're externalized, not bundled). Fix in MVDS's package.json — that's an MVDS bug, report it. |
