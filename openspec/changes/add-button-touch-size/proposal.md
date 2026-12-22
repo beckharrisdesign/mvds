@@ -118,6 +118,9 @@ None.
   snapshot if its contents change.
 - **Input's comment goes stale.** `input.tsx` says its sizes mirror Button's, so the two
   line up side by side. That stops being true at `xl`, so the comment gets corrected.
+- **Also in this PR, not part of Button:** `figma/change-file-setup.js`, its test, and
+  the matching edits to `rules/figma.mdc` and the `mvds-default` schema. They let an
+  agent set up a change's Figma file without asking Katy.
 - **Dependencies:** none added.
 - **Versioning:** additive, so a minor release. The hub depends on `^0.5.0`, which
   doesn't accept 0.6 or later, so it needs a deliberate upgrade to get this.
@@ -138,15 +141,20 @@ None.
 
 ## Figma round
 
-**Waiting on Katy.** The file exists and is empty. MVDS Core's variables aren't
-available in it yet, and only a person can enable the library (`rules/figma.mdc`), so
-nothing has been drawn.
+Drawn 2026-12-22 as a **low fidelity prototype**, on live MVDS Core components.
 
-| Item | Value |
-| --- | --- |
-| File | [`add-button-touch-size`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv) |
-| `0.0 As is` | Not drawn. Will show today's six sizes, and a phone screen from the experiments with its override |
-| `01.0 Propose: add-button-touch-size` | Not drawn. Low fidelity prototype: the same row and screen with `xl` and `icon-xl` |
+| Page | Frame | What it shows |
+| --- | --- | --- |
+| [`00 Components`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv?node-id=4-623) | `4:623` | Every MVDS Core component, colour, spacing step, radius and text style, ready to copy |
+| [`0.0 As is`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv?node-id=3-196) | `3:196` | Today's six sizes, and two screens from the experiments with their overrides |
+| [`01.0 Propose: add-button-touch-size`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv?node-id=3-254) | `3:254` | The same board with `xl` and `icon-xl`, and three padding and text options at 48px |
+
+- **The new sizes are proposal-only.** `xl` and `icon-xl` sit beside the `01.0` board
+  (`3:371`) as local components made from `lg` and `icon-lg`. MVDS Core is unchanged.
+- **The screens are simplified.** Both are redrawn from experiment-hub's code at
+  `6e2d623` in MVDS's own colours, with sample text for the task name and change count.
+- **What to judge:** option A (24px padding, small text) is recommended. B has 32px
+  padding, and C has 16px text.
 
 Rules for every round here: a new page each time and never an edit to an earlier one,
 auto layout for all spacing, Katy's hand edits checked and carried forward, and kept
