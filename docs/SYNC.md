@@ -83,7 +83,10 @@ same philosophy as `principles.config.mjs`:
   in both directions: code ↔ `conventions.typography` (the `--font-sans` family,
   the `@fontsource` import + dependency, every ramp/manifest weight mappable to a
   Figma style) and `conventions.typography` ↔ the lock's recorded style fonts
-  (warn-only until the first font-aware token sync records them).
+  (warn-only until the first font-aware token sync records them). **Text
+  decoration** is gated the same way (D0–D3): a cva option's at-rest underline ↔
+  the manifest's `textDecoration` ↔ the lock's `textDecoration` reading. CI can't
+  see Figma, so an edit made by hand in Figma shows up at the next sync, not before.
 
 ## Review model: publish is the merge gate
 

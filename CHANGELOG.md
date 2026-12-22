@@ -22,6 +22,7 @@ All notable changes to MVDS are recorded here. The format follows
 
 ### Changed
 
+- **`Button variant="link"` is underlined at rest**, and the underline thickens on hover. It used to appear on hover only, so in the default theme a link looked the same as `ghost`. Every `link` Button will look different after you upgrade. Mirrored into MVDS Core, and `check:figma` now compares underlines across code, manifest and the last Figma sync. (#155)
 - **Destructive Badge dark tint is `/15`, down from `/20`.** At `/20`, destructive text measured 4.13:1 on the terracotta dark card, which fails AA. (#148)
 
 ### Changed
