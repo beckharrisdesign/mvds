@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
 import { ArrowRight, Camera, Plus, Settings } from "lucide-react"
 import { Button } from "./button"
-import { Inline, Stack } from "@/components/layout"
+import { Grid, Inline, Stack } from "@/components/layout"
 
 /**
  * Button is the canonical variant-driven atom. Its `variant` and `size` props
@@ -253,6 +253,79 @@ export const WithIcons: Story = {
     await expectHeight(after, 48)
     await expectSquare(alone, 48)
     await expect(alone.querySelector("svg")?.getBoundingClientRect().width).toBe(16)
+  },
+}
+
+const LONG_LABEL = "Download the full assessment history as a PDF"
+
+/**
+ * A long `xl` label wraps between words and the button grows, so nothing is cut
+ * off in 320px. Only `xl` does this; the compact sizes stay on one line.
+ */
+export const LongLabel: Story = {
+  render: () => (
+    <div className="max-w-80" data-testid="narrow">
+      <Stack gap={16}>
+        <Inline gap={8}>
+          <Button size="xl">{LONG_LABEL}</Button>
+        </Inline>
+        <Inline gap={8}>
+          <Button size="xl" variant="outline">
+            <Plus data-icon="inline-start" />
+            {LONG_LABEL}
+          </Button>
+        </Inline>
+        <Inline gap={8} wrap={false}>
+          <Button size="xl" variant="secondary">
+            {LONG_LABEL}
+          </Button>
+          <Button size="icon-xl" variant="outline" aria-label="Add">
+            <Plus />
+          </Button>
+        </Inline>
+      </Stack>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const frame = canvas.getByTestId("narrow")
+    const right = frame.getBoundingClientRect().right
+    await expect(frame.scrollWidth).toBeLessThanOrEqual(frame.clientWidth)
+    for (const button of canvas.getAllByRole("button")) {
+      await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(
+        right
+      )
+    }
+    for (const button of canvas.getAllByRole("button", { name: LONG_LABEL })) {
+      await expect(button.getBoundingClientRect().height).toBeGreaterThan(48)
+      // The label itself stays inside the button, top to bottom and side to side.
+      const box = button.getBoundingClientRect()
+      const range = document.createRange()
+      range.selectNodeContents(button)
+      const label = range.getBoundingClientRect()
+      await expect(label.left).toBeGreaterThanOrEqual(box.left)
+      await expect(label.right).toBeLessThanOrEqual(box.right)
+      await expect(label.top).toBeGreaterThanOrEqual(box.top)
+      await expect(label.bottom).toBeLessThanOrEqual(box.bottom)
+    }
+  },
+}
+
+/** Two columns on a small phone: ordinary words stay whole, on one line. */
+export const NarrowColumns: Story = {
+  render: () => (
+    <div className="max-w-68">
+      <Grid cols={2} gap={8}>
+        <Button size="xl">Continue</Button>
+        <Button size="xl" variant="destructive">
+          Destructive
+        </Button>
+      </Grid>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const button of canvas.getAllByRole("button")) {
+      await expect(button.getBoundingClientRect().height).toBe(48)
+    }
   },
 }
 

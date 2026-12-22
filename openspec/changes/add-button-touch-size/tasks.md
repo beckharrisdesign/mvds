@@ -47,6 +47,16 @@ All in `src/components/ui/button.stories.tsx`. Preview with `npm run storybook`.
 - [ ] 5.2 Update `add-component-manifests` (PR #150): this change has landed, and `button.manifest.mjs` has to carry both sizes
 - [ ] 5.3 Archive this change
 
+## 6. Follow-up: long xl labels wrap (#154)
+
+Katy approved keeping the 0.7.0 design and adding only wrapping, on 2026-12-22.
+
+- [x] 6.1 `button.tsx`: `xl` is at least 48px tall, wraps between words, and can shrink beside a neighbour. Padding and text size don't change
+- [x] 6.2 `button.stories.tsx`: **Long label** and **Narrow columns** (new), both measured
+- [x] 6.3 Spec, changelog, and the comment in Button's Figma manifest
+- [ ] 6.4 Chromatic: no existing story changed; Long label and Narrow columns are new. Katy approves
+- [ ] 6.5 Katy approves the merge
+
 **Not in this list:** the focus and hover contrast change, `Input` and `Select` sizes, the
 experiment-hub swap, and the MVDS Core sync. Each needs its own go-ahead.
 

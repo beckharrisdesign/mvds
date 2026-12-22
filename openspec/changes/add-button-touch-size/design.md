@@ -18,7 +18,7 @@ padding and text of `lg`. This document says how that gets built and shown.
 **Non-Goals:**
 
 - Focus and hover contrast (F2 to F4). Katy approved leaving these for a separate change on 2026-12-22.
-- Busy state, disabled links, default `type`, long labels, and F11 to F14.
+- Busy state, disabled links, default `type`, long labels, and F11 to F14. (Long `xl` labels were added afterwards, in #154.)
 - Sizes for `Input` and `Select`, touch-only sizing, and any MVDS Core sync.
 
 ## User flow / IA

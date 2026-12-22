@@ -19,7 +19,7 @@ A builder picks `xl` and gets a button that's comfortable to tap, in any variant
 **Fails until:** `<Button size="xl">` renders 48px tall. Today `xl` isn't a size, so
 TypeScript rejects it and no height is applied.
 
-The system SHALL render `size="xl"` 48px tall and at least 48px wide, with 24px side padding and small text, in every variant.
+The system SHALL render `size="xl"` at least 48px tall (exactly 48px when its label fits on one line) and at least 48px wide, with 24px side padding and small text, in every variant.
 
 #### Scenario: Builder picks xl in any variant
 
@@ -35,6 +35,26 @@ The system SHALL render `size="xl"` 48px tall and at least 48px wide, with 24px 
 
 - **WHEN** a builder renders `<Button asChild size="xl">` around a link
 - **THEN** the link itself measures 48px tall, so the whole height can be tapped
+
+### Requirement: A long xl label stays readable on a phone
+
+A builder writes a long or translated label, and people on a narrow phone can still
+read all of it. Added after 0.7.0, in #154 (F8).
+
+**Fails until:** a long `xl` label fits inside a 320px column. In 0.7.0 it stays on
+one line and runs past the edge.
+
+The system SHALL wrap an `xl` label between words and grow the button to fit it, breaking inside a word only when that word is wider than the button. The other sizes SHALL stay on one line.
+
+#### Scenario: Long label in a narrow column
+
+- **WHEN** a builder renders `size="xl"` with a long label in a 320px column, alone, with an icon, or beside an `icon-xl` button
+- **THEN** the button grows past 48px, the whole label stays inside it, and nothing runs past the column
+
+#### Scenario: Short words in narrow columns
+
+- **WHEN** a builder puts two `xl` buttons with one-word labels in two columns on a small phone
+- **THEN** each word stays whole on one line, and both buttons are 48px tall
 
 ### Requirement: An icon-only button can be 48 by 48px
 
