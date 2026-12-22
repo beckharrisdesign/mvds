@@ -91,4 +91,4 @@ declarations-must-resolve 2 · outputs-need-readers 2.
 
 ## Status
 
-Ready for founder review. Design (`02.0`) waits on approval of this summary.
+Approved by Katy, 2026-12-22, with the contrast fixes (F2 to F4) left for a separate change.
