@@ -1,3 +1,9 @@
+> # 🎨 REVIEW IN FIGMA
+>
+> ## 👉 [Open the proposed Button](https://www.figma.com/design/MNQ72wktTAAmaEdo51O6Te?node-id=2-226)
+>
+> Page: **`01.0 Propose: add-button-xl-size`**. Compare with [today's Button](https://www.figma.com/design/MNQ72wktTAAmaEdo51O6Te?node-id=2-178), page `0.0 As is`.
+
 ## Human anchor
 
 > "no we're doing the bigger button first and then approving the design"
