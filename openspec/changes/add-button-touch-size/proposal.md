@@ -79,8 +79,8 @@ Three details behind the total:
   the grid, so it would break our own spacing rule inside our most-used control. The
   cost: 33 buttons in `pdf-metadata-viewer` grow by 4px when they switch.
 - **Padding and text start the same as `lg`.** Only one of the 47 overrides changes
-  text size, and it's the 64px button. The Figma round is where to judge whether 48px
-  wants larger text or 32px padding.
+  text size, and it's the 64px button. The Figma round compared this with
+  32px padding and with larger text, and Katy chose this one.
 - **`icon-xl` comes with it** because every text size already has an icon twin, and
   `estate-sale-planner`'s header spec asks for 44 × 44 icon buttons.
 - **The name says size, not purpose.** `xl` continues `sm` / `default` / `lg`. A name
@@ -129,7 +129,10 @@ None.
 - **Figma library:** the next requested sync adds 24 Button variants (6 variants × 2
   sizes × 2 states), taking the set from 72 to 96. Until then, code is ahead of Figma.
 
-## Decisions for Katy
+## Decisions
+
+**Approved by Katy, 2026-12-22, as recommended**, with option A from the Figma round:
+24px side padding and small text.
 
 1. **Is 48px the right height?** Recommended: yes, for the reasons above.
 2. **Is `xl` / `icon-xl` the right name?** Recommended: yes.
@@ -155,8 +158,8 @@ Drawn 2026-12-22 as a **low fidelity prototype**, on live MVDS Core components.
   (`3:371`) as local components made from `lg` and `icon-lg`. MVDS Core is unchanged.
 - **The screens are simplified.** Both are redrawn from experiment-hub's code at
   `6e2d623` in MVDS's own colours, with sample text for the task name and change count.
-- **What to judge:** option A (24px padding, small text) is recommended. B has 32px
-  padding, and C has 16px text.
+- **Chosen:** option A (24px padding, small text). B had 32px padding, and C had 16px
+  text.
 
 Rules for every round here: a new page each time and never an edit to an earlier one,
 auto layout for all spacing, Katy's hand edits checked and carried forward, and kept
