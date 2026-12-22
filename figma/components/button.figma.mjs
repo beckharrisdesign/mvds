@@ -89,7 +89,8 @@ export default {
         paddingX: { var: "space-24" },
         gap: { var: "space-8" },
       },
-      // h-12 gap-2 px-6
+      // min-h-12 gap-2 px-6. 48 is a minimum in code: a long label wraps and grows
+      // the button. The mirror shows the one-line height.
       xl: {
         height: { var: "space-48" },
         paddingX: { var: "space-24" },

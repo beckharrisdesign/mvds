@@ -15,7 +15,9 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- **A long `Button size="xl"` label wraps and the button grows**, so it no longer runs off a phone screen. It wraps between words, an icon beside it stays put, and an `xl` Button can now shrink beside its neighbours. A label that fits on one line still gives a 48px button with the same padding and text. The other sizes stay on one line. (#154)
 
 ## [0.7.0] - 2026-12-22
 

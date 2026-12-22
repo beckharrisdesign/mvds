@@ -39,7 +39,8 @@ const buttonVariants = cva(
           "h-8 gap-2 px-4 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         lg: "h-10 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
         // Touch: 48px clears the common 44–48px targets. Padding and type match lg.
-        xl: "h-12 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+        // 48 is a minimum: only xl wraps a long label, and grows to fit it.
+        xl: "min-h-12 max-w-full shrink gap-2 px-6 py-2 text-center text-balance wrap-break-word whitespace-normal has-data-[icon]:text-left has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
         icon: "size-8",
         "icon-sm":
           "size-6 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
