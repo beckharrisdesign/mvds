@@ -82,14 +82,32 @@ Tests come first in every group, and each new check has a case that fails withou
 
 ## 4. QA
 
-- [ ] 4.1 `npm run build`, `check:contrast`, `check:principles`, `check:deps` (still 50 of 55), `check:figma` (still 20 and 6) and `check:release`, reading what each one says
-- [ ] 4.2 `npm test`: gate scripts, then every story in light and dark
-- [ ] 4.3 `npm run verify:consumer -- --local`
-- [ ] 4.4 Run the finished check over experiment-hub, read-only. Expect the 8 known mistakes in `svg-to-stitch` and nothing unproven. Sort anything else into real misuse, wrong rule or MVDS gap
-- [ ] 4.5 Plant a mistake in a scratch copy, confirm the edit hook and the full check both report it, and record the messages
-- [ ] 4.6 Measure how much the package grows and how long the check takes, against the design's 300 KB and under a second
+- [x] 4.1 `npm run build`, `check:contrast`, `check:principles`, `check:deps` (still 50 of 55), `check:figma` (still 20 and 6) and `check:release`, reading what each one says
+- [x] 4.2 `npm test`: gate scripts, then every story in light and dark
+- [x] 4.3 `npm run verify:consumer -- --local`
+- [x] 4.4 Run the finished check over experiment-hub, read-only. Expect the 8 known mistakes in `svg-to-stitch` and nothing unproven. Sort anything else into real misuse, wrong rule or MVDS gap
+- [x] 4.5 Plant a mistake in a scratch copy, confirm the edit hook and the full check both report it, and record the messages
+- [x] 4.6 Measure how much the package grows and how long the check takes, against the design's 300 KB and under a second
 - [ ] 4.7 Katy tries it: read one manifest (`card.manifest.mjs`), and the recorded messages from 4.5. Is the fix clear without opening anything else?
 - [ ] 4.8 Rename the PR to `feat(manifests): …`, complete its description, and mark it ready once checks are green. Katy approves the merge
+
+### What 4.5 printed
+
+A scratch file put a `CardDescription` outside any card and an `onClick` on a `Card`. The
+edit hook and the full check printed the same thing:
+
+```
+src/components/site/planted.tsx:6  CardDescription  unproven
+  Needs a Card around it. It's the supporting line of a card, not a text style.
+  This can't be checked: Planted (src/components/site/planted.tsx:3) is exported but never used in the files checked.
+  → Use <p className="text-small text-muted-foreground"> for small muted text. Write it so the answer is visible in the code, or add `mvds-allow component-usage — <reason>` to the line.
+
+src/components/site/planted.tsx:7  Card  violation
+  Can't take onClick. A card is a plain container, so a click on it can't be reached by keyboard.
+  → Put a Button or a link inside the card.
+```
+
+The first is `unproven` because nothing uses the new component yet, so its parent isn't known.
 
 ## 5. After merge
 
