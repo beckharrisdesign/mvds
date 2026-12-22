@@ -2,8 +2,7 @@
 
 These start from the shadcn CLI but are **tuned to the 8-grid** (not pristine
 shadcn). The only sanctioned hand-edit is **bringing internal spacing onto the
-8-grid** — heights 24/32/40 (plus 48 for Button's
-`xl` / `icon-xl`), padding/gap from the 8-grid set; never `px-2.5`(10),
+8-grid** — heights 24/32/40/48, padding/gap from the 8-grid set; never `px-2.5`(10),
 `h-7`(28), `gap-1.5`(6), or `-3`(12px) values. Icon glyph sizes and border-radius
 are dimensions, not spacing — leave them.
 

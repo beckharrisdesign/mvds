@@ -114,6 +114,10 @@ branch-review description. Nothing else changes.)
      never from memory: Inter has a space, `Semi Bold`). Manifest `fontWeight`
      overrides set `fontName` to the **mapped Figma style** (500 → `Medium`),
      never a numeric weight.
+   - **Text decoration:** manifest `textDecoration: { line, offset }` →
+     `textDecoration = line` and, when `offset` is a number,
+     `textDecorationOffset = { unit: "PIXELS", value: offset }`. No declaration
+     means `"NONE"`.
    - **Disabled state:** variant-frame `opacity = 0.5` — nothing else changes.
    - **Nested instances** (Card → Button): look up the donor variant via the
      lock (or the set's child by variant name) and `createInstance()` into the
@@ -152,7 +156,9 @@ branch-review description. Nothing else changes.)
      (`npm run storybook`) in **both modes** — switch the page/frame to the
      `Tokens` collection's Dark mode; correct dark rendering proves bindings,
      not baked colors.
-7. **Record.** Update `figma/figma.lock.json` with every componentSetId +
+7. **Record.** Read `textDecoration` back from every text node in each mirrored
+   component and write the lock's `textDecoration` block from that reading, never
+   from the manifest: `check:figma` D2/D3 compare the two. Update `figma/figma.lock.json` with every componentSetId +
    variant node ID, write the `componentSync` block (what the run compared, the
    result, and anything found-but-unfixable — the component counterpart to
    `tokenSync`, whose `checked` counts the COMPARISON, not the file's contents),

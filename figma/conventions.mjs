@@ -307,6 +307,8 @@ export const conventions = {
   // code has a disabled affordance). Disabled = variant-frame opacity 0.5,
   // matching `disabled:opacity-50`. Hover/focus/active stay code-only — they
   // are interaction styling, looked up in Storybook when needed.
+  // Text decoration follows the same split: an unprefixed `underline` is mirrored
+  // via the manifest's `textDecoration`; `hover:` decoration is code-only.
   states: {
     mirrored: ["default", "disabled"],
     disabled: { frameOpacity: 0.5 },

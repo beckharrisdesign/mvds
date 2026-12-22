@@ -217,7 +217,8 @@
         "variant=link, size=icon-sm, state=disabled": "116:23",
         "variant=link, size=icon-lg, state=default": "116:26",
         "variant=link, size=icon-lg, state=disabled": "116:29"
-      }
+      },
+      "note": "variant=link labels set to underline, 4px offset, on 2026-12-22 by a targeted component sync; the top-level syncedAt/componentSync stamp was NOT moved, because only text decoration was compared on the other components."
     },
     "Badge": {
       "componentSetId": "119:16",
@@ -415,6 +416,59 @@
       }
     }
   },
+  "textDecoration": {
+    "$comment": "Text decoration read back from Figma by the component sync, one key per mirrored component: { variant name: { line, offset px } }, decorated variants only. An empty object means every text node was read and none is decorated; a missing component means unread, which check:figma D3 fails. D2 compares this with the manifests.",
+    "verifiedAt": "2026-12-22",
+    "verifiedFromCommit": "4a6f95fd455c7df14cff29e3186166865c4e376d",
+    "textNodesRead": 266,
+    "components": {
+      "Button": {
+        "variant=link, size=sm, state=default": {
+          "line": "UNDERLINE",
+          "offset": 4
+        },
+        "variant=link, size=sm, state=disabled": {
+          "line": "UNDERLINE",
+          "offset": 4
+        },
+        "variant=link, size=default, state=default": {
+          "line": "UNDERLINE",
+          "offset": 4
+        },
+        "variant=link, size=default, state=disabled": {
+          "line": "UNDERLINE",
+          "offset": 4
+        },
+        "variant=link, size=lg, state=default": {
+          "line": "UNDERLINE",
+          "offset": 4
+        },
+        "variant=link, size=lg, state=disabled": {
+          "line": "UNDERLINE",
+          "offset": 4
+        }
+      },
+      "Badge": {},
+      "Card": {},
+      "Label": {},
+      "Textarea": {},
+      "Blockquote": {},
+      "Checkbox": {},
+      "RadioGroupItem": {},
+      "Select": {},
+      "Switch": {},
+      "Field": {},
+      "Hero": {},
+      "MediaFrame": {},
+      "Callout": {},
+      "Chrome": {},
+      "Section": {},
+      "Layer": {},
+      "Input": {},
+      "Dropzone": {},
+      "Table": {}
+    }
+  },
   "typography": {
     "$comment": "Recorded text-style fonts as of the token sync stamped in the top-level `tokenSync` block (resolved values, even when variable-bound) — checked by check:figma T6/T7. `boundVariable` names WHICH STRING variable each step's fontFamily is bound to — the field T8 compares against conventions.typography.fontTokenByStep, added 2026-10-13 because recording only `bound: true` left the heading/body split unverifiable. fontFamily is bound to a STRING variable per step — Display and Heading 1-4 to `Typography/font-heading`, Body Large/Body/Small/Caption to `Typography/font-sans` (both resolve to Inter today, which is why the split was easy to miss); fontStyle is set directly per ramp step.",
     "fontFamilyVariable": {
@@ -587,7 +641,8 @@
     "2026-07-15-3": "490:41",
     "2026-07-29": "575:41",
     "2026-11-10": "731:17",
-    "2026-12-15": "756:17"
+    "2026-12-15": "756:17",
+    "2026-12-22": "768:19"
   },
   "gradationVariables": {
     "$comment": "Authored gradation steps (stepped-scales #82) synced 2026-08-23 from main 9d5f5c3; replaced the removed Color/primary|secondary-50...950 derived ramps. Light+dark values authored in src/index.css.",

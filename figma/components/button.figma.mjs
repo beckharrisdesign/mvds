@@ -89,15 +89,13 @@ export default {
         paddingX: { var: "space-24" },
         gap: { var: "space-8" },
       },
-      // min-h-12 gap-2 px-8 text-body font-medium. 48 is a minimum in code: a long
-      // label wraps and grows the button. The mirror shows the one-line height.
+      // h-12 gap-2 px-6
       xl: {
         height: { var: "space-48" },
-        paddingX: { var: "space-32" },
+        paddingX: { var: "space-24" },
         gap: { var: "space-8" },
-        textStyle: "Type/Body",
       },
-      // Icon sizes: square (size-8/6/10/12), Label swapped for an icon placeholder.
+      // Icon sizes: square (size-8/6/10), Label swapped for an icon placeholder.
       // Icon GLYPH px are dimensions (svg size-4 = 16, sm size-3.5 = 14) — raw.
       icon: {
         width: { var: "space-32" },
@@ -143,8 +141,12 @@ export default {
         fill: { var: "destructive", opacity: 0.1 },
         textFill: { var: "destructive" },
       },
-      // text-primary; underline is hover-only → code-only
-      link: { fill: null, textFill: { var: "primary" } },
+      // text-primary underline underline-offset-4 (hover thickness is code-only)
+      link: {
+        fill: null,
+        textFill: { var: "primary" },
+        textDecoration: { line: "UNDERLINE", offset: 4 },
+      },
     },
     state: {
       default: {},
