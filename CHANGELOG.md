@@ -15,6 +15,26 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.7.0] - 2026-12-22
+
+The touch and warning release. Button gets a 48px size for anything people tap,
+and MVDS can now say "needs attention, you can still continue" in color, Badge,
+Callout and Field. Text links are underlined before you hover them.
+
+### Migration from 0.6.0
+
+1. **On `0.x`, a caret pins the minor.** `^0.6.0` never resolves to 0.7.0, so
+   change the range to `^0.7.0`.
+2. **Every `Button variant="link"` is now underlined at rest.** Check any place
+   that relied on it looking like plain text; `ghost` still does. (#155)
+3. **Buttons made taller by hand can use a size.** Swap `min-h-11` / `min-h-12`
+   for `size="xl"`, or `size="icon-xl"` for icon-only. A 44px button grows by
+   4px. Nothing changes if you leave them. (#153)
+4. **The destructive Badge is slightly fainter in dark mode**, so expect small
+   pixel differences there. (#148)
+
 ### Added
 
 - **`warning` status token**: needs attention, you can still continue. `--warning` / `--warning-foreground` in light and dark, plus `Badge variant="warning"`, `Callout tone="warning"` (tint, 4px inline-start edge, screen-reader "Warning:"), and `Field warning` (non-blocking: no `aria-invalid`, error > warning > help). Mirrored into MVDS Core. (#148)
@@ -25,9 +45,6 @@ All notable changes to MVDS are recorded here. The format follows
 
 - **`Button variant="link"` is underlined at rest**, and the underline thickens on hover. It used to appear on hover only, so in the default theme a link looked the same as `ghost`. Every `link` Button will look different after you upgrade. Mirrored into MVDS Core, and `check:figma` now compares underlines across code, manifest and the last Figma sync. (#155)
 - **Destructive Badge dark tint is `/15`, down from `/20`.** At `/20`, destructive text measured 4.13:1 on the terracotta dark card, which fails AA. (#148)
-
-### Changed
-
 - **OpenSpec `mvds-default`: a rough Figma round now comes with the proposal, before the eval (trial).** Under the hub's order, the proposal carries `0.0 As is` + a rough `01.0 Propose:`. The discovery eval stays blind to it, and design's eval-conditioned rounds start at `02.0`. This only applies to changes created from now on. (#147)
 
 <!-- internal: #152 — landing-page Principles card count, now derived and gated.
@@ -642,7 +659,8 @@ verification gates.
   `background`.
   ([#9](https://github.com/beckharrisdesign/mvds/pull/9))
 
-[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.6.0...main
+[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.7.0...main
+[0.7.0]: https://github.com/beckharrisdesign/mvds/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/beckharrisdesign/mvds/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/beckharrisdesign/mvds/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/beckharrisdesign/mvds/compare/v0.3.0...v0.4.0
