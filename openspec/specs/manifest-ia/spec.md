@@ -103,14 +103,14 @@ The principles manifest makes visible which principles are industry standards
 the IA expresses instead of blurring.
 
 **Fails until:** The Principles card states the split in its founder-authored
-description, and its "All 20 with sources" action reaches the
+description, and its "All N with sources" action reaches the
 Design-principles section, where provenance is legible per principle.
 
 #### Scenario: Industry vs founder-authored principles distinguishable
 
 - **WHEN** a reader views the Principles card
 - **THEN** the description states that the golden rules begin with industry
-  standard principles and are extended by the user, and the "All 20 with
+  standard principles and are extended by the user, and the "All N with
   sources" action reaches the Design-principles section, where each
   principle's provenance (externally sourced vs founder-authored) is legible
   at the item level.

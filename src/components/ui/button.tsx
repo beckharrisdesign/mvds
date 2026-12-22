@@ -24,9 +24,11 @@ const buttonVariants = cva(
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+        // Underlined at rest: --primary and --foreground are near-identical in
+        // the default theme, so without it link reads as ghost. Hover thickens.
+        link: "text-primary underline underline-offset-4 hover:decoration-2",
       },
-      // MVDS: tuned to the 8-pt grid. Heights 24/32/40 (h-6/h-8/h-10), padding &
+      // MVDS: tuned to the 8-pt grid. Heights 24/32/40/48 (h-6/h-8/h-10/h-12), padding &
       // gap are multiples/fractions of 8 (px-2=8, px-4=16, px-6=24, gap-1=4,
       // gap-2=8). shadcn's off-grid defaults (h-7=28, px-2.5=10, gap-1.5=6) were
       // overridden; re-apply this after `shadcn add`/updating. (Icon GLYPH sizes
@@ -36,10 +38,14 @@ const buttonVariants = cva(
         default:
           "h-8 gap-2 px-4 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         lg: "h-10 gap-2 px-6 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+        // Touch: 48px clears the common 44–48px targets. Padding and type match lg.
+        // 48 is a minimum: only xl wraps a long label, and grows to fit it.
+        xl: "min-h-12 max-w-full shrink gap-2 px-6 py-2 text-center text-balance wrap-break-word whitespace-normal has-data-[icon]:text-left has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
         icon: "size-8",
         "icon-sm":
           "size-6 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-10",
+        "icon-xl": "size-12",
       },
     },
     defaultVariants: {

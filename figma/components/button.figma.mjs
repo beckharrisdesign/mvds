@@ -38,7 +38,7 @@ export default {
     {
       name: "size",
       source: { kind: "cva", export: "buttonVariants", axis: "size" },
-      options: ["sm", "default", "lg", "icon", "icon-sm", "icon-lg"],
+      options: ["sm", "default", "lg", "xl", "icon", "icon-sm", "icon-lg", "icon-xl"],
     },
     {
       // Synthetic Figma-only axis — code styles disabled via `disabled:opacity-50`.
@@ -89,6 +89,13 @@ export default {
         paddingX: { var: "space-24" },
         gap: { var: "space-8" },
       },
+      // min-h-12 gap-2 px-6. 48 is a minimum in code: a long label wraps and grows
+      // the button. The mirror shows the one-line height.
+      xl: {
+        height: { var: "space-48" },
+        paddingX: { var: "space-24" },
+        gap: { var: "space-8" },
+      },
       // Icon sizes: square (size-8/6/10), Label swapped for an icon placeholder.
       // Icon GLYPH px are dimensions (svg size-4 = 16, sm size-3.5 = 14) — raw.
       icon: {
@@ -107,6 +114,12 @@ export default {
       "icon-lg": {
         width: { var: "space-40" },
         height: { var: "space-40" },
+        paddingX: { value: 0 },
+        replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
+      },
+      "icon-xl": {
+        width: { var: "space-48" },
+        height: { var: "space-48" },
         paddingX: { value: 0 },
         replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
       },
@@ -129,8 +142,12 @@ export default {
         fill: { var: "destructive", opacity: 0.1 },
         textFill: { var: "destructive" },
       },
-      // text-primary; underline is hover-only → code-only
-      link: { fill: null, textFill: { var: "primary" } },
+      // text-primary underline underline-offset-4 (hover thickness is code-only)
+      link: {
+        fill: null,
+        textFill: { var: "primary" },
+        textDecoration: { line: "UNDERLINE", offset: 4 },
+      },
     },
     state: {
       default: {},

@@ -26,32 +26,25 @@ Design-gate scratch files (the as-is + proposed pairs below) are **HF — "High
 Fidelity" — artifacts** (founder naming, 2026-08-23), and an HF file **ingests
 the system's scales instead of hand-mirroring them**:
 
-1. **Library enabled first.** Immediately after the scratch file is created,
-   the **founder** enables MVDS Core (`C20nU0mROzk3Zr0I9BELJF`) in the file's
-   Assets panel (Libraries). The Plugin API has no call to enable a library, so
-   this is a human step the agent **asks for, not performs** — ask before the
-   first board is built.
-2. Read variable names + keys from MVDS Core (`C20nU0mROzk3Zr0I9BELJF`):
-   collections **Tokens** (Light/Dark), **Scales**, **Customize Here** —
-   `getLocalVariableCollectionsAsync()` in the Core file, `variable.key` per
-   variable.
-3. In the scratch file, `figma.variables.importVariableByKeyAsync(key)` and
-   bind fills / text / gaps to the imported variables. Dark boards flip via
-   the collection's variable **mode** — never a second hand-painted set.
-4. **Gotcha:** import-by-key works whether or not the library is enabled, which
-   is exactly why it hides a missing step. Before building any board, run
-   `figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync()` and match
-   the returned `key`s against each collection's `key` from step 2. If any of
-   the three is missing, **stop and ask the founder to enable MVDS Core**, then
-   run the check again. A non-empty listing proves nothing, since another
-   enabled library can fill it, and a missing collection means MVDS Core isn't
-   enabled. Do not fall back to hand-mirrored hex either. (2026-10-15: the
-   `add-table-component` HF file, `CqgZ5tesr6qApnKiAadhVb`, went through five propose pages with the
-   library never enabled — both sessions imported by key and this rule
-   normalised the empty listing — until the founder noticed and enabled it by
-   hand. The earlier claim in that file's commit history that
-   "`Color/destructive` is not importable" was a lookup failure from the same
-   blind spot.)
+1. **The agent sets the file up. Don't ask the founder to.** Right after
+   `create_new_file`, load the figma-use skill and run
+   [`figma/change-file-setup.js`](../figma/change-file-setup.js) as the `code` of one
+   `use_figma` call. It adds a `00 Components` page holding every MVDS Core
+   component, colour (light and dark), spacing step, radius and text style, live
+   from the library.
+2. **Draw nothing until it returns `ok: true`.** If it returns `missing`, that
+   list says what couldn't be read. Fix that first, and take it to the founder only
+   if you can't.
+3. **To check the library itself, use `get_libraries`.** MVDS Core is a team
+   default, so a new file should show it under `libraries_added_to_file`. ❌ Don't use
+   `getAvailableLibraryVariableCollectionsAsync()` as the check: it can return `[]`
+   while the library is on. (2026-12-22: it did so in the `add-button-touch-size`
+   file, `cx1LcO2MnaLgkRBgZYlcbv`, where `get_libraries` listed MVDS Core and all 97
+   variables read by key. The old version of this rule relied on it, and stopped
+   that change to ask the founder for a step that was already done.)
+4. Build screens from instances and variables already on `00 Components`. Dark
+   boards flip via the collection's variable **mode**, never a second
+   hand-painted set. Never fall back to hand-mirrored hex.
 
 Hand-mirrored values are the exception, not the default: allowed only for a
 token Core doesn't carry yet (e.g. proposed-but-unshipped tokens), flagged as
@@ -65,7 +58,8 @@ When iterating UI in a Figma design file (not MVDS Core library sync), use **one
 
 | Page name | Role |
 |---|---|
-| `0.0 As is` | **First page.** Map the current product/surface faithfully (what ships today). No proposed IA. |
+| `00 Components` | **Added by the setup script**, before anything is drawn. MVDS Core's parts, to copy from. Not a design round. |
+| `0.0 As is` | **First round.** Map the current product/surface faithfully (what ships today). No proposed IA. |
 | `01.0 Propose: <openspec-change>` | First proposal for OpenSpec change `<openspec-change>` (kebab-case slug). Under `mvds-default` this is the **rough round made with proposal.md**, before the eval. |
 | `02.0 Propose: <openspec-change> update` | Next iteration (then `03.0` …). Append ` update` (and bump the numeric prefix). |
 
@@ -96,7 +90,7 @@ Then the **Visual design / Figma** table records:
 - Primary Figma file URL (MVDS Core and/or scratch)
 - **As-is page / frame** and **proposed page / frame**, by name
 - Libraries **and version** (MVDS Core Tokens/Scales/components; key or `@beckharrisdesign/mvds@x.y.z`)
-  — and that the library is **enabled in the file** (the `getAvailableLibraryVariableCollectionsAsync()` listing matched all three Core collection keys), not only that keys were imported
+  — and that `figma/change-file-setup.js` returned `ok: true` in the file
 - Breakpoints (S=480 / L=1024 unless Storybook-only)
 - Status (draft / iterating / ready for apply)
 
@@ -119,6 +113,7 @@ doesn't review like one):
 
 | Page | Stage | Content |
 |---|---|---|
+| `00 Components` | setup | MVDS Core's parts, added by `figma/change-file-setup.js` |
 | `0.0 As is` | proposal (completed at discovery) | the current surface, faithfully |
 | `01.0 Propose: <change>` | proposal | rough first round — shape and scope, **not** eval-conditioned, never shown to the eval, gets no delta |
 | `0.5 Eval` | discovery | duplicates of the as-is frames pinned with numbered findings (F1…), plus per-rubric summary and 0.6 Eval Summary boards |
