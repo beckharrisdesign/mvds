@@ -38,7 +38,7 @@ export default {
     {
       name: "size",
       source: { kind: "cva", export: "buttonVariants", axis: "size" },
-      options: ["sm", "default", "lg", "icon", "icon-sm", "icon-lg"],
+      options: ["sm", "default", "lg", "xl", "icon", "icon-sm", "icon-lg", "icon-xl"],
     },
     {
       // Synthetic Figma-only axis — code styles disabled via `disabled:opacity-50`.
@@ -89,6 +89,12 @@ export default {
         paddingX: { var: "space-24" },
         gap: { var: "space-8" },
       },
+      // h-12 gap-2 px-6
+      xl: {
+        height: { var: "space-48" },
+        paddingX: { var: "space-24" },
+        gap: { var: "space-8" },
+      },
       // Icon sizes: square (size-8/6/10), Label swapped for an icon placeholder.
       // Icon GLYPH px are dimensions (svg size-4 = 16, sm size-3.5 = 14) — raw.
       icon: {
@@ -107,6 +113,12 @@ export default {
       "icon-lg": {
         width: { var: "space-40" },
         height: { var: "space-40" },
+        paddingX: { value: 0 },
+        replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
+      },
+      "icon-xl": {
+        width: { var: "space-48" },
+        height: { var: "space-48" },
         paddingX: { value: 0 },
         replaceChildren: [{ name: "Icon", type: "ICON", size: 16 }],
       },

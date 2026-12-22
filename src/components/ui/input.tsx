@@ -8,7 +8,8 @@ const inputVariants = cva(
   {
     variants: {
       // MVDS: tuned to the 8-pt grid, mirroring Button's size vocabulary so an
-      // input beside a button aligns by construction. Heights 24/32/40
+      // input beside a button aligns by construction, up to `lg`. Button also
+      // has a 48px `xl`; Input has no match for it yet. Heights 24/32/40
       // (h-6/h-8/h-10), padding px-2=8 / px-4=16; type steps on the semantic
       // ramp (text-caption/text-small — never generic text-sm). shadcn's
       // off-grid defaults (h-9=36, px-2.5=10) were overridden; re-apply this
