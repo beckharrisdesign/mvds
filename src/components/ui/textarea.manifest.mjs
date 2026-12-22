@@ -3,6 +3,13 @@
 // border border-input rounded-lg px-2 py-2 text-small bg-transparent min-h-16.
 
 export default {
+  usage: [
+    {
+      component: "Textarea",
+      none: "It stands alone. Needing a label is an accessibility rule, which axe checks on every story.",
+    },
+  ],
+
   figma: {
     name: "Textarea",
     page: "Components",

@@ -10,6 +10,13 @@
 // mockup uses one container size throughout anyway.
 
 export default {
+  usage: [
+    {
+      component: "Section",
+      none: "It takes any content, and TypeScript already checks its spacing and background.",
+    },
+  ],
+
   figma: {
     name: "Section",
     page: "Components",

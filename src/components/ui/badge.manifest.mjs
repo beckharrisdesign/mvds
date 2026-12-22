@@ -7,6 +7,20 @@
 // tints. No `state` axis — Badge has no disabled affordance in code.
 
 export default {
+  usage: [
+    {
+      component: "Badge",
+      rules: [
+        {
+          props: { disallow: ["onClick"] },
+          when: { asChild: false },
+          reason: "A badge is a label, not a control, so a click on it can't be reached by keyboard.",
+          fix: 'Use <Button size="sm">, or <Badge asChild> around a real <button> or <a>.',
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "Badge",
     page: "Components",

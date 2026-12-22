@@ -16,6 +16,19 @@
 // button.manifest.mjs, which hits the same limit on two axes.
 
 export default {
+  usage: [
+    {
+      component: "Input",
+      rules: [
+        {
+          props: { allow: { type: ["text", "email", "password", "search", "tel", "url", "number", "date", "time", "datetime-local", "month", "week", "file"] } },
+          reason: "It's styled as a text field, so other types come out looking broken.",
+          fix: 'Use <Checkbox>, <RadioGroup> or <Button> for those. A hidden field is a plain <input type="hidden">.',
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "Input",
     page: "Components",

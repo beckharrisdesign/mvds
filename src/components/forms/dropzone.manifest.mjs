@@ -11,6 +11,13 @@
 // Adopts the existing Figma set `690:35` by name — never rebuilt.
 
 export default {
+  usage: [
+    {
+      component: "Dropzone",
+      none: "It stands alone and draws all its own parts.",
+    },
+  ],
+
   figma: {
     name: "Dropzone",
     page: "Components",

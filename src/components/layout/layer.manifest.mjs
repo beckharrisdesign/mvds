@@ -11,6 +11,13 @@
 // no background — a scrim is content you put inside it).
 
 export default {
+  usage: [
+    {
+      component: "Layer",
+      none: "It works over any content, and TypeScript already checks its level.",
+    },
+  ],
+
   figma: {
     name: "Layer",
     page: "Components",

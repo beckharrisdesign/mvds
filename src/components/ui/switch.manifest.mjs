@@ -5,6 +5,13 @@
 // Track: unchecked=input, checked=primary. Thumb: bg-background.
 
 export default {
+  usage: [
+    {
+      component: "Switch",
+      none: "It stands alone. Needing a label is an accessibility rule, which axe checks on every story.",
+    },
+  ],
+
   figma: {
     name: "Switch",
     page: "Components",

@@ -4,6 +4,13 @@
 // video 16:9=180 · square 1:1=320 · portrait 3:4=427 · wide 2.35:1=136.
 
 export default {
+  usage: [
+    {
+      component: "MediaFrame",
+      none: "It takes any media at any of its ratios, which TypeScript already checks.",
+    },
+  ],
+
   figma: {
     name: "MediaFrame",
     page: "Components",

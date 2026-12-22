@@ -8,6 +8,79 @@
 // composition survives the mirror. No `state` axis (no disabled affordance).
 
 export default {
+  usage: [
+    {
+      component: "Card",
+      rules: [
+        {
+          props: { disallow: ["onClick"] },
+          reason: "A card is a plain container, so a click on it can't be reached by keyboard.",
+          fix: "Put a Button or a link inside the card.",
+        },
+      ],
+    },
+    {
+      component: "CardHeader",
+      rules: [
+        {
+          inside: ["Card"],
+          reason: "It's the top band of a card and takes its padding from it.",
+          fix: "Wrap it in <Card>. For a heading outside a card, use a text-h3 or text-h4 heading.",
+        },
+      ],
+    },
+    {
+      component: "CardTitle",
+      rules: [
+        {
+          inside: ["Card"],
+          reason: "It's the name of a card, not a heading style.",
+          fix: 'Wrap it in <Card>. For a heading outside a card, use <h3 className="text-h4">.',
+        },
+      ],
+    },
+    {
+      component: "CardDescription",
+      rules: [
+        {
+          inside: ["Card"],
+          reason: "It's the supporting line of a card, not a text style.",
+          fix: 'Use <p className="text-small text-muted-foreground"> for small muted text.',
+        },
+      ],
+    },
+    {
+      component: "CardAction",
+      rules: [
+        {
+          inside: ["CardHeader"],
+          reason: "The header's grid is what puts it in the top corner.",
+          fix: "Move it into <CardHeader>, or use <CardFooter> for actions at the bottom.",
+        },
+      ],
+    },
+    {
+      component: "CardContent",
+      rules: [
+        {
+          inside: ["Card"],
+          reason: "It's the body of a card and takes its padding from it.",
+          fix: "Wrap it in <Card>, or use <Stack> if there's no card.",
+        },
+      ],
+    },
+    {
+      component: "CardFooter",
+      rules: [
+        {
+          inside: ["Card"],
+          reason: "It's the bottom band of a card and takes its padding from it.",
+          fix: "Wrap it in <Card>, or use <Inline> for a row of actions.",
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "Card",
     page: "Components",

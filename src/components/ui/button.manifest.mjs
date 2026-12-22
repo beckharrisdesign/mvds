@@ -7,6 +7,13 @@
 // raw value · { var, opacity } = bind color variable + paint opacity (a tint).
 
 export default {
+  usage: [
+    {
+      component: "Button",
+      none: "Any variant works at any size, and TypeScript already checks both. Height is not covered yet: see design D3 of add-component-manifests.",
+    },
+  ],
+
   figma: {
     name: "Button",
     page: "Components",

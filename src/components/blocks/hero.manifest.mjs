@@ -4,6 +4,13 @@
 // (from-background/80 to-background/20) above a placeholder image fill.
 
 export default {
+  usage: [
+    {
+      component: "Hero",
+      none: "It stands alone, and TypeScript already checks its props.",
+    },
+  ],
+
   figma: {
     name: "Hero",
     page: "Components",

@@ -3,6 +3,13 @@
 // gap-2 (8px) vertical stack. No disabled state per sync policy.
 
 export default {
+  usage: [
+    {
+      component: "Field",
+      none: "It takes any one control, and TypeScript already requires its label.",
+    },
+  ],
+
   figma: {
     name: "Field",
     page: "Components",

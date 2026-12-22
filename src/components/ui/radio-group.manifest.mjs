@@ -5,6 +5,29 @@
 // Checked: border-primary bg-primary; inner dot bg-primary-foreground.
 
 export default {
+  usage: [
+    {
+      component: "RadioGroup",
+      rules: [
+        {
+          parts: ["RadioGroupItem"],
+          reason: "A group with nothing to choose from is an empty control.",
+          fix: "Add a <RadioGroupItem> for each choice, or use <Checkbox> for a single yes or no.",
+        },
+      ],
+    },
+    {
+      component: "RadioGroupItem",
+      rules: [
+        {
+          inside: ["RadioGroup"],
+          reason: "The group holds the selected value and the arrow-key behavior.",
+          fix: "Wrap the choices in <RadioGroup>, or use <Checkbox> for a single yes or no.",
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "RadioGroupItem",
     page: "Components",

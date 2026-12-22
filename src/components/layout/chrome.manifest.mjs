@@ -11,6 +11,13 @@
 // code-only (Figma stacking = layer order).
 
 export default {
+  usage: [
+    {
+      component: "Chrome",
+      none: "It works in any region of a page, and TypeScript already checks its position.",
+    },
+  ],
+
   figma: {
     name: "Chrome",
     page: "Components",

@@ -5,6 +5,89 @@
 // default: h-8 (32px), sm: h-6 (24px) rounded-[min(radius-md,10px)] = 8px.
 
 export default {
+  usage: [
+    {
+      component: "Select",
+      rules: [
+        {
+          parts: ["SelectTrigger", "SelectContent"],
+          reason: "It draws nothing itself: the trigger opens it and the content lists the choices.",
+          fix: "Add <SelectTrigger> with a <SelectValue>, and <SelectContent> with the items.",
+        },
+      ],
+    },
+    {
+      component: "SelectTrigger",
+      rules: [
+        {
+          inside: ["Select"],
+          reason: "It opens the select around it, and crashes without one.",
+          fix: "Wrap it in <Select>. For a button that opens something else, use <Button>.",
+        },
+      ],
+    },
+    {
+      component: "SelectContent",
+      rules: [
+        {
+          inside: ["Select"],
+          reason: "It's the list that the select opens, and crashes without one.",
+          fix: "Wrap it in <Select>.",
+        },
+      ],
+    },
+    {
+      component: "SelectValue",
+      rules: [
+        {
+          inside: ["SelectTrigger"],
+          reason: "It shows the current choice on the closed control.",
+          fix: "Move it into <SelectTrigger>.",
+        },
+      ],
+    },
+    {
+      component: "SelectItem",
+      rules: [
+        {
+          inside: ["SelectContent"],
+          reason: "It's one choice in the open list.",
+          fix: "Move it into <SelectContent>.",
+        },
+      ],
+    },
+    {
+      component: "SelectGroup",
+      rules: [
+        {
+          inside: ["SelectContent"],
+          reason: "It groups choices in the open list.",
+          fix: "Move it into <SelectContent>.",
+        },
+      ],
+    },
+    {
+      component: "SelectLabel",
+      rules: [
+        {
+          inside: ["SelectGroup"],
+          reason: "It names the group around it for screen readers, and crashes without one.",
+          fix: "Wrap it and its items in <SelectGroup>. To label the whole select, use <Label>.",
+        },
+      ],
+    },
+    {
+      component: "SelectSeparator",
+      rules: [
+        {
+          inside: ["SelectContent"],
+          reason: "It divides choices in the open list.",
+          fix: "Move it into <SelectContent>.",
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "Select",
     page: "Components",

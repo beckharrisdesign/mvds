@@ -4,6 +4,13 @@
 // with-icon: Inline layout with an icon placeholder preceding content.
 
 export default {
+  usage: [
+    {
+      component: "Callout",
+      none: "It stands alone and takes any content.",
+    },
+  ],
+
   figma: {
     name: "Callout",
     page: "Components",

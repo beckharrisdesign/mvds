@@ -4,6 +4,13 @@
 // Inter Italic as a raw-fallback — recorded here as fontStyle: "Italic".
 
 export default {
+  usage: [
+    {
+      component: "Blockquote",
+      none: "It stands alone and takes any content.",
+    },
+  ],
+
   figma: {
     name: "Blockquote",
     page: "Components",

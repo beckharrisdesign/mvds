@@ -35,6 +35,104 @@ const row = (name, cells) => ({
 })
 
 export default {
+  usage: [
+    {
+      component: "TableScrollRegion",
+      rules: [
+        {
+          parts: ["Table"],
+          reason: "It exists to let a wide table scroll, and is announced as one.",
+          fix: "Put a <Table> inside it.",
+        },
+      ],
+    },
+    {
+      component: "Table",
+      rules: [
+        {
+          inside: ["TableScrollRegion"],
+          reason: "A table with more columns than fit would push the page sideways.",
+          fix: "Wrap it in <TableScrollRegion>, with a label that names the table.",
+        },
+        {
+          parts: ["TableHeader", "TableBody"],
+          reason: "Without a header, nobody can tell what the columns are.",
+          fix: "Add <TableHeader> with a row of <TableHead>, and <TableBody> for the rows.",
+        },
+      ],
+    },
+    {
+      component: "TableCaption",
+      rules: [
+        {
+          inside: ["Table"],
+          reason: "It names the table for screen readers.",
+          fix: 'Move it into <Table>. For text near a table, use <p className="text-small text-muted-foreground">.',
+        },
+      ],
+    },
+    {
+      component: "TableHeader",
+      rules: [
+        {
+          inside: ["Table"],
+          reason: "It's the header section of a table.",
+          fix: "Move it into <Table>.",
+        },
+      ],
+    },
+    {
+      component: "TableBody",
+      rules: [
+        {
+          inside: ["Table"],
+          reason: "It's the rows section of a table.",
+          fix: "Move it into <Table>.",
+        },
+      ],
+    },
+    {
+      component: "TableRow",
+      rules: [
+        {
+          inside: ["TableHeader", "TableBody"],
+          reason: "A row belongs to the header or the body, which decide how it looks.",
+          fix: "Move it into <TableHeader> or <TableBody>.",
+        },
+      ],
+    },
+    {
+      component: "TableHead",
+      rules: [
+        {
+          inside: ["TableRow"],
+          reason: "It's one column's heading in a row.",
+          fix: "Move it into a <TableRow>.",
+        },
+      ],
+    },
+    {
+      component: "TableCell",
+      rules: [
+        {
+          inside: ["TableRow"],
+          reason: "It's one cell of a row.",
+          fix: "Move it into a <TableRow>.",
+        },
+      ],
+    },
+    {
+      component: "TableEmpty",
+      rules: [
+        {
+          inside: ["TableBody"],
+          reason: "It's a full-width row that stands in for the missing ones.",
+          fix: "Move it into <TableBody>. For an empty state without a table, use <Stack>.",
+        },
+      ],
+    },
+  ],
+
   figma: {
     name: "Table",
     page: "Components",

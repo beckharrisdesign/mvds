@@ -5,6 +5,13 @@
 // Checked: border-primary bg-primary text-primary-foreground (check icon slot).
 
 export default {
+  usage: [
+    {
+      component: "Checkbox",
+      none: "It stands alone. Needing a label is an accessibility rule, which axe checks on every story.",
+    },
+  ],
+
   figma: {
     name: "Checkbox",
     page: "Components",
