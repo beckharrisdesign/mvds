@@ -38,7 +38,7 @@ artifacts:
       **Pick the editor by the question the proposal is asking, not by fidelity:**
 
       - **FigJam board** (`figma.com/board/...`) when the change is about a **flow, sequence, structure or set of relationships**: what happens in what order, what is in and out of scope. A board can't be mistaken for an approval-ready design, and it subscribes no libraries, so no MVDS import step stands between you and thinking.
-      - **Design file** (`figma.com/design/...`) when the change is about a **surface**: a component, variant set, page or layout. A removal ("this button row without the `ghost` variant") is a surface question too. Build it on MVDS Core variables imported by key (`rules/figma.mdc`), never hand-mirrored hex.
+      - **Design file** (`figma.com/design/...`) when the change is about a **surface**: a component, variant set, page or layout. A removal ("this button row without the `ghost` variant") is a surface question too. Set the file up yourself by running `figma/change-file-setup.js` in it (`rules/figma.mdc`), then build from what it adds, never hand-mirrored hex.
 
       **Pages, in this repo's convention (`rules/figma.mdc`):** `0.0 As is` first (the current surface, faithfully; discovery reuses this page rather than re-drawing it), then **`01.0 Propose: <change-slug>`** for this rough round, each on its own page. Title the file the change slug with no prefix (`rules/figma.mdc` → File title). Link both pages from the proposal's Optional links by **file URL + page name + node ID** (a board page has no frames, so give the anchor section's node ID). If a change ends up with both a board and a design file, the numbering runs continuously across them and design.md's Visual design table gets a row per file.
 
