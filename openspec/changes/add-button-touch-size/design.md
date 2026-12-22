@@ -109,7 +109,8 @@ do now. In the prototype, the existing sizes measured the same as today.
 4. **Prove the test can fail.** Apply sets each new size to 40px once, confirms the message,
    and puts it back.
 5. **Two new stories, not bigger old ones.** Touch sizes and With icons are new, so Sizes is
-   the only existing story whose picture changes.
+   the only existing component story whose picture changes. Five landing-page stories also
+   change, because they print the declared variant count or the build's commit.
 6. **Comments to correct:** `button.tsx`, `input.tsx` and `src/index.css` each describe
    Button's heights as 24/32/40.
 

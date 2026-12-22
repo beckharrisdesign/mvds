@@ -59,7 +59,7 @@ The system SHALL keep the rendered dimensions of `sm`, `default`, `lg`, `icon-sm
 #### Scenario: Existing buttons are unchanged after the upgrade
 
 - **WHEN** the six existing sizes, and a Button with no size, are rendered with the new version
-- **THEN** they measure 24, 32 and 40px tall, 24, 32 and 40px square, and 32px tall with no size, and the only existing story the visual regression check flags is Sizes, which gains the new buttons
+- **THEN** they measure 24, 32 and 40px tall, 24, 32 and 40px square, and 32px tall with no size, and the only existing component story the visual regression check flags is Sizes, which gains the new buttons (landing-page stories that print a variant count or commit may also change)
 
 ### Requirement: A touch size can't shrink unnoticed
 
