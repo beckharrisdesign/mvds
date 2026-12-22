@@ -228,7 +228,7 @@ The seven consumers, confirmed by Katy:
   the manifest schema version (`docs/VERSIONING.md`).
 - **Site:** the new principle appears in the existing principles list, because that list
   renders from the manifest. No new UI.
-- **Depends on:** the Button size change (decision 4). It has no proposal yet.
+- **Depends on:** the Button size change (decision 4). Landed 2026-12-22, in #153 and #154.
 - **Table work:** `add-table-controls` adds Table parts and plans entries in
   `figma/components/`. Whichever change lands second writes them in the new place.
 

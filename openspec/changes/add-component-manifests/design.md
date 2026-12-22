@@ -12,7 +12,7 @@ read-only over MVDS and experiment-hub `6e2d623`:
 
 | Scanned | Component uses | Violations | Unproven | Time |
 | --- | --- | --- | --- | --- |
-| MVDS `src/` and the starter app | 435 | 0 | 4 | about 0.1s |
+| MVDS `src/` and the starter app (rerun 2026-12-22, with the bigger Button in) | 483 | 0 | 4 | about 0.1s |
 | experiment-hub (all apps and shared components) | 572 | 8 | 0 | about 0.6s |
 
 - The 8 are the known `CardDescription` misuse in `svg-to-stitch`. All are real.
@@ -128,10 +128,11 @@ compares the rule with that list, so the two can't drift.
 - **`style`:** 14 uses in the experiments. At least three are right: a swipe animation, and
   two that set `Chrome`'s documented size tokens. A ban would punish correct code.
 - **Button height:** the five fields can't express "no height class", and banning it would
-  turn 47 Buttons red for a size MVDS doesn't have.
+  turn 47 Buttons red. 0.7.0 gives them a size to move to (`xl`, `icon-xl`), but the hub
+  hasn't switched yet. Once it has, a height rule is worth its own proposal.
 
-**This affects decision 4.** No rule touches Button height, so nothing here technically
-needs the bigger Button first. The order stands as approved unless Katy lifts it.
+**Decision 4 is met.** The bigger Button landed first, in #153 (0.7.0) and #154 (long
+labels wrap, not released yet).
 
 ### D4 — How a use is traced
 
@@ -218,8 +219,10 @@ check, so it never reaches an app's browser code.
 1. Save the output of today's 20 manifests and 6 exclusions.
 2. Move each one into its component's `figma` section without changing its values.
 3. Prove the before and after are deeply equal, and `check:figma` still reports 20 and 6.
+   Button's entry carries `xl`, `icon-xl` and the `link` underline (#155) across as they are.
 4. Delete `figma/components/` and `figma/components.config.mjs`. Update every reader,
-   including error messages that name the old path.
+   including error messages that name the old path, the underline check added in #155, and
+   the one line in `openspec/specs/button-sizes/spec.md` that names Button's old file.
 5. Search for the old paths. Only the changelog, archived changes and this change's own
    documents may still name them.
 
