@@ -40,7 +40,7 @@ None. An app picks the size with one prop.
 | Eval Delta page | [`02.5 Eval Delta`](https://www.figma.com/design/MNQ72wktTAAmaEdo51O6Te?node-id=15-29) (`15:29`) |
 | Libraries / version | MVDS Core, published library: Tokens, Scales, Button, text styles. The library is added to the file. The three-collection listing check in `rules/figma.mdc` returns empty here, so it couldn't confirm that |
 | Breakpoints | 320px for long labels and app examples. Button has no breakpoint behavior |
-| Status | ready for Katy's review |
+| Status | ready for apply, approved by Katy on 2026-12-22 |
 
 **Reference values:** Core has no `xl` or `icon-xl` yet, so those buttons are built by hand from
 Core's tokens. Line breaks in the long labels are typed in to match the browser.
