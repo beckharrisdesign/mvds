@@ -37,7 +37,7 @@ All in `src/components/ui/button.stories.tsx`. Preview with `npm run storybook`.
 - [x] 4.2 `npm test`: gate scripts, then every story in light and in dark
 - [x] 4.3 Prove 1.7: set `xl`, then `icon-xl`, to 40px in a scratch copy, and record the failure message for each
 - [x] 4.4 Prove 1.8: leave each new size out of the manifest in a scratch copy, and record the message
-- [ ] 4.5 Chromatic: Sizes is the only existing story that changed, and Touch sizes and With icons are new. Katy approves the changes
+- [ ] 4.5 Chromatic: Sizes is the only existing component story that changed, and Touch sizes and With icons are new. Katy approves the changes
 - [ ] 4.6 Walk through section 1 in Storybook, light and dark (Katy)
 - [ ] 4.7 Rename the PR to `feat(button): …`, update its description, and mark it ready once checks are green. Katy approves and merges
 
@@ -57,3 +57,4 @@ experiment-hub swap, and the MVDS Core sync. Each needs its own go-ahead.
 - **4.3:** at 40px, three stories fail for each size. `xl`: `"Extra large" is 48px tall` expected, `"Extra large" is 40px tall` received. `icon-xl`: `"Add, extra large" is 48 × 48px` expected, `40 × 40px` received.
 - **4.4:** with either size left out, `check:figma` says `axis "size" drifted … (missing from manifest: xl)`, or `icon-xl`.
 - **3.6:** the snapshot's count of declared Figma variants goes from 152 to 176. That counts what the manifests declare. MVDS Core itself still holds 72 Button variants until a sync.
+- **4.5:** Chromatic flags 8 stories. Comparing all 95 existing stories against `main` locally found 6 that differ, plus the 2 new ones: Sizes; four `Site/ElementsOfMvds` stories ("152 declared variants" is now 176); and `Site/VerificationPanel` Live (it prints the commit). No other story's picture changed.
