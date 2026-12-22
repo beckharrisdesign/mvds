@@ -53,6 +53,11 @@
 // scripts/lib/figma-gates.test.mjs can exercise each arm directly. This file
 // reads the files, answers "can this clone resolve a commit?", and calls them.
 //
+// Text-decoration gate (D0–D3, scripts/lib/text-decoration.mjs): a cva option's
+// at-rest underline ↔ the manifest (D1, both modes) ↔ what the last sync read
+// from Figma, recorded in figma.lock.json (D2/D3, full mode). Like T7, the lock
+// side is RECORDED reality: a hand edit in Figma shows up at the next sync.
+//
 // Sync-stamp gate (S1–S6, full mode only): holds figma.lock.json's `tokenSync`
 // and `componentSync` provenance blocks to being true — shape, a `result` from a
 // fixed vocabulary, zero unresolved mismatches, a non-future ISO date, a full
@@ -67,7 +72,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { dirname, join, relative, sep } from "node:path"
-import { propBooleanOptions, propUnionOptions } from "./lib/manifest-axis-sources.mjs"
+import { cvaAxisOptions, propBooleanOptions, propUnionOptions, sliceBalanced } from "./lib/manifest-axis-sources.mjs"
+import { checkCodeDecorations, checkRecordedDecorations } from "./lib/text-decoration.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 
@@ -87,109 +93,8 @@ const singleRel = singleFile
   ? relative(ROOT, singleFile).split(sep).join("/")
   : null
 
-// --- balanced-brace slicing (string- and comment-aware) ------------------------
-// Returns the inner text of the {...} starting at openIdx, or null if unbalanced.
-function sliceBalanced(src, openIdx) {
-  let depth = 0
-  for (let i = openIdx; i < src.length; i++) {
-    const c = src[i]
-    if (c === '"' || c === "'" || c === "`") {
-      i++
-      while (i < src.length && src[i] !== c) {
-        if (src[i] === "\\") i++
-        i++
-      }
-      continue
-    }
-    if (c === "/" && src[i + 1] === "/") {
-      while (i < src.length && src[i] !== "\n") i++
-      continue
-    }
-    if (c === "/" && src[i + 1] === "*") {
-      const end = src.indexOf("*/", i)
-      if (end === -1) return null // unterminated block comment — fail fast, never loop
-      i = end + 1
-      continue
-    }
-    if (c === "{") depth++
-    else if (c === "}") {
-      depth--
-      if (depth === 0) return src.slice(openIdx + 1, i)
-    }
-  }
-  return null
-}
-
-// Top-level keys of an object literal's inner text (depth-aware, quoted or bare).
-function objectKeys(inner) {
-  const keys = []
-  let depth = 0
-  let expectKey = true
-  for (let i = 0; i < inner.length; i++) {
-    const c = inner[i]
-    if (c === '"' || c === "'" || c === "`") {
-      const start = ++i
-      while (i < inner.length && inner[i] !== c) {
-        if (inner[i] === "\\") i++
-        i++
-      }
-      if (depth === 0 && expectKey) {
-        let k = i + 1
-        while (k < inner.length && /\s/.test(inner[k])) k++
-        if (inner[k] === ":") {
-          keys.push(inner.slice(start, i))
-          expectKey = false
-        }
-      }
-      continue
-    }
-    if (c === "/" && inner[i + 1] === "/") {
-      while (i < inner.length && inner[i] !== "\n") i++
-      continue
-    }
-    if (c === "/" && inner[i + 1] === "*") {
-      const end = inner.indexOf("*/", i)
-      if (end === -1) break // unterminated block comment — bail with what we have
-      i = end + 1
-      continue
-    }
-    if (c === "{" || c === "(" || c === "[") depth++
-    else if (c === "}" || c === ")" || c === "]") depth--
-    else if (c === "," && depth === 0) expectKey = true
-    else if (depth === 0 && expectKey && /[A-Za-z_$]/.test(c)) {
-      let j = i
-      while (j < inner.length && /[\w$]/.test(inner[j])) j++
-      let k = j
-      while (k < inner.length && /\s/.test(inner[k])) k++
-      if (inner[k] === ":") {
-        keys.push(inner.slice(i, j))
-        expectKey = false
-      }
-      i = j - 1
-    }
-  }
-  return keys
-}
-
-// --- truth extractors ----------------------------------------------------------
-function cvaAxisOptions(src, exportName, axis, ctx) {
-  const callIdx = src.search(new RegExp(`\\b${exportName}\\s*=\\s*cva\\s*\\(`))
-  if (callIdx === -1) throw new Error(`${ctx}: cva export "${exportName}" not found`)
-  const variantsMatch = /\bvariants\s*:\s*\{/.exec(src.slice(callIdx))
-  if (!variantsMatch) throw new Error(`${ctx}: no variants block in "${exportName}"`)
-  const variantsOpen = callIdx + variantsMatch.index + variantsMatch[0].length - 1
-  const variantsInner = sliceBalanced(src, variantsOpen)
-  if (variantsInner === null) throw new Error(`${ctx}: unbalanced variants block`)
-  const axisMatch = new RegExp(`(?:^|[\\s{,])(?:"${axis}"|'${axis}'|${axis})\\s*:\\s*\\{`).exec(variantsInner)
-  if (!axisMatch) throw new Error(`${ctx}: axis "${axis}" not found in "${exportName}"`)
-  const axisOpen = axisMatch.index + axisMatch[0].length - 1
-  const axisInner = sliceBalanced(variantsInner, axisOpen)
-  if (axisInner === null) throw new Error(`${ctx}: unbalanced axis "${axis}" block`)
-  return objectKeys(axisInner)
-}
-
-// propUnionOptions / propBooleanOptions live in scripts/lib/manifest-axis-sources.mjs
-// (pure over source text, proven in manifest-axis-sources.test.mjs).
+// The axis truth extractors (cva, prop-union, prop-boolean) live in
+// scripts/lib/manifest-axis-sources.mjs, pure over source text.
 
 // --- binding lint ----------------------------------------------------------------
 const indexCss = readFileSync(join(ROOT, "src/index.css"), "utf8")
@@ -519,6 +424,7 @@ for (const m of checked) {
     }
   }
 
+  checkCodeDecorations(errors, { manifest: m, src })
   lintBindings(m.base, "base", warns, errors, m.name)
   lintBindings(m.perOption, "perOption", warns, errors, m.name)
 }
@@ -541,6 +447,7 @@ if (!singleRel) {
     checkSyncStamps(errors, warns, lock, syncStampEnv())
     checkConventionMappings(errors, warns, { conventions, indexCss, lock, sources: srcSources() })
     checkManifestBindingTargets(errors, warns, { conventions, lock, manifests })
+    checkRecordedDecorations(errors, { manifests, lock })
   }
 }
 

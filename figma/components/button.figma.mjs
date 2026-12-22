@@ -141,8 +141,12 @@ export default {
         fill: { var: "destructive", opacity: 0.1 },
         textFill: { var: "destructive" },
       },
-      // text-primary; underline is hover-only → code-only
-      link: { fill: null, textFill: { var: "primary" } },
+      // text-primary underline underline-offset-4 (hover thickness is code-only)
+      link: {
+        fill: null,
+        textFill: { var: "primary" },
+        textDecoration: { line: "UNDERLINE", offset: 4 },
+      },
     },
     state: {
       default: {},

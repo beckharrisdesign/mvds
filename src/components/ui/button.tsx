@@ -24,7 +24,9 @@ const buttonVariants = cva(
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+        // Underlined at rest: --primary and --foreground are near-identical in
+        // the default theme, so without it link reads as ghost. Hover thickens.
+        link: "text-primary underline underline-offset-4 hover:decoration-2",
       },
       // MVDS: tuned to the 8-pt grid. Heights 24/32/40/48 (h-6/h-8/h-10/h-12), padding &
       // gap are multiples/fractions of 8 (px-2=8, px-4=16, px-6=24, gap-1=4,
