@@ -1,5 +1,7 @@
 # Add a 48px Button size, so touch buttons don't need a height override
 
+> **Review in Figma: [`01.0 Propose: add-button-touch-size`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv?node-id=3-254)**
+
 ## Human anchor
 
 > "a larger Button size that reaches a 44–48px touch target. This is its own change,
