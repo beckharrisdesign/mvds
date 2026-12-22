@@ -83,8 +83,35 @@ export const Disabled: Story = {
       <Button variant="destructive" disabled>
         Destructive
       </Button>
+      <Button variant="link" disabled>
+        Link
+      </Button>
     </Inline>
   ),
+}
+
+/** Link is underlined at rest at every size, so it never reads as ghost. */
+export const Link: Story = {
+  render: () => (
+    <Inline gap={8}>
+      <Button variant="link" size="sm">
+        Small
+      </Button>
+      <Button variant="link">Default</Button>
+      <Button variant="link" size="lg">
+        Large
+      </Button>
+      <Button variant="ghost">Ghost</Button>
+    </Inline>
+  ),
+  play: async ({ canvas }) => {
+    const line = (name: string) =>
+      getComputedStyle(canvas.getByRole("button", { name })).textDecorationLine
+    for (const name of ["Small", "Default", "Large"]) {
+      await expect(line(name)).toBe("underline")
+    }
+    await expect(line("Ghost")).toBe("none")
+  },
 }
 
 /**
