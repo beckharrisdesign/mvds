@@ -2,10 +2,11 @@
 // disagreeing between code, manifest and MVDS Core with check:figma green.
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import button from "../../figma/components/button.figma.mjs"
-import manifests from "../../figma/components.config.mjs"
+import buttonManifest from "../../src/components/ui/button.manifest.mjs"
+import { figmaManifests as manifests } from "../../components.config.mjs"
 import { checkCodeDecorations, checkRecordedDecorations, restDecoration } from "./text-decoration.mjs"
 
+const button = buttonManifest.figma
 const read = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8")
 const src = read("src/components/ui/button.tsx")
 const lock = JSON.parse(read("figma/figma.lock.json"))

@@ -27,8 +27,8 @@ property bound to the token variables — never baked-in values.
 ## Target & spec
 
 - **fileKey:** `C20nU0mROzk3Zr0I9BELJF` ("MVDS Core"), page `Components`.
-- **Spec:** `figma/components.config.mjs` → per-component manifests
-  (`figma/components/*.figma.mjs`). Manifests declare structure + exceptions;
+- **Spec:** `figmaManifests` in `components.config.mjs`: the `figma` section of each
+  component's `*.manifest.mjs`. They declare structure + exceptions;
   every mechanical mapping rule (utility → variable/style, naming, states) is in
   `figma/conventions.mjs` — follow it exactly, don't invent conventions.
 - **Node identity:** `figma/figma.lock.json` records componentSetIds + variant

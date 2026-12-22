@@ -350,7 +350,7 @@ describe("checkConventionMappings", () => {
 // The radius family — base + ramp, and the binding targets that depend on it
 // ---------------------------------------------------------------------------
 
-const manifests = (await import("../../figma/components.config.mjs")).default
+const { figmaManifests: manifests } = await import("../../components.config.mjs")
 
 const bindingTargets = (over = {}) =>
   collect((errors, warns) =>
