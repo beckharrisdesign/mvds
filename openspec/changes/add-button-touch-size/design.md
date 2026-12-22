@@ -42,7 +42,7 @@ No flow. A builder picks a size by how people will use the screen:
 | Eval delta | [`02.5 Eval Delta`](https://www.figma.com/design/cx1LcO2MnaLgkRBgZYlcbv?node-id=27-238) / `27:238` |
 | Libraries / version | MVDS Core Tokens, Scales and components, live by key. `figma/change-file-setup.js` returned `ok: true`. `xl` and `icon-xl` aren't in Core, so they come from the local set made for `01.0` (`3:371`). |
 | Breakpoints | Component boards, not a page. Storybook was rendered at 390 and 1024px. |
-| Status | ready for founder review |
+| Status | approved by Katy, 2026-12-22, ready for apply |
 
 **Where Figma and code differ**, for the next requested Core sync. None of it comes from this change:
 
