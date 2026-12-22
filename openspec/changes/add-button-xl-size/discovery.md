@@ -102,4 +102,4 @@ catch it. Nothing in Core was changed.
 
 ## Status
 
-Ready for founder review. The next Figma round (`02.0`) waits on approval of this summary.
+Approved by Katy on 2026-12-22, with one decision: long `xl` labels wrap.

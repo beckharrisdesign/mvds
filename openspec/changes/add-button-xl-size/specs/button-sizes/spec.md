@@ -6,7 +6,7 @@ Button's sizes are a fixed set on the 8-grid, from 24px to 48px, so a prototype 
 
 ## Outcomes
 
-See the Outcomes in `proposal.md`: `xl` is 48px tall, `icon-xl` is 48 by 48, both work with every variant in light and dark, and no existing size changes.
+See the Outcomes in `proposal.md`: `xl` is 48px tall on one line, `icon-xl` is 48 by 48, both work with every variant in light and dark, and no existing size changes.
 
 ## ADDED Requirements
 
@@ -16,11 +16,11 @@ Someone building a touch-friendly screen gets a comfortable button from one prop
 
 **Fails until:** `<Button size="xl">` renders 48px tall with 32px side padding and a 16px label.
 
-`Button` SHALL accept `size="xl"`, which sets a 48px height, 32px side padding, an 8px icon gap and the `text-body` label size.
+`Button` SHALL accept `size="xl"`, which sets a height of at least 48px, 32px side padding, an 8px icon gap and the `text-body` label size. On one line it SHALL be exactly 48px tall. A label too long for the space SHALL wrap, and the button grows to fit it.
 
 #### Scenario: xl sets height, padding and label together
 
-- **WHEN** a consumer renders `<Button size="xl">` with no extra classes
+- **WHEN** a consumer renders `<Button size="xl">` with a one-line label and no extra classes
 - **THEN** it is 48px tall, with 32px side padding and a 16px label in Button's usual medium weight
 
 #### Scenario: An icon beside an xl label follows the lg pattern
@@ -70,7 +70,7 @@ The new sizes are proven where components are verified, with awkward content inc
 #### Scenario: A long label stays readable on a narrow screen
 
 - **WHEN** an `xl` button with a long label sits in a container 320px wide
-- **THEN** the whole label can still be read, and the page doesn't scroll sideways
+- **THEN** the label wraps between words, the whole label can be read, and the page doesn't scroll sideways
 
 ### Requirement: The written rules match the code
 
