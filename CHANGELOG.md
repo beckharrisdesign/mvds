@@ -15,6 +15,23 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.8.0] - 2026-12-23
+
+The usage-rules release. Every component now says how it's meant to be used, and
+your app can check itself against those rules with one command.
+
+### Migration from 0.7.0
+
+1. **On `0.x`, a caret pins the minor.** `^0.7.0` never resolves to 0.8.0, so
+   change the range to `^0.8.0`.
+2. **To check your app, run `npx mvds-check <folders> --report`.** It lists what
+   breaks a rule without failing. Drop `--report` when you want it to fail your
+   build. (#150)
+3. **Long `size="xl"` labels now wrap.** Look at any `xl` Button whose label used
+   to run past its container. (#154)
+
 ### Added
 
 - **Usage rules for every component, and a command that checks your app against them.** Each component now says what it sits inside, what it needs inside it, and which props and values it takes. `npx mvds-check app components` finds uses that break a rule and prints the reason and the fix; add `--report` to see the list without failing. The rules match the version you installed, and are also readable as `@beckharrisdesign/mvds/component-usage.json`. Nothing changes until you run it, and no new packages are installed. (#150)
@@ -665,7 +682,8 @@ verification gates.
   `background`.
   ([#9](https://github.com/beckharrisdesign/mvds/pull/9))
 
-[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.7.0...main
+[Unreleased]: https://github.com/beckharrisdesign/mvds/compare/v0.8.0...main
+[0.8.0]: https://github.com/beckharrisdesign/mvds/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/beckharrisdesign/mvds/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/beckharrisdesign/mvds/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/beckharrisdesign/mvds/compare/v0.4.0...v0.5.0
