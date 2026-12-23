@@ -99,7 +99,7 @@ The system SHALL measure `xl` and `icon-xl` in a rendered story in both light an
 
 When Katy next asks for a sync, Figma gets the same sizes code has.
 
-**Fails until:** `figma/components/button.figma.mjs` lists `xl` and `icon-xl`, each with
+**Fails until:** `src/components/ui/button.manifest.mjs` lists `xl` and `icon-xl`, each with
 its dimensions.
 
 The system SHALL list both sizes in Button's Figma manifest, in the same order as code, with 48px dimensions bound to `space-48`.

@@ -1,7 +1,7 @@
 // What the Figma file actually holds, as opposed to what the repo has declared
 // for it.
 //
-// A manifest in figma/components.config.mjs says a component SHOULD appear in
+// A `figma` section in a component manifest says a component SHOULD appear in
 // Figma. Only its entry in figma.lock.json says a sync put it there. The landing
 // page's Figma card counted manifests and called them "mirrored", which held
 // for as long as every manifest had been synced. Table was manifested in #131

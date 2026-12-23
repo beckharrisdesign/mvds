@@ -30,8 +30,8 @@ const { default: baseManifest } = await import(
 const { resolveManifest, selectContextLayers } = await import(
   pathToFileURL(join(ROOT, "principles.resolve.mjs"))
 )
-const { default: componentManifests } = await import(
-  pathToFileURL(join(ROOT, "figma", "components.config.mjs"))
+const { figmaManifests: componentManifests } = await import(
+  pathToFileURL(join(ROOT, "components.config.mjs"))
 )
 const { default: conventions } = await import(
   pathToFileURL(join(ROOT, "figma", "conventions.mjs"))

@@ -24,7 +24,7 @@ export const Default: Story = {
     // Real table semantics (openspec: add-table-component): the caption names
     // the table, every header cell is a column header, 24 live rows render.
     await expect(
-      canvas.getByRole("table", { name: /MVDS design principles · 24 records/ })
+      canvas.getByRole("table", { name: /MVDS design principles · 25 records/ })
     ).toBeInTheDocument()
     await expect(canvas.getAllByRole("columnheader").map((th) => th.textContent)).toEqual([
       "ID",

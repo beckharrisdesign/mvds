@@ -49,6 +49,24 @@ npm run check:figma
 npm test
 ```
 
+**Component usage is checked where components meet.** Each component's manifest
+sits beside it and says how it may be used: what it goes inside, what it needs
+inside it, which props and values it takes. `check:principles` follows every use
+through imports, wrappers, spreads and stories, and answers with one of three
+words, all of which fail:
+
+| It says | It means |
+|---|---|
+| `violation` | the use breaks a rule |
+| `unproven` | the code decides at runtime, so the rule can't be checked |
+| `unresolved` | an import or file couldn't be followed |
+
+The reason and the fix come from the manifest, so they arrive while the file is
+open. The edit hook reads the whole project to judge one file, because a wrapper
+can be broken by an edit to the page that uses it. Apps run the same check
+against the rules in their installed version: see
+[CONSUMING.md](./CONSUMING.md#check-how-components-are-used).
+
 **The checks are themselves checked.** Each system-level check lives as a pure
 function in [`scripts/lib/`](../scripts/lib) with a co-located `*.test.mjs`, and
 `npm test` runs those first — they need no browser, so a broken check reports in

@@ -87,6 +87,16 @@ generate must follow the system, not generic shadcn/Tailwind habits.
   shadcn, so **re-apply the tuning after every `add`/update**. (Icon glyph sizes &
   border-radius are dimensions, not spacing — leave them.) Otherwise don't rewrite
   these files freehand.
+- ✅ **Use each component the way its manifest says.** The `usage` section of the
+  `*.manifest.mjs` beside a component says what it sits inside, what it needs
+  inside it, and which props and values it takes, each with a reason and a fix.
+  Read it before composing with that component. Enforced as `component-usage`,
+  which prints the fix. It fails a use it can't follow (`unproven`,
+  `unresolved`) as well as a wrong one (`violation`), so write composition where
+  it can be read: ❌ no parts hidden in state or config objects, no components
+  passed around as values. A real exception goes on the line where the tag opens:
+  `mvds-allow component-usage — <reason>`, and the reason is required. A new
+  component needs `usage` rules, or `none` with why.
 - ✅ **Every component/primitive is covered by a co-located `*.stories.tsx`** —
   one file per UI component (`button.stories.tsx`), while a cohesive primitive
   family may share one (the layout primitives live in `layout.stories.tsx`). (see
@@ -174,7 +184,7 @@ workflow needs on hand, including `npx openspec`.
 ```bash
 npm run build              # tsc + vite — must pass
 npm run check:contrast     # token-level WCAG AA on every pairing, light + dark — must pass
-npm run check:principles   # machine-enforced golden rules (color/margin/flex-grid/story coverage) — must pass
+npm run check:principles   # machine-enforced golden rules (color/margin/flex-grid/component usage/story coverage) — must pass
 npm run check:deps         # published dependency budget (tree size + no tooling-only deps) — must pass
 npm run check:figma        # Figma mapping + manifest drift (code ↔ conventions ↔ figma.lock.json) — must pass
 npm run check:release      # release drift: every feat/fix PR named in CHANGELOG, release not overdue, tag pushed, starter pin current — must pass
@@ -368,6 +378,9 @@ from the experiment-hub rules — keep the two in sync.)
   spacing, breakpoints, type ramp. **The single source of truth.**
 - [`src/components/layout/`](src/components/layout) — layout primitives + `scales.ts`.
 - [`src/components/ui/`](src/components/ui) — vendored shadcn (don't hand-edit).
+- [`components.config.mjs`](components.config.mjs) — every component's manifest,
+  gathered from beside its source: `usage` (how it may be used, checked and
+  shipped to apps) and `figma` (how it is mirrored, ours only).
 - [`docs/SYNC.md`](docs/SYNC.md) — code→Figma workflow & Pro-tier constraints.
 - [`docs/VERIFICATION.md`](docs/VERIFICATION.md) — How we enforce (plan → code → test → world).
 - [`docs/SECRETS_RUNBOOK.md`](docs/SECRETS_RUNBOOK.md) — GitHub Actions secrets: the

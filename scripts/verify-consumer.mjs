@@ -19,10 +19,11 @@
 //
 // Either way the assertions are the same: the starter must install clean, build
 // clean, and emit CSS that proves the token layer AND the `@source` line landed.
+// The component usage rules and `mvds-check` must arrive and work there too.
 //
 // Exit codes: 0 = the path works. 1 = it does not (with the reason printed).
 
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import {
   existsSync,
   mkdtempSync,
@@ -212,7 +213,59 @@ if (!cssFile) {
   console.log(`\n  (${cssFile}, ${(css.length / 1024).toFixed(1)} kB)`)
 }
 
-// --- 5. report --------------------------------------------------------------------
+// --- 5. the usage rules and the check arrived, and work from here ----------------
+const installed = join(STARTER, "node_modules", "@beckharrisdesign", "mvds")
+const installedVersion = JSON.parse(readFileSync(join(installed, "package.json"), "utf8")).version
+if (!useLocal && installedVersion === "0.7.0") {
+  console.log("\nComponent usage rules: 0.7.0 was published before they existed, so there is nothing to check.")
+} else {
+  console.log("\nChecking the component usage rules:")
+  const rulesPath = join(installed, "dist-lib", "component-usage.json")
+  const rules = existsSync(rulesPath) ? JSON.parse(readFileSync(rulesPath, "utf8")) : {}
+  const entries = Object.values(rules.components ?? {})
+  const allRules = entries.flatMap((c) => c.rules ?? [])
+  assert(
+    rules.mvds === installedVersion && allRules.length > 0 && allRules.every((r) => r.reason && r.fix),
+    `rules for ${entries.length} components, each with a reason and a fix`,
+    "component-usage.json is missing, empty, or for another version"
+  )
+  const keys = new Set()
+  JSON.stringify(rules, (key, value) => (keys.add(key), value))
+  assert(
+    !["figma", "axes", "perOption", "mirrored"].some((k) => keys.has(k)),
+    "no Figma data in them",
+    "component-usage.json should carry the usage half of each manifest only"
+  )
+
+  // Run it the way an app would: the command npm put on the path.
+  const check = (cwd, ...args) => {
+    const r = spawnSync(join(STARTER, "node_modules", ".bin", "mvds-check"), args, { cwd, encoding: "utf8" })
+    return { code: r.status, said: `${r.stdout}${r.stderr}` }
+  }
+  const starter = check(STARTER, "src")
+  assert(
+    starter.code === 0 && /✓ [1-9]\d* component uses checked/.test(starter.said),
+    "the starter app passes, with its uses counted",
+    starter.said
+  )
+
+  const planted = mkdtempSync(join(tmpdir(), "mvds-planted-"))
+  writeFileSync(
+    join(planted, "Bad.tsx"),
+    `import { CardDescription } from "@beckharrisdesign/mvds"\nexport default () => <CardDescription>Small print</CardDescription>\n`
+  )
+  const { reason, fix } = rules.components?.CardDescription?.rules?.[0] ?? {}
+  const names = (r) => r.said.includes("Bad.tsx:2  CardDescription  violation") && r.said.includes(reason) && r.said.includes(fix)
+  const blocking = check(planted, ".")
+  assert(blocking.code === 1 && names(blocking), "a planted mistake fails, with the reason and the fix", blocking.said)
+  const report = check(planted, ".", "--report")
+  assert(report.code === 0 && names(report), "--report lists the same mistake and passes", report.said)
+  const broken = check(planted, "no-such-folder", "--report")
+  assert(broken.code === 2 && /isn't a folder/.test(broken.said), "a bad argument fails even with --report", broken.said)
+  rmSync(planted, { recursive: true, force: true })
+}
+
+// --- 6. report --------------------------------------------------------------------
 const source = useLocal ? "the LOCAL working tree" : "the PUBLISHED npm package"
 if (failures.length) {
   console.error(`\n✗ Consumer path is broken against ${source}:\n`)

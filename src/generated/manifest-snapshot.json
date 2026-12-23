@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T22:21:09+00:00",
-  "commit": "4a80a05",
+  "generatedAt": "2026-12-22T23:37:31+00:00",
+  "commit": "207161f",
   "dirty": false,
   "lock": {
     "fileKey": "C20nU0mROzk3Zr0I9BELJF",
@@ -26,7 +26,7 @@
       "detail": "The golden rules, machine-enforced from the principle manifest.",
       "command": "npm run check:principles",
       "verifiedAt": "build",
-      "result": "77 files clear 10 enforced MVDS principles (light + dark) (+14 guiding, by judgment).",
+      "result": "77 files clear 11 enforced MVDS principles (light + dark) (+14 guiding, by judgment).",
       "status": {
         "level": "success",
         "label": "passing"
@@ -165,6 +165,23 @@
       "enforcement": "automated",
       "checkKind": "forbid-classname",
       "docs": "AGENTS.md (Golden rules — Let content size itself)",
+      "source": {
+        "kind": "founder",
+        "name": "MVDS house rules",
+        "url": "https://github.com/beckharrisdesign/mvds/blob/main/AGENTS.md",
+        "ref": null
+      }
+    },
+    {
+      "id": "component-usage",
+      "title": "Use each component the way its manifest says",
+      "description": "Every MVDS component follows the usage rules in its manifest: what it sits inside, what it needs inside it, and which props and values it takes.",
+      "rationale": "Types can say a CardTitle is a component; they can't say it belongs in a Card, or that a clickable Badge can't be reached by keyboard. Those rules used to live in people's heads and in review comments, so they were learned by getting them wrong. Each manifest writes them down beside the component with the reason and the fix, and every exported component has rules or says why it needs none. A use the check can't follow fails too, as unproven or unresolved, because passing it would make a green result mean less than it says.",
+      "fix": "Follow the fix printed with each use. The rules are in the *.manifest.mjs beside the component. A real exception goes on the line where the tag opens: mvds-allow component-usage — <reason>.",
+      "severity": "error",
+      "enforcement": "automated",
+      "checkKind": "component-usage",
+      "docs": "AGENTS.md (Golden rules — Use each component the way its manifest says)",
       "source": {
         "kind": "founder",
         "name": "MVDS house rules",
@@ -502,11 +519,11 @@
       "tally": [
         {
           "label": "principles",
-          "value": 24
+          "value": 25
         },
         {
           "label": "automated",
-          "value": 10
+          "value": 11
         },
         {
           "label": "by judgment",
@@ -523,6 +540,7 @@
             "Space siblings with gap, not margins",
             "Layout only via Stack / Inline / Grid",
             "Let content size itself",
+            "Use each component the way its manifest says",
             "Every UI component has a story",
             "Every site section has a story",
             "Layout family covered in one story",
@@ -545,7 +563,7 @@
         }
       ],
       "action": {
-        "label": "All 24 with sources",
+        "label": "All 25 with sources",
         "kind": "anchor",
         "anchor": "principles"
       }

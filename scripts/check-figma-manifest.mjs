@@ -1,5 +1,5 @@
-// Figma-manifest drift gate. Reads the component manifests (figma/components.
-// config.mjs) and asserts each declared axis exactly matches the component
+// Figma-manifest drift gate. Reads the `figma` section of every component manifest
+// (components.config.mjs) and asserts each declared axis exactly matches the component
 // source it mirrors — a variant added/renamed/removed in code without a
 // manifest update fails here, BEFORE a sync can push a stale mirror to Figma.
 // Mirrors scripts/check-principles.mjs: import a data manifest, scan source,
@@ -72,7 +72,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { dirname, join, relative, sep } from "node:path"
-import { cvaAxisOptions, propBooleanOptions, propUnionOptions, sliceBalanced } from "./lib/manifest-axis-sources.mjs"
+import { cvaAxisOptions, propBooleanOptions, propUnionOptions } from "./lib/manifest-axis-sources.mjs"
 import { checkCodeDecorations, checkRecordedDecorations } from "./lib/text-decoration.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -82,6 +82,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const { checkConventionMappings, checkManifestBindingTargets, checkSyncStamps, checkTypography } =
   await import(
   pathToFileURL(join(ROOT, "scripts/lib/figma-gates.mjs"))
+)
+
+const { checkFigmaCoverage, checkManifestList, manifestPathFor } = await import(
+  pathToFileURL(join(ROOT, "scripts/lib/component-census.mjs"))
 )
 
 // --- args --------------------------------------------------------------------
@@ -143,33 +147,13 @@ function lintBindings(node, path, warns, errors, componentName) {
 }
 
 // --- coverage: the census, not the declared list ---------------------------------
-// The guard used to enumerate `componentManifests` and validate what it found —
+// The guard used to enumerate the listed manifests and validate what it found —
 // so it answered "are the declared manifests correct?" and never "is everything
 // that should be mirrored declared?". Enrollment was opt-in, which is how Input
 // and Dropzone reached both code and Figma while this printed "17 ✓".
 //
-// These three passes invert that. They are system-level (like the typography
+// These passes invert that. They are system-level (like the typography
 // gate) and run in full mode only; --file is the per-edit hook and stays scoped.
-
-function globToRegExp(glob) {
-  let out = ""
-  for (let i = 0; i < glob.length; i++) {
-    const c = glob[i]
-    if (c === "*") {
-      if (glob[i + 1] === "*") {
-        i++
-        if (glob[i + 1] === "/") i++
-        out += "(?:.*/)?"
-      } else out += "[^/]*"
-    } else if (c === "{") {
-      const end = glob.indexOf("}", i)
-      out += `(?:${glob.slice(i + 1, end).split(",").map((s) => s.trim()).join("|")})`
-      i = end
-    } else if (c === "?") out += "[^/]"
-    else out += c.replace(/[.+^${}()|[\]\\]/g, "\\$&")
-  }
-  return new RegExp(`^${out}$`)
-}
 
 function walkFiles(dir, acc = []) {
   for (const name of readdirSync(join(ROOT, dir))) {
@@ -180,111 +164,20 @@ function walkFiles(dir, acc = []) {
   return acc
 }
 
-// The fingerprint: the component's destructured public prop names, sorted.
-// Every layout primitive declares them the same way — `function X({ a, b, ... })`
-// — so this is a stable, cheap signature. It is NOT a judgment about whether the
-// component should be mirrored; it only answers "has the thing you judged
-// changed shape since you judged it?"
-function propSignature(src, ctx) {
-  const m = src.match(/(?:export\s+)?function\s+[A-Z][A-Za-z0-9_]*\s*\(\s*\{/)
-  if (!m) throw new Error(`${ctx}: no destructured component signature found`)
-  const inner = sliceBalanced(src, src.indexOf("{", m.index + m[0].length - 1))
-  if (inner === null) throw new Error(`${ctx}: unbalanced props destructuring`)
-  const names = []
-  let depth = 0
-  for (const part of inner.split(/,(?![^{[]*[}\]])/)) {
-    const t = part.trim()
-    if (!t || t.startsWith("...")) continue
-    const name = t.match(/^([A-Za-z_$][\w$]*)/)?.[1]
-    if (name) names.push(name)
+function checkCoverage(errors) {
+  const { components, mirrorScope: scope } = cfg
+  const roots = [...new Set(scope.include.map((g) => g.split("/").slice(0, 2).join("/")))]
+  const files = roots.flatMap((r) => walkFiles(r))
+  const { errors: found, ...counts } = checkFigmaCoverage({
+    files,
+    components,
+    scope,
+    read: (f) => readFileSync(join(ROOT, f), "utf8"),
+  })
+  for (const message of [...checkManifestList({ files, components, scope }), ...found]) {
+    errors.push({ component: "coverage", message })
   }
-  void depth
-  return [...new Set(names)].sort().join("|")
-}
-
-function checkCoverage(errors, warns, manifests) {
-  const { mirrorScope, notMirrored } = cfg
-  if (!mirrorScope || !notMirrored) {
-    errors.push({
-      component: "coverage",
-      message:
-        "figma/components.config.mjs must export `mirrorScope` and `notMirrored` — without them the guard cannot tell a missing manifest from a deliberate exclusion",
-    })
-    return
-  }
-
-  const includes = mirrorScope.include.map(globToRegExp)
-  const excludes = (mirrorScope.exclude ?? []).map(globToRegExp)
-  const roots = [...new Set(mirrorScope.include.map((g) => g.split("/").slice(0, 2).join("/")))]
-  const candidates = roots
-    .flatMap((r) => walkFiles(r))
-    .filter((f) => includes.some((re) => re.test(f)) && !excludes.some((re) => re.test(f)))
-    .sort()
-
-  const manifested = new Map(manifests.map((m) => [m.code.file, m.name]))
-  const excluded = new Map(notMirrored.map((r) => [r.file, r]))
-
-  // 1. Every candidate is mirrored or excluded — and never both. Three states,
-  // no fourth. `||` alone would accept the overlap: a file that gained a
-  // manifest while keeping its `notMirrored` record passes, the tally reports
-  // mirrored + excluded > classified, and the staleness guard goes on policing
-  // an exclusion for a component that is now mirrored. Two records disagreeing
-  // in silence is the failure this gate exists to prevent, so reject the
-  // overlap before accepting either classification.
-  for (const file of candidates) {
-    if (manifested.has(file) && excluded.has(file)) {
-      errors.push({
-        component: "coverage",
-        message:
-          `${file} is BOTH mirrored (manifest ${manifested.get(file)}) and listed in \`notMirrored\` — a file is one or the other, never both.\n` +
-          `      → if it is mirrored, delete its \`notMirrored\` record\n` +
-          `      → if it is deliberately native, remove its manifest from \`componentManifests\``,
-      })
-      continue
-    }
-    if (manifested.has(file) || excluded.has(file)) continue
-    errors.push({
-      component: "coverage",
-      message:
-        `${file} is neither mirrored nor excluded.\n` +
-        `      → author figma/components/<name>.figma.mjs and list it in figma/components.config.mjs\n` +
-        `      → or add a { file, reason, props } record to \`notMirrored\` if it is deliberately native`,
-    })
-  }
-
-  // 2. Exclusion records point at files that exist and are in scope.
-  for (const rec of notMirrored) {
-    if (!candidates.includes(rec.file)) {
-      errors.push({
-        component: "coverage",
-        message: `notMirrored record ${rec.file} is not a file in mirrorScope — delete the record or fix the path`,
-      })
-      continue
-    }
-    if (!rec.reason || !rec.reason.trim()) {
-      errors.push({ component: "coverage", message: `notMirrored ${rec.file} has no reason` })
-    }
-    // 3. The staleness guard: recompute the signature and compare.
-    let actual
-    try {
-      actual = propSignature(readFileSync(join(ROOT, rec.file), "utf8"), rec.file)
-    } catch (e) {
-      errors.push({ component: "coverage", message: e.message })
-      continue
-    }
-    if (actual !== rec.props) {
-      errors.push({
-        component: "coverage",
-        message:
-          `${rec.file} changed shape since it was judged not-mirrored — re-confirm the reason, then update \`props\`.\n` +
-          `      recorded:   ${rec.props}\n` +
-          `      recomputed: ${actual}\n` +
-          `      reason on record: "${rec.reason}"`,
-      })
-    }
-  }
-
-  return { classified: candidates.length, mirrored: manifested.size, excluded: excluded.size }
+  return counts
 }
 
 // --- lock reconciliation ----------------------------------------------------------
@@ -366,8 +259,8 @@ function syncStampEnv() {
 }
 
 // --- run --------------------------------------------------------------------------
-const cfg = await import(pathToFileURL(join(ROOT, "figma/components.config.mjs")))
-const manifests = cfg.default
+const cfg = await import(pathToFileURL(join(ROOT, "components.config.mjs")))
+const manifests = cfg.figmaManifests
 const checked = singleRel
   ? manifests.filter((m) => m.code.file === singleRel)
   : manifests
@@ -419,7 +312,7 @@ for (const m of checked) {
           : `order differs — code: [${truth.join(", ")}], manifest: [${declared.join(", ")}]`
       errors.push({
         component: m.name,
-        message: `axis "${axis.name}" drifted from ${m.code.file} (${detail}) → update figma/components/${m.name.toLowerCase()}.figma.mjs, then re-run the component sync`,
+        message: `axis "${axis.name}" drifted from ${m.code.file} (${detail}) → update ${manifestPathFor(m.code.file)}, then re-run the component sync`,
       })
     }
   }
@@ -435,7 +328,7 @@ for (const m of checked) {
 // runs per-manifest in both modes.
 let coverage = null
 if (!singleRel) {
-  coverage = checkCoverage(errors, warns, manifests)
+  coverage = checkCoverage(errors)
   const lock = checkLockReconciliation(errors, warns, manifests)
   checkTypography(errors, warns, {
     conventions,

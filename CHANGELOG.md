@@ -15,6 +15,10 @@ All notable changes to MVDS are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Usage rules for every component, and a command that checks your app against them.** Each component now says what it sits inside, what it needs inside it, and which props and values it takes. `npx mvds-check app components` finds uses that break a rule and prints the reason and the fix; add `--report` to see the list without failing. The rules match the version you installed, and are also readable as `@beckharrisdesign/mvds/component-usage.json`. Nothing changes until you run it, and no new packages are installed. (#150)
+
 ### Fixed
 
 - **A long `Button size="xl"` label wraps and the button grows**, so it no longer runs off a phone screen. It wraps between words, an icon beside it stays put, and an `xl` Button can now shrink beside its neighbours. A label that fits on one line still gives a 48px button with the same padding and text. The other sizes stay on one line. (#154)

@@ -1,6 +1,6 @@
 // Mechanical code → Figma mapping conventions — DATA, declared once.
 //
-// The component manifests (figma/components/*.figma.mjs) follow the
+// The component manifests (src/components/**/*.manifest.mjs) follow the
 // minimum-information principle: they declare only what an agent cannot
 // reliably re-derive from code at sync time (axis options, layer trees,
 // auto-layout params, the disabled-state representation, binding exceptions).
@@ -224,7 +224,7 @@ export const conventions = {
   // had nowhere to put the one that is not derived, and it fell through for four
   // months. Guessing from the sequence would have written 235:1, and been wrong.
   //
-  // This was never cosmetic. `button.figma.mjs` and `select.figma.mjs` bind
+  // This was never cosmetic. `button.manifest.mjs` and `select.manifest.mjs` bind
   // cornerRadius to `{ var: "radius" }`, which a sync resolves to `Sizing/radius` —
   // and lintBindings only ever checked the CODE side of a `{ var }`, so the Figma
   // target of those three bindings went unverified. That is M7's job now.

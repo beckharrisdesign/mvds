@@ -10,7 +10,7 @@
 >   `font-sans` font-family token (STRING variable bound to every text style)
 > - `Scales` variable collection — spacing + breakpoint numbers
 > - Type ramp **text styles** (`Type/Display` … `Type/Caption`)
-> - `Button` / `Badge` / `Card` component sets (manifests in `figma/components/`)
+> - `Button` / `Badge` / `Card` component sets (the `figma` section of each `*.manifest.mjs`)
 > - Foundation specimens: Spacing scale, Type ramp, Breakpoints
 >
 > The sync target's fileKey is `C20nU0mROzk3Zr0I9BELJF`.
@@ -23,9 +23,9 @@ and **re-runnable** — see [Why one-way](#why-one-way-the-pro-tier-reality) bel
   src/index.css  ──►  mvds-figma-token-sync      ──►  Figma file (Beck Harris Design)
   (token layer)         (Figma MCP, Plugin API)          · Tokens/Scales variables (light/dark)
                                                          · Type/* text styles
-  figma/components/   ─►  mvds-figma-component-sync ──►  · Button/Badge/Card component sets
-  *.figma.mjs (authored     (Figma MCP, Plugin API)        (axes = code API, props bound to
-   manifests, check:figma)                                  variables; founder publishes = merge)
+  src/components/**/  ─►  mvds-figma-component-sync ──►  · Button/Badge/Card component sets
+  *.manifest.mjs (authored  (Figma MCP, Plugin API)        (axes = code API, props bound to
+   `figma`, check:figma)                                    variables; founder publishes = merge)
         ▲
         └── src/components/ui/*.tsx — Storybook renders the same files = live gallery
 ```
@@ -55,7 +55,8 @@ and **re-runnable** — see [Why one-way](#why-one-way-the-pro-tier-reality) bel
 The component mirror is driven by **authored manifests** — data, reviewed in PRs,
 same philosophy as `principles.config.mjs`:
 
-- [`figma/components/*.figma.mjs`](../figma/components) — one per mirrored component:
+- The `figma` section of each component manifest, `*.manifest.mjs` beside the component and
+  listed in [`components.config.mjs`](../components.config.mjs):
   variant axes (drift-guarded against the `cva()`/prop-union truth in the source),
   the auto-layout layer tree, and token bindings. Manifests declare **structure +
   exceptions only**.

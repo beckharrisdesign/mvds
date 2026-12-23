@@ -33,7 +33,7 @@ export function restDecoration(classes) {
 const show = (d) =>
   d ? `${d.line}${d.offset == null ? "" : ` offset ${d.offset}px`}` : "none"
 
-const UPDATE = "align the code and figma/components/*.figma.mjs"
+const UPDATE = "align the code and the component's *.manifest.mjs"
 const SYNC = "re-run the component sync"
 
 /** D0 + D1 for one manifest. */

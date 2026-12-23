@@ -580,7 +580,7 @@ function checkPxFallback(errors, warns, path, record, indexCss) {
 // been checked for months and the FIGMA side never was — half a check, which is
 // this repo's defect class C.
 //
-// It had a live instance. button.figma.mjs and select.figma.mjs bind cornerRadius
+// It had a live instance. button.manifest.mjs and select.manifest.mjs bind cornerRadius
 // to `{ var: "radius" }`; a sync resolves that to `Sizing/radius`; and until
 // 2026-10-15 figma.lock.json recorded no such name while conventions.mjs mapped
 // `rounded-lg` to it. Three bindings pointing at a variable nothing claimed, with

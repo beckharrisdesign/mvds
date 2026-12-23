@@ -27,7 +27,7 @@ on:
     # everything, drop what the site is not built from, then re-include this file.
     #
     # NOT dropped, on purpose: figma/** (scripts/generate-manifest-snapshot.mjs
-    # reads figma.lock.json, conventions.mjs, components.config.mjs and exports/),
+    # reads figma.lock.json, conventions.mjs and exports/), components.config.mjs,
     # src/, scripts/, public/, examples/ (check:principles scans it) and
     # .storybook/.
     #

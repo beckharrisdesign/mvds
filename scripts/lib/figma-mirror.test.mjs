@@ -1,6 +1,6 @@
 // Proof for the Figma card's mirrored count.
 //
-// The bug: the card counted every manifest in figma/components.config.mjs as
+// The bug: the card counted every mirrored manifest in components.config.mjs as
 // "mirrored", so a component declared but never synced (Table, after #131)
 // raised the count and appeared in the list. Each case feeds the split a
 // manifest the lock doesn't know, and asserts on what it returned.
