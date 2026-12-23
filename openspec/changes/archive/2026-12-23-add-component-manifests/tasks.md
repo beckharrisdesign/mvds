@@ -10,35 +10,35 @@ Built on PR #150, in three groups of commits: the Figma move (3A), the usage che
 
 **Someone building with MVDS**
 
-- [ ] 1.1 An agent that saves a `CardDescription` outside a `Card` is told straight away: the file, the line, why, and what to use for small muted text (*An agent uses a card part with no card*)
-- [ ] 1.2 Someone with a real exception can record it on the line with a reason, and other mistakes in the same file still fail (*A real exception is recorded*)
-- [ ] 1.3 Someone who puts a part in their own wrapper, and uses the wrapper correctly, passes with nothing to add (*Correct code sits inside a local wrapper*)
-- [ ] 1.4 Someone whose import can't be traced sees **unresolved** and the import's name, never a silent pass (*A component arrives through an alias the gate doesn't know*)
-- [ ] 1.5 Someone whose code the check can't follow sees **unproven**, what it couldn't tell, and how to settle it (*The gate can't see where a wrapper is used*)
+- [x] 1.1 An agent that saves a `CardDescription` outside a `Card` is told straight away: the file, the line, why, and what to use for small muted text (*An agent uses a card part with no card*)
+- [x] 1.2 Someone with a real exception can record it on the line with a reason, and other mistakes in the same file still fail (*A real exception is recorded*)
+- [x] 1.3 Someone who puts a part in their own wrapper, and uses the wrapper correctly, passes with nothing to add (*Correct code sits inside a local wrapper*)
+- [x] 1.4 Someone whose import can't be traced sees **unresolved** and the import's name, never a silent pass (*A component arrives through an alias the gate doesn't know*)
+- [x] 1.5 Someone whose code the check can't follow sees **unproven**, what it couldn't tell, and how to settle it (*The gate can't see where a wrapper is used*)
 
 **Someone changing MVDS**
 
-- [ ] 1.6 Someone who exports a new component with no usage rules is stopped, and told both ways to settle it (*Someone exports a new component without usage rules*)
-- [ ] 1.7 Someone who renames a prop that a rule mentions is told which manifest is out of date, and the old name (*Someone renames a prop that a usage rule mentions*)
+- [x] 1.6 Someone who exports a new component with no usage rules is stopped, and told both ways to settle it (*Someone exports a new component without usage rules*)
+- [x] 1.7 Someone who renames a prop that a rule mentions is told which manifest is out of date, and the old name (*Someone renames a prop that a usage rule mentions*)
 
 **An experiment that installs MVDS**
 
-- [ ] 1.8 An agent there can find every usage rule in the installed package, with its reason and fix (*An agent in a consuming app looks up a component*)
-- [ ] 1.9 The check gives the same reason and fix there as it does here (*A consuming app misuses a component*)
-- [ ] 1.10 An app that upgrades and changes nothing else builds as before (*An experiment upgrades and changes nothing else*)
-- [ ] 1.11 An app can list every finding in report mode without failing its build (*An experiment tries the check before enforcing it*)
+- [x] 1.8 An agent there can find every usage rule in the installed package, with its reason and fix (*An agent in a consuming app looks up a component*)
+- [x] 1.9 The check gives the same reason and fix there as it does here (*A consuming app misuses a component*)
+- [x] 1.10 An app that upgrades and changes nothing else builds as before (*An experiment upgrades and changes nothing else*)
+- [x] 1.11 An app can list every finding in report mode without failing its build (*An experiment tries the check before enforcing it*)
 
 **The founder, reading the Figma check**
 
-- [ ] 1.12 The check still finds all 26 component files by itself (*Walk the mirrorable scope*)
-- [ ] 1.13 A component that says nothing about Figma fails, with both ways to settle it (*A new component lands unclassified*)
-- [ ] 1.14 A component left out of Figma on purpose has to be reconfirmed when its props change (*An excluded component changes shape*)
-- [ ] 1.15 Anything in Figma that no manifest declares is named (*The lock holds an undeclared component*)
-- [ ] 1.16 The totals match today's: 20 mirrored, 6 not, 26 in all (*Declared coverage matches the lock*)
+- [x] 1.12 The check still finds all 26 component files by itself (*Walk the mirrorable scope*)
+- [x] 1.13 A component that says nothing about Figma fails, with both ways to settle it (*A new component lands unclassified*)
+- [x] 1.14 A component left out of Figma on purpose has to be reconfirmed when its props change (*An excluded component changes shape*)
+- [x] 1.15 Anything in Figma that no manifest declares is named (*The lock holds an undeclared component*)
+- [x] 1.16 The totals match today's: 20 mirrored, 6 not, 26 in all (*Declared coverage matches the lock*)
 
 ## 2. Preview (Storybook)
 
-- [ ] 2.1 N/A for new stories: no component changes. Every existing story still passes, and Chromatic shows no component changed. The site's principles list gains one entry by itself, so expect changes on the landing-page stories that print principles
+- [x] 2.1 N/A for new stories: no component changes. Every existing story still passes, and Chromatic shows no component changed. The site's principles list gains one entry by itself, so expect changes on the landing-page stories that print principles
 
 ## 3. Implementation
 
@@ -88,8 +88,8 @@ Tests come first in every group, and each new check has a case that fails withou
 - [x] 4.4 Run the finished check over experiment-hub, read-only. Expect the 8 known mistakes in `svg-to-stitch` and nothing unproven. Sort anything else into real misuse, wrong rule or MVDS gap
 - [x] 4.5 Plant a mistake in a scratch copy, confirm the edit hook and the full check both report it, and record the messages
 - [x] 4.6 Measure how much the package grows and how long the check takes, against the design's 300 KB and under a second
-- [ ] 4.7 Katy tries it: read one manifest (`card.manifest.mjs`), and the recorded messages from 4.5. Is the fix clear without opening anything else?
-- [ ] 4.8 Rename the PR to `feat(manifests): …`, complete its description, and mark it ready once checks are green. Katy approves the merge
+- [ ] 4.7 Katy tries it: read one manifest (`card.manifest.mjs`), and the recorded messages from 4.5. Is the fix clear without opening anything else? *(Not answered before the merge. Any wording change goes in its own PR.)*
+- [x] 4.8 Rename the PR to `feat(manifests): …`, complete its description, and mark it ready once checks are green. Katy approves the merge
 
 ### What 4.5 printed
 
@@ -111,7 +111,7 @@ The first is `unproven` because nothing uses the new component yet, so its paren
 
 ## 5. After merge
 
-- [ ] 5.1 Archive this change
+- [x] 5.1 Archive this change
 - [ ] 5.2 **Release, when Katy says go:** a minor version. It also ships long `xl` labels wrapping (#154)
 
 **Not in this list:** turning the check on in experiment-hub, fixing the 8 mistakes there,
